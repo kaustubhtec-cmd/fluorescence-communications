@@ -2549,8 +2549,11 @@ a {
 }
 
 .ed-footer-brand img {
-  height: 36px;
-  width: auto;
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0, 174, 239, 0.25);
 }
 
 .ed-footer-nav {
@@ -2711,10 +2714,11 @@ a {
 }
 
 .intro-logo-img {
-  height: 68px;
-  width: auto;
-  max-width: none;
-  filter: drop-shadow(0 0 22px rgba(0, 174, 239, 0.45));
+  height: 148px;
+  width: 148px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 28px rgba(0, 174, 239, 0.55));
 }
 
 @keyframes introLogoSlideReveal {
