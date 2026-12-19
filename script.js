@@ -1,0 +1,712 @@
+// Fluorescence Communications — Interactive UI & 3D Rotating Architectural Sphere
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Cinematic Logo Appearing & Curtain Slide-Up Intro
+  const introCurtain = document.getElementById('introCurtain');
+  if (introCurtain) {
+    const dismissIntro = () => {
+      if (introCurtain.classList.contains('slide-out')) return;
+      introCurtain.classList.add('slide-out');
+      setTimeout(() => {
+        introCurtain.classList.add('done');
+      }, 900);
+    };
+
+    // Hold briefly for ring -> logo reveal, then slide curtain smoothly upward
+    setTimeout(dismissIntro, 1750);
+    introCurtain.addEventListener('click', dismissIntro);
+  }
+
+  const navbar = document.getElementById('navbar');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const yearEl = document.getElementById('year');
+
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Mobile Menu Toggle
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Scroll Progress + Navbar Sticky State + Active Nav Highlight
+  const sections = document.querySelectorAll('main section[id]');
+  const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+
+  const handleScroll = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    if (scrollProgress) {
+      scrollProgress.style.width = `${progress}%`;
+    }
+
+    if (navbar) {
+      navbar.classList.toggle('scrolled', scrollTop > 40);
+    }
+
+    let currentId = '';
+    sections.forEach((sec) => {
+      const top = sec.offsetTop - 130;
+      if (scrollTop >= top) {
+        currentId = sec.getAttribute('id');
+      }
+    });
+
+    navItems.forEach((link) => {
+      const href = link.getAttribute('href').slice(1);
+      link.classList.toggle('active', href === currentId);
+    });
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  // Scroll Reveal Observer
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  // Quick Inquiry Form
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      const subject = encodeURIComponent(`Website Inquiry from ${name} — Fluorescence Communications`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+      );
+
+      window.location.href = `mailto:hemantfcom@gmail.com?subject=${subject}&body=${body}`;
+      if (formStatus) {
+        formStatus.textContent = 'Opening your email client to send your message to Hemant Sharma...';
+      }
+      contactForm.reset();
+    });
+  }
+
+  // Initialize Track Record Separate Modal + 3D Rotating Globe + Solar System Client Orbit + Cat & Rat Cursor
+  initTrackRecordModal();
+  initRotatingHeroBall();
+  initSolarSystemClients();
+  initCatAndRatCursor();
+});
+
+function initCatAndRatCursor() {
+  const ratEl = document.getElementById('ratCursor');
+  const catEl = document.getElementById('catFollower');
+  const toggleBtn = document.getElementById('catToggleBtn');
+  const toggleLabel = document.getElementById('catToggleLabel');
+  if (!ratEl || !catEl) return;
+
+  // Disable on touch-only devices
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  // States: 'active' (playing/chasing) | 'going_home' (running into house & bil) | 'home' (inside house & bil)
+  let mode = 'active';
+  document.body.classList.add('cat-mode-active');
+
+  let mouseX = window.innerWidth * 0.5;
+  let mouseY = window.innerHeight * 0.5;
+  let prevMouseX = mouseX;
+  let prevMouseY = mouseY;
+  let ratX = mouseX;
+  let ratY = mouseY;
+  let ratFacing = 1;
+  let ratScale = 1;
+
+  let catX = mouseX - 110;
+  let catY = mouseY + 26;
+  let catFacing = 1;
+  let catScale = 1;
+  let lastMoveTime = performance.now();
+  let ratMoveTimeout = null;
+  let hasMoved = false;
+
+  const getHomeTargets = () => {
+    if (!toggleBtn) {
+      return {
+        houseX: window.innerWidth - 65,
+        houseY: window.innerHeight - 36,
+        bilX: window.innerWidth - 32,
+        bilY: window.innerHeight - 30,
+      };
+    }
+    const r = toggleBtn.getBoundingClientRect();
+    return {
+      houseX: r.left + r.width * 0.34,
+      houseY: r.top + r.height * 0.62,
+      bilX: r.left + r.width * 0.78,
+      bilY: r.top + r.height * 0.68,
+    };
+  };
+
+  if (toggleBtn && toggleLabel) {
+    toggleBtn.addEventListener('click', () => {
+      const targets = getHomeTargets();
+
+      if (mode === 'active') {
+        // Send Cat running into House & Rat scurrying into its Bil!
+        mode = 'going_home';
+        document.body.classList.remove('cat-mode-active');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        toggleLabel.textContent = 'Going Home...';
+
+        if (!hasMoved) {
+          hasMoved = true;
+          ratX = mouseX;
+          ratY = mouseY;
+          catX = mouseX - 105;
+          catY = mouseY + 22;
+        }
+        ratEl.classList.add('ready', 'going-home', 'moving');
+        catEl.classList.add('ready', 'going-home', 'state-run');
+        catEl.classList.remove('state-sit');
+      } else {
+        // Call Cat & Rat back OUT of House & Bil!
+        mode = 'active';
+        hasMoved = true;
+        ratScale = 1;
+        catScale = 1;
+        ratX = targets.bilX;
+        ratY = targets.bilY - 10;
+        catX = targets.houseX;
+        catY = targets.houseY - 10;
+
+        document.body.classList.add('cat-mode-active');
+        toggleBtn.classList.remove('is-home');
+        toggleBtn.setAttribute('aria-pressed', 'true');
+        toggleLabel.textContent = 'Home';
+
+        ratEl.classList.remove('going-home');
+        catEl.classList.remove('going-home', 'state-sit');
+        ratEl.classList.add('ready', 'moving');
+        catEl.classList.add('ready', 'state-run');
+        lastMoveTime = performance.now();
+      }
+    });
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (mode !== 'active') return;
+
+    lastMoveTime = performance.now();
+
+    if (!hasMoved) {
+      hasMoved = true;
+      ratX = mouseX;
+      ratY = mouseY;
+      catX = mouseX - 105;
+      catY = mouseY + 22;
+      ratEl.classList.add('ready');
+      catEl.classList.add('ready');
+    }
+
+    const dx = mouseX - prevMouseX;
+    const dy = mouseY - prevMouseY;
+    if (Math.hypot(dx, dy) > 1.5) {
+      if (Math.abs(dx) > 1) {
+        ratFacing = dx >= 0 ? -1 : 1;
+      }
+      prevMouseX = mouseX;
+      prevMouseY = mouseY;
+
+      ratEl.classList.add('moving');
+      clearTimeout(ratMoveTimeout);
+      ratMoveTimeout = setTimeout(() => {
+        if (mode === 'active') ratEl.classList.remove('moving');
+      }, 150);
+    }
+  }, { passive: true });
+
+  const step = (now) => {
+    requestAnimationFrame(step);
+    if (!hasMoved || mode === 'home') return;
+
+    if (mode === 'going_home') {
+      const { houseX, houseY, bilX, bilY } = getHomeTargets();
+
+      // Rat scurries into its Bil
+      const rdx = bilX - ratX;
+      const rdy = bilY - ratY;
+      const rDist = Math.hypot(rdx, rdy);
+      if (rDist > 6) {
+        const rSpeed = Math.min(16, Math.max(6, rDist * 0.14));
+        ratX += (rdx / rDist) * rSpeed;
+        ratY += (rdy / rDist) * rSpeed;
+        if (Math.abs(rdx) > 1) ratFacing = rdx >= 0 ? -1 : 1;
+      }
+      ratScale = rDist < 48 ? Math.max(0.1, rDist / 48) : 1;
+
+      // Cat runs into its House
+      const cdx = houseX - catX;
+      const cdy = houseY - catY;
+      const cDist = Math.hypot(cdx, cdy);
+      if (cDist > 6) {
+        const cSpeed = Math.min(14, Math.max(5.5, cDist * 0.12));
+        catX += (cdx / cDist) * cSpeed;
+        catY += (cdy / cDist) * cSpeed;
+        if (Math.abs(cdx) > 1) catFacing = cdx >= 0 ? -1 : 1;
+      }
+      catScale = cDist < 54 ? Math.max(0.1, cDist / 54) : 1;
+
+      ratEl.style.transform = `translate3d(${(ratX - 14).toFixed(1)}px, ${(ratY - 15).toFixed(1)}px, 0) scaleX(${ratFacing}) scale(${ratScale.toFixed(2)})`;
+      catEl.style.transform = `translate3d(${(catX - 21).toFixed(1)}px, ${(catY - 21).toFixed(1)}px, 0) scaleX(${catFacing}) scale(${catScale.toFixed(2)})`;
+
+      // Both safely tucked inside House & Bil!
+      if (rDist <= 10 && cDist <= 10) {
+        mode = 'home';
+        ratEl.classList.remove('ready', 'going-home', 'moving');
+        catEl.classList.remove('ready', 'going-home', 'state-run');
+        if (toggleBtn) toggleBtn.classList.add('is-home');
+        if (toggleLabel) toggleLabel.textContent = 'Call Out';
+      }
+      return;
+    }
+
+    // Active mode: Rat follows cursor, Cat chases with comfortable ~96px gap
+    ratX = mouseX;
+    ratY = mouseY;
+    ratScale = 1;
+    catScale = 1;
+
+    ratEl.style.transform = `translate3d(${(ratX - 14).toFixed(1)}px, ${(ratY - 15).toFixed(1)}px, 0) scaleX(${ratFacing})`;
+
+    const dx = mouseX - catX;
+    const dy = mouseY - catY;
+    const dist = Math.hypot(dx, dy);
+    const idleMs = now - lastMoveTime;
+
+    const stopGap = 96;
+    const isCursorMoving = idleMs < 240;
+
+    if (dist > stopGap) {
+      const speed = Math.min(8.5, Math.max(2.8, (dist - stopGap) * 0.095));
+      catX += (dx / dist) * speed;
+      catY += (dy / dist) * speed;
+
+      if (Math.abs(dx) > 2) {
+        catFacing = dx >= 0 ? -1 : 1;
+      }
+
+      catEl.classList.add('state-run');
+      catEl.classList.remove('state-sit');
+    } else if (!isCursorMoving && idleMs >= 320) {
+      catEl.classList.remove('state-run');
+      catEl.classList.add('state-sit');
+    }
+
+    catEl.style.transform = `translate3d(${(catX - 21).toFixed(1)}px, ${(catY - 21).toFixed(1)}px, 0) scaleX(${catFacing})`;
+  };
+
+  requestAnimationFrame(step);
+}
+
+let openTrackModalFn = () => {};
+
+function initTrackRecordModal() {
+  const modal = document.getElementById('trackRecordModal');
+  const backdrop = document.getElementById('trackModalBackdrop');
+  const closeBtn = document.getElementById('trackModalClose');
+  const navLink = document.getElementById('openTrackRecordNav');
+  if (!modal) return;
+
+  const openModal = () => {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  openTrackModalFn = openModal;
+
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (navLink) {
+    navLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeModal();
+    }
+  });
+}
+
+function initSolarSystemClients() {
+  const container = document.getElementById('solarPlanets');
+  const stage = document.getElementById('heroStage');
+  if (!container || !stage) return;
+
+  const nodes = Array.from(container.querySelectorAll('.planet-node'));
+  if (!nodes.length) return;
+
+  // Two tilted planetary orbital tracks — both rotating smoothly CLOCKWISE
+  const orbits = [
+    { rx: 270, ry: 85, tilt: -0.26, speed: 0.26, count: 5 }, // Inner orbit (-15 deg, clockwise)
+    { rx: 315, ry: 115, tilt: 0.28, speed: 0.20, count: 5 }, // Outer orbit (+16 deg, clockwise)
+  ];
+
+  let paused = false;
+  nodes.forEach((node) => {
+    node.addEventListener('mouseenter', () => { paused = true; });
+    node.addEventListener('mouseleave', () => { paused = false; });
+    node.addEventListener('click', () => {
+      openTrackModalFn();
+    });
+  });
+
+  let elapsed = 0;
+  let lastTime = performance.now();
+
+  const updateOrbits = (now) => {
+    requestAnimationFrame(updateOrbits);
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    if (!paused) {
+      elapsed += dt;
+    }
+
+    // Responsive scale factor so orbits fit gracefully on smaller screens too
+    const scaleFactor = Math.min(1, Math.max(0.56, stage.clientWidth / 660));
+
+    nodes.forEach((node) => {
+      const orbitIdx = Number(node.dataset.orbit) || 0;
+      const itemIdx = Number(node.dataset.index) || 0;
+      const cfg = orbits[orbitIdx];
+
+      const baseAngle = (itemIdx / cfg.count) * Math.PI * 2;
+      const angle = baseAngle + elapsed * cfg.speed;
+
+      // Elliptical position before tilt
+      const rawX = Math.cos(angle) * cfg.rx * scaleFactor;
+      const rawY = Math.sin(angle) * cfg.ry * scaleFactor;
+      const depth = Math.sin(angle); // -1 (behind globe) to +1 (in front of globe)
+
+      // Apply orbital plane tilt
+      const cosT = Math.cos(cfg.tilt);
+      const sinT = Math.sin(cfg.tilt);
+      const x = rawX * cosT - rawY * sinT;
+      const y = rawX * sinT + rawY * cosT;
+
+      // Perspective depth scaling & opacity
+      const perspectiveScale = (0.74 + (depth + 1) * 0.17) * Math.max(0.78, scaleFactor);
+      const opacity = 0.72 + (depth + 1) * 0.14;
+
+      // Layer in front of 3D globe canvas (z-index: 4) when depth >= 0, behind (z-index: 2) when depth < 0
+      node.style.zIndex = depth >= 0 ? '6' : '2';
+      node.style.opacity = opacity.toFixed(2);
+      node.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${perspectiveScale.toFixed(3)})`;
+    });
+  };
+
+  requestAnimationFrame(updateOrbits);
+}
+
+function initRotatingHeroBall() {
+  const canvas = document.getElementById('heroBallCanvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  const parent = canvas.parentElement;
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    34,
+    parent.clientWidth / parent.clientHeight,
+    0.1,
+    100
+  );
+  camera.position.set(0, 0.18, 7.8);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance',
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(parent.clientWidth, parent.clientHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+
+  // Studio 3-Point Lighting + Subtle Fluorescence Blue Rim Light (No Yellow Lamp)
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+  keyLight.position.set(-5, 6, 6);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.25);
+  rimLight.position.set(6, 3, -3);
+  scene.add(rimLight);
+
+  const coolFill = new THREE.PointLight(0x00aeef, 2.2, 9);
+  coolFill.position.set(2.2, -1.2, 2.5);
+  scene.add(coolFill);
+
+  // Materials matching the sculpted matte-pearl white + dark recessed core
+  const shellMaterial = new THREE.MeshStandardMaterial({
+    color: 0xf4f6f9,
+    roughness: 0.28,
+    metalness: 0.08,
+  });
+
+  const blockMaterial = new THREE.MeshStandardMaterial({
+    color: 0xf8fafc,
+    roughness: 0.32,
+    metalness: 0.12,
+  });
+
+  const coreDarkMaterial = new THREE.MeshStandardMaterial({
+    color: 0x262d38,
+    roughness: 0.55,
+    metalness: 0.35,
+  });
+
+  const darkSphereMat = new THREE.MeshStandardMaterial({
+    color: 0x272d38,
+    roughness: 0.26,
+    metalness: 0.35,
+  });
+
+  const pearlSphereMat = new THREE.MeshStandardMaterial({
+    color: 0xf9fafb,
+    roughness: 0.18,
+    metalness: 0.08,
+  });
+
+  const glassBubbleMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 0.08,
+    metalness: 0.05,
+    transmission: 0.72,
+    transparent: true,
+    opacity: 0.55,
+  });
+
+  // Main Sculpted Ball Root Group (floating cleanly without pedestal)
+  const sculptureGroup = new THREE.Group();
+  sculptureGroup.position.set(-0.2, 0.05, 0);
+  scene.add(sculptureGroup);
+
+  const ballGroup = new THREE.Group();
+  ballGroup.rotation.z = -0.34;
+  ballGroup.rotation.x = 0.22;
+  sculptureGroup.add(ballGroup);
+
+  // 1. Inner Recessed Dark Core
+  const innerCore = new THREE.Mesh(
+    new THREE.SphereGeometry(1.52, 40, 40),
+    coreDarkMaterial
+  );
+  ballGroup.add(innerCore);
+
+  // 2. Intricate Rotating Geometric Maze / Circuit Lattice Belt (InstancedMesh)
+  const latticeGroup = new THREE.Group();
+  ballGroup.add(latticeGroup);
+
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+  const blockCount = 340;
+  const instancedBlocks = new THREE.InstancedMesh(boxGeo, blockMaterial, blockCount);
+  const dummy = new THREE.Object3D();
+
+  // Golden-angle Fibonacci distribution concentrated along the exposed middle band
+  const phiStep = Math.PI * (3 - Math.sqrt(5));
+  let placed = 0;
+  for (let i = 0; i < 620 && placed < blockCount; i++) {
+    const t = i / 620;
+    const y = 1 - 2 * t; // -1 to 1
+    // Concentrate blocks in the middle exposed circuit band (-0.58 to +0.58)
+    if (Math.abs(y) > 0.58) continue;
+
+    const radiusAtY = Math.sqrt(1 - y * y);
+    const theta = phiStep * i;
+    const x = Math.cos(theta) * radiusAtY;
+    const z = Math.sin(theta) * radiusAtY;
+
+    const r = 1.62 + ((i * 17) % 10) * 0.014;
+    dummy.position.set(x * r, y * r, z * r);
+    dummy.lookAt(0, 0, 0);
+
+    // Architectural varied rectangular tiles & circuit bars
+    const isWide = i % 3 === 0;
+    const w = isWide ? 0.28 : 0.14;
+    const h = i % 4 === 0 ? 0.24 : 0.13;
+    const d = 0.16 + ((i * 7) % 5) * 0.025;
+    dummy.scale.set(w, h, d);
+    dummy.updateMatrix();
+    instancedBlocks.setMatrixAt(placed, dummy.matrix);
+    placed++;
+  }
+  instancedBlocks.count = placed;
+  latticeGroup.add(instancedBlocks);
+
+  // Thin glowing Fluorescence cyan accent equator ring recessed inside the maze
+  const innerGlowRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.57, 0.018, 12, 72),
+    new THREE.MeshBasicMaterial({ color: 0x00aeef })
+  );
+  innerGlowRing.rotation.x = Math.PI / 2;
+  latticeGroup.add(innerGlowRing);
+
+  // 3. Sculpted Upper & Lower Glossy White Hemisphere Caps (like reference sphere)
+  const topCapGeo = new THREE.SphereGeometry(1.78, 56, 32, 0, Math.PI * 2, 0, Math.PI * 0.33);
+  const topCap = new THREE.Mesh(topCapGeo, shellMaterial);
+  ballGroup.add(topCap);
+
+  const topRim = new THREE.Mesh(
+    new THREE.TorusGeometry(1.78 * Math.sin(Math.PI * 0.33), 0.036, 16, 64),
+    shellMaterial
+  );
+  topRim.rotation.x = Math.PI / 2;
+  topRim.position.y = 1.78 * Math.cos(Math.PI * 0.33);
+  ballGroup.add(topRim);
+
+  // Subtle decorative notch on top cap
+  const notchRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.45, 0.015, 12, 48),
+    coreDarkMaterial
+  );
+  notchRing.rotation.x = Math.PI / 2;
+  notchRing.position.y = 1.72;
+  ballGroup.add(notchRing);
+
+  const bottomCapGeo = new THREE.SphereGeometry(
+    1.78,
+    56,
+    32,
+    0,
+    Math.PI * 2,
+    Math.PI * 0.67,
+    Math.PI * 0.33
+  );
+  const bottomCap = new THREE.Mesh(bottomCapGeo, shellMaterial);
+  ballGroup.add(bottomCap);
+
+  const bottomRim = new THREE.Mesh(
+    new THREE.TorusGeometry(1.78 * Math.sin(Math.PI * 0.67), 0.036, 16, 64),
+    shellMaterial
+  );
+  bottomRim.rotation.x = Math.PI / 2;
+  bottomRim.position.y = 1.78 * Math.cos(Math.PI * 0.67);
+  ballGroup.add(bottomRim);
+
+  // Mouse Parallax, Interactive Drag-to-Spin, and Click-to-Open Track Record
+  let targetRotX = 0;
+  let targetRotY = 0;
+  let isDragging = false;
+  let downX = 0;
+  let downY = 0;
+  let prevX = 0;
+  let prevY = 0;
+  let dragSpinY = 0;
+  let dragSpinX = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    targetRotY = nx * 0.28;
+    targetRotX = ny * 0.18;
+
+    if (isDragging) {
+      dragSpinY += (e.clientX - prevX) * 0.008;
+      dragSpinX += (e.clientY - prevY) * 0.006;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    }
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    downX = e.clientX;
+    downY = e.clientY;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (isDragging) {
+      const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+      isDragging = false;
+      // Treat a clean click on the 3D globe as opening the separate Track Record view
+      if (moved < 6 && e.target === canvas) {
+        openTrackModalFn();
+      }
+    }
+  });
+
+  // Resize Handler
+  const handleResize = () => {
+    if (!parent.clientWidth || !parent.clientHeight) return;
+    camera.aspect = parent.clientWidth / parent.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(parent.clientWidth, parent.clientHeight);
+  };
+  window.addEventListener('resize', handleResize);
+
+  // Smooth 60 FPS Animation Loop
+  const clock = new THREE.Clock();
+  const animate = () => {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    // Smooth continuous clockwise rotation of the intricate architectural core
+    latticeGroup.rotation.y = -t * 0.42 + dragSpinY;
+    // Gentle counter-drift on outer shell + mouse tilt
+    ballGroup.rotation.y = Math.sin(t * 0.35) * 0.18 + targetRotY + dragSpinY * 0.35;
+    ballGroup.rotation.x = 0.22 + targetRotX + Math.max(-0.5, Math.min(0.5, dragSpinX * 0.35));
+
+    // Smooth levitation bobbing
+    sculptureGroup.position.y = 0.06 + Math.sin(t * 1.35) * 0.12;
+
+    renderer.render(scene, camera);
+  };
+
+  animate();
+}
