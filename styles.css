@@ -2458,85 +2458,137 @@ a {
   width: 100%;
 }
 
-.ed-contact-panel {
-  background: #FFFFFF;
-  border-radius: 22px;
-  padding: 34px 36px;
-  border: 1px solid rgba(20, 24, 31, 0.08);
+/* Big Fluorescence Blue Contact Details & Quotation Strip */
+.ed-contact-strip {
+  position: relative;
+  background: linear-gradient(135deg, #00AEEF 0%, #0284C7 55%, #0369A1 100%);
+  border-radius: 24px;
+  padding: 44px 48px;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 36px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
   align-items: center;
   margin-bottom: 40px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -18px rgba(2, 132, 199, 0.45);
+}
+
+.ed-contact-strip-glow {
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ed-strip-details {
+  position: relative;
+  z-index: 2;
+}
+
+.ed-eyebrow-light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ed-line-light {
+  background: #FFFFFF;
 }
 
 .ed-partner-card {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 14px 0 20px;
+  margin: 14px 0 22px;
 }
 
-.ed-partner-card h3 {
-  font-size: 1.25rem;
+.ed-avatar-glass {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.ed-partner-card-light h3 {
+  font-size: 1.45rem;
   font-weight: 700;
-  color: #14181F;
+  color: #FFFFFF;
+  line-height: 1.15;
 }
 
-.ed-partner-card p {
-  font-size: 0.88rem;
+.ed-partner-card-light p {
+  font-size: 0.92rem;
   font-weight: 600;
-  color: #0284C7;
+  color: rgba(255, 255, 255, 0.86);
+  margin-top: 2px;
 }
 
-.ed-partner-links {
+.ed-strip-links {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ed-partner-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: #14181F;
-  transition: color 0.2s ease;
-}
-
-.ed-partner-link svg {
-  color: #00AEEF;
-}
-
-.ed-partner-link:hover {
-  color: #00AEEF;
-}
-
-.ed-quick-form {
-  display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-.ed-quick-form input,
-.ed-quick-form textarea {
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 12px;
-  border: 1px solid #E5E7EB;
-  background: #F9FAFB;
-  color: #14181F;
-  font-family: inherit;
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+.ed-strip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.ed-quick-form input:focus,
-.ed-quick-form textarea:focus {
-  border-color: #00AEEF;
-  background: #FFFFFF;
+.ed-strip-link svg {
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.ed-strip-link:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.ed-strip-quote {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding-left: 36px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ed-quote-mark {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.2rem;
+  line-height: 0.7;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 10px;
+}
+
+.ed-strip-quote p {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.16rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.ed-strip-quote footer {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .ed-footer {
@@ -2583,8 +2635,20 @@ a {
   .ed-split-layout,
   .ed-process-grid,
   .ed-orm-grid,
-  .ed-contact-panel {
+  .ed-contact-strip {
     grid-template-columns: 1fr;
+  }
+
+  .ed-contact-strip {
+    padding: 34px 28px;
+    gap: 28px;
+  }
+
+  .ed-strip-quote {
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
   }
 
   .ed-orm-lead {
