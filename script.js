@@ -27,6 +27,20 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // Automatically increment years of experience every calendar year (base year: 2026)
+  const updateAutoExperience = () => {
+    const currentYear = new Date().getFullYear();
+    document.querySelectorAll('.auto-exp[data-exp-base]').forEach((el) => {
+      const baseExp = parseInt(el.dataset.expBase, 10);
+      const baseYear = parseInt(el.dataset.expYear, 10) || 2026;
+      if (!Number.isNaN(baseExp)) {
+        const yearsPassed = Math.max(0, currentYear - baseYear);
+        el.textContent = String(baseExp + yearsPassed);
+      }
+    });
+  };
+  updateAutoExperience();
+
   // Mobile Menu Toggle
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
