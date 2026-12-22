@@ -117,12 +117,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initialize Track Record Separate Modal + Leader Zoom Profile Modal + 3D Rotating Globe + Solar System Client Orbit + Cat & Rat Cursor
+  // Initialize Track Record Modal + Leader Zoom Modal + 3D Globe + Solar System Orbit + Cat & Rat + Crazy Interactive UX
   initTrackRecordModal();
   initLeaderProfileModal();
   initRotatingHeroBall();
   initSolarSystemClients();
   initCatAndRatCursor();
+  initAccordionGallery();
+  initInteractiveCardsAndMagnetics();
 });
 
 function initCatAndRatCursor() {
@@ -861,5 +863,62 @@ function initLeaderProfileModal() {
     if (e.key === 'Escape') closeModal();
     if (e.key === 'ArrowLeft') renderLeader(activeIndex - 1);
     if (e.key === 'ArrowRight') renderLeader(activeIndex + 1);
+  });
+}
+
+function initAccordionGallery() {
+  const gallery = document.getElementById('accordionGallery');
+  if (!gallery) return;
+  const panels = Array.from(gallery.querySelectorAll('.ed-acc-panel'));
+  const activate = (target) => {
+    panels.forEach((p) => p.classList.toggle('active', p === target));
+  };
+  panels.forEach((panel) => {
+    panel.addEventListener('mouseenter', () => activate(panel));
+    panel.addEventListener('click', () => activate(panel));
+  });
+}
+
+function initInteractiveCardsAndMagnetics() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  // 3D Perspective Tilt + Luminous Fluorescence Blue Cursor Spotlight
+  const cardSelectors = '.ed-svc-card, .ed-dark-showcase, .ed-leader-card, .ed-why-card';
+  document.querySelectorAll(cardSelectors).forEach((card) => {
+    card.classList.add('tilt-card');
+    const spot = document.createElement('span');
+    spot.className = 'card-spotlight';
+    spot.setAttribute('aria-hidden', 'true');
+    card.appendChild(spot);
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -9;
+      const ry = ((x / rect.width) - 0.5) * 9;
+      card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+      card.style.setProperty('--my', `${y.toFixed(1)}px`);
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // Magnetic Pull on Key CTA Buttons
+  const magSelectors = '.btn-amber, .ed-cta-pill, .ed-pill-outline, .ed-strip-link';
+  document.querySelectorAll(magSelectors).forEach((btn) => {
+    btn.classList.add('magnetic-btn');
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
   });
 }
