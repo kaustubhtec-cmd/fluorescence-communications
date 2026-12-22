@@ -4596,3 +4596,93 @@ p,
   text-transform: uppercase;
   color: rgba(148, 163, 184, 0.55);
 }
+
+/* ============================================================
+   STICKY OVERLAPPING PAGE-DECK SCROLL ANIMATION
+   Each section glides up and overlaps the previous page cleanly
+============================================================ */
+main {
+  overflow-x: clip;
+}
+
+#hero.hero-split {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transform-origin: center top;
+  will-change: transform, filter;
+}
+
+.ed-marquee-band {
+  position: relative;
+  z-index: 18;
+  box-shadow: 0 -16px 40px -10px rgba(9, 15, 28, 0.25);
+}
+
+main > .ed-section {
+  position: sticky;
+  top: 0;
+  border-radius: 38px 38px 0 0;
+  margin-top: -22px;
+  padding-top: 104px;
+  border-top: 1px solid rgba(0, 174, 239, 0.24) !important;
+  box-shadow: 0 -24px 64px -14px rgba(10, 18, 32, 0.22);
+  background-color: #F6F5F2 !important;
+  background-image:
+    radial-gradient(rgba(2, 132, 199, 0.1) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(246, 245, 242, 0.98) 26%) !important;
+  background-size: 28px 28px, 100% 100% !important;
+  transform-origin: center top;
+  will-change: transform, filter;
+}
+
+main > .ed-section:nth-of-type(even) {
+  background-color: #EEF6FC !important;
+  background-image:
+    radial-gradient(rgba(0, 174, 239, 0.13) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(238, 246, 252, 0.98) 26%) !important;
+  background-size: 32px 32px, 100% 100% !important;
+}
+
+/* First editorial sheet sits flush below marquee */
+#who-we-are.ed-section {
+  margin-top: 0;
+  border-radius: 0;
+  padding-top: 88px;
+}
+
+/* Explicit ascending stacking order so each incoming page overlaps the previous one */
+#who-we-are { z-index: 20; }
+#what-we-do { z-index: 30; }
+#our-difference { z-index: 40; }
+#leadership { z-index: 50; }
+#orm { z-index: 60; }
+#visual-craft { z-index: 70; }
+#why-fluorescence { z-index: 80; }
+#contact { z-index: 90; }
+
+/* Subtle top handle bar pill on each overlapping sheet for tactile luxury cue */
+main > .ed-section:not(#who-we-are)::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 174, 239, 0.25), rgba(0, 174, 239, 0.72), rgba(0, 174, 239, 0.25));
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  #hero.hero-split,
+  main > .ed-section {
+    position: relative;
+    top: auto !important;
+    margin-top: 0;
+    border-radius: 24px 24px 0 0;
+    transform: none !important;
+    filter: none !important;
+  }
+}

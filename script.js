@@ -213,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initInteractiveCardsAndMagnetics();
   initAmbientConstellationCanvas();
   initStatCountUpsAndOrmSpine();
+  initStickyStackingPages();
 });
 
 function initCatAndRatCursor() {
@@ -1126,4 +1127,73 @@ function initStatCountUpsAndOrmSpine() {
     }, { threshold: 0.25 });
     ormSteps.forEach((row) => ormObserver.observe(row));
   }
+}
+
+function initStickyStackingPages() {
+  const sheets = Array.from(document.querySelectorAll('main > section'));
+  if (!sheets.length) return;
+
+  const updateStickyOffsets = () => {
+    const isDesktop = window.innerWidth > 768;
+    const vh = window.innerHeight;
+    sheets.forEach((sec, idx) => {
+      if (!isDesktop || idx === sheets.length - 1) {
+        sec.style.top = '';
+        return;
+      }
+      const h = sec.offsetHeight;
+      // Pin at top if section fits viewport; otherwise scroll to its bottom first, then pin!
+      const topOffset = h > vh ? Math.round(vh - h) : 0;
+      sec.style.top = `${topOffset}px`;
+    });
+  };
+
+  let rafPending = false;
+  const updateRecedingDepth = () => {
+    rafPending = false;
+    if (window.innerWidth <= 768) {
+      sheets.forEach((sec) => {
+        sec.style.transform = '';
+        sec.style.filter = '';
+      });
+      return;
+    }
+
+    const vh = window.innerHeight;
+    for (let i = 0; i < sheets.length - 1; i++) {
+      const current = sheets[i];
+      const next = sheets[i + 1];
+      const nextTop = next.getBoundingClientRect().top;
+
+      // As the next sheet glides up from bottom of viewport to cover current sheet
+      if (nextTop < vh && nextTop > -60) {
+        const progress = Math.max(0, Math.min(1, 1 - nextTop / vh));
+        const scale = 1 - progress * 0.042;
+        const dim = 1 - progress * 0.07;
+        current.style.transform = `scale(${scale.toFixed(4)})`;
+        current.style.filter = `brightness(${dim.toFixed(3)})`;
+      } else if (nextTop >= vh) {
+        current.style.transform = '';
+        current.style.filter = '';
+      }
+    }
+  };
+
+  const onScroll = () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateRecedingDepth);
+    }
+  };
+
+  updateStickyOffsets();
+  updateRecedingDepth();
+  window.addEventListener('resize', () => {
+    updateStickyOffsets();
+    updateRecedingDepth();
+  });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // Recalculate once fonts & images settle
+  setTimeout(updateStickyOffsets, 600);
+  setTimeout(updateStickyOffsets, 1800);
 }
