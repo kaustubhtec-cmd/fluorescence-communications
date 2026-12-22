@@ -2891,10 +2891,7 @@ a {
    INTERACTIVE RAT CURSOR & SMALL CHASING CAT
 ============================================================ */
 body.cat-mode-active,
-body.cat-mode-active a,
-body.cat-mode-active button,
-body.cat-mode-active input,
-body.cat-mode-active textarea {
+body.cat-mode-active * {
   cursor: none !important;
 }
 
@@ -2902,7 +2899,7 @@ body.cat-mode-active textarea {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 3000;
+  z-index: 12000;
   pointer-events: none;
   opacity: 0;
   transform: translate(-100px, -100px);
@@ -2936,7 +2933,7 @@ body.cat-mode-active .rat-cursor.ready {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 2900;
+  z-index: 11900;
   pointer-events: none;
   opacity: 0;
   transform: translate(-120px, -120px);
@@ -3017,7 +3014,7 @@ body.cat-mode-active .cat-follower.ready {
   position: fixed;
   right: 18px;
   bottom: 14px;
-  z-index: 2950;
+  z-index: 11950;
   background: transparent;
   border: none;
   padding: 4px;
