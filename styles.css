@@ -4349,3 +4349,34 @@ main {
   0%, 55% { left: -60%; }
   100% { left: 140%; }
 }
+
+/* Luxury Editorial Small-Text & Body Typography (Raleway) */
+body,
+p,
+.ed-eyebrow,
+.nav-links a,
+.ed-about-block p,
+.ed-svc-card p,
+.ed-dark-showcase p,
+.ed-leader-role,
+.ed-leader-bio,
+.ed-orm-kicker,
+.ed-orm-bio,
+.ed-step-row p,
+.ed-acc-content p,
+.ed-why-card p,
+.ed-cta-text p,
+.ed-strip-link,
+.ed-footer-nav a,
+.ed-footer-right,
+.leader-modal-bio,
+.leader-modal-role,
+.leader-modal-tag {
+  font-family: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.ed-step-row h4 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+}
