@@ -1,3 +1,5 @@
+'use strict';
+
 // Fluorescence Communications — Interactive UI & 3D Rotating Architectural Sphere
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -892,7 +894,7 @@ function initLeaderProfileModal() {
     roleEl.textContent = `${person.role} | ${expYears(person.baseExp)}`;
     bioEl.textContent = person.bio;
 
-    tagsEl.innerHTML = '';
+    tagsEl.replaceChildren();
     person.tags.forEach((tag) => {
       const span = document.createElement('span');
       span.className = 'leader-modal-tag';
@@ -900,7 +902,7 @@ function initLeaderProfileModal() {
       tagsEl.appendChild(span);
     });
 
-    contactEl.innerHTML = '';
+    contactEl.replaceChildren();
     if (person.phone) {
       const tel = document.createElement('a');
       tel.className = 'leader-contact-btn';
