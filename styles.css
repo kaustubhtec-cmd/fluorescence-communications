@@ -3669,6 +3669,18 @@ body.cat-mode-active .cat-follower.ready {
   font-size: 2.3rem;
 }
 
+.ed-stat strong .auto-exp {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  display: inline;
+  margin: 0;
+}
+
+.ed-split-left .ed-title {
+  font-size: clamp(2.05rem, 2.85vw, 2.7rem);
+}
+
 /* ============================================================
    EDITORIAL MARQUEE RIBBON & BESPOKE ABSTRACT STUDIO ARTWORK
    Clean, luxury, non-overloading visual elevation
