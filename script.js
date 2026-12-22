@@ -133,8 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initialize Track Record Separate Modal + 3D Rotating Globe + Solar System Client Orbit + Cat & Rat Cursor
+  // Initialize Track Record Separate Modal + Leader Zoom Profile Modal + 3D Rotating Globe + Solar System Client Orbit + Cat & Rat Cursor
   initTrackRecordModal();
+  initLeaderProfileModal();
   initRotatingHeroBall();
   initSolarSystemClients();
   initCatAndRatCursor();
@@ -723,4 +724,158 @@ function initRotatingHeroBall() {
   };
 
   animate();
+}
+
+function initLeaderProfileModal() {
+  const modal = document.getElementById('leaderModal');
+  if (!modal) return;
+
+  const backdrop = document.getElementById('leaderModalBackdrop');
+  const closeBtn = document.getElementById('leaderModalClose');
+  const prevBtn = document.getElementById('leaderModalPrev');
+  const nextBtn = document.getElementById('leaderModalNext');
+  const avatarEl = document.getElementById('leaderModalAvatar');
+  const expEl = document.getElementById('leaderModalExp');
+  const nameEl = document.getElementById('leaderModalName');
+  const roleEl = document.getElementById('leaderModalRole');
+  const bioEl = document.getElementById('leaderModalBio');
+  const tagsEl = document.getElementById('leaderModalTags');
+  const contactEl = document.getElementById('leaderModalContact');
+  const counterEl = document.getElementById('leaderModalCounter');
+
+  const yearsPassed = Math.max(0, new Date().getFullYear() - 2026);
+  const expYears = (base) => `${base + yearsPassed}+ Yrs`;
+
+  const leaders = [
+    {
+      id: 'hemant-sharma',
+      initials: 'HS',
+      name: 'Hemant Sharma',
+      role: 'Partner · Media & Business Development',
+      baseExp: 20,
+      bio: 'Senior media and business development leader with extensive experience across Hindustan Times, Business Standard, India Today, and Red FM. Drives strategic client partnerships, integrated media planning, and business-first communication growth across Delhi & Meerut.',
+      tags: ['Strategic Media Planning', 'Business Development', 'Print, TV & Radio', 'Client Partnerships'],
+      phone: '9899060603',
+      email: 'hemantfcom@gmail.com',
+    },
+    {
+      id: 'harish-joshi',
+      initials: 'HJ',
+      name: 'Harish Joshi',
+      role: 'Creative Strategy',
+      baseExp: 20,
+      bio: 'Creative leadership across Jagran Prakashan & Hindustan Times. Specializes in translating complex business objectives into high-retention creative narratives and multi-platform campaign architecture.',
+      tags: ['Creative Strategy', 'Editorial Leadership', 'Brand Storytelling', 'Campaign Architecture'],
+    },
+    {
+      id: 'devender-singh',
+      initials: 'DS',
+      name: 'Devender Singh',
+      role: 'Visual Communication',
+      baseExp: 19,
+      bio: 'Visualisation expert across top publication environments. Crafts distinctive visual systems, publication-grade layouts, and high-impact brand assets that elevate clarity and recall.',
+      tags: ['Visual Communication', 'Publication Design', 'Visualisation', 'Brand Identity'],
+    },
+    {
+      id: 'rizwan-khan',
+      initials: 'RK',
+      name: 'Rizwan Khan',
+      role: 'Creative & Brand Comms',
+      baseExp: 25,
+      bio: 'Advertising & consumer campaigns veteran across leading agencies. Brings deep experience in building integrated brand communications and high-impact consumer storytelling.',
+      tags: ['Creative & Brand Comms', 'Consumer Campaigns', 'Advertising Strategy', 'Integrated Storytelling'],
+    },
+    {
+      id: 'rajiv-chhibber',
+      initials: 'RC',
+      name: 'Dr. Rajiv Chhibber - Advisor',
+      role: 'Corporate Affairs, Policy & Comms',
+      baseExp: 22,
+      bio: 'Senior advisor specializing in corporate affairs, public policy, sustainability, pharma, medical devices, and media strategy — guiding organizations through complex stakeholder and regulatory environments.',
+      tags: ['Corporate Affairs', 'Public Policy', 'Sustainability & Pharma', 'Medical Devices & Media Strategy'],
+    },
+    {
+      id: 'nainakshi-sharma',
+      initials: 'NS',
+      name: 'Nainakshi Sharma – ORM Lead',
+      role: 'Online Reputation Management Lead',
+      baseExp: 16,
+      bio: 'Handled Indigo Airlines, Delhivery, and many more clients across verticals. Leads comprehensive reputation audits, real-time brand monitoring, review workflows, positive SEO asset plans, and crisis management playbooks.',
+      tags: ['Online Reputation Management', 'Brand Monitoring', 'SEO Asset Plans', 'Crisis Management'],
+    },
+  ];
+
+  let activeIndex = 0;
+
+  const renderLeader = (idx) => {
+    activeIndex = (idx + leaders.length) % leaders.length;
+    const person = leaders[activeIndex];
+    avatarEl.textContent = person.initials;
+    expEl.textContent = `${expYears(person.baseExp)} Experience`;
+    nameEl.textContent = person.name;
+    roleEl.textContent = `${person.role} | ${expYears(person.baseExp)}`;
+    bioEl.textContent = person.bio;
+
+    tagsEl.innerHTML = '';
+    person.tags.forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'leader-modal-tag';
+      span.textContent = tag;
+      tagsEl.appendChild(span);
+    });
+
+    contactEl.innerHTML = '';
+    if (person.phone) {
+      const tel = document.createElement('a');
+      tel.className = 'leader-contact-btn';
+      tel.href = `tel:+91${person.phone}`;
+      tel.textContent = `Call ${person.phone}`;
+      contactEl.appendChild(tel);
+    }
+    if (person.email) {
+      const mail = document.createElement('a');
+      mail.className = 'leader-contact-btn';
+      mail.href = `mailto:${person.email}`;
+      mail.textContent = person.email;
+      contactEl.appendChild(mail);
+    }
+
+    counterEl.textContent = `${activeIndex + 1} / ${leaders.length}`;
+  };
+
+  const openModal = (leaderId) => {
+    const idx = leaders.findIndex((l) => l.id === leaderId);
+    renderLeader(idx >= 0 ? idx : 0);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-leader-id]').forEach((card) => {
+    card.addEventListener('click', () => openModal(card.dataset.leaderId));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(card.dataset.leaderId);
+      }
+    });
+  });
+
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (prevBtn) prevBtn.addEventListener('click', () => renderLeader(activeIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => renderLeader(activeIndex + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') renderLeader(activeIndex - 1);
+    if (e.key === 'ArrowRight') renderLeader(activeIndex + 1);
+  });
 }
