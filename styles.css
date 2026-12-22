@@ -3741,27 +3741,27 @@ body.cat-mode-active .cat-follower.ready {
 }
 
 .ed-art-strategy {
-  background-image: url('assets/illus-media.jpg') !important;
+  background-image: url('assets/illus-media.jpg?v=2') !important;
 }
 
 .ed-art-reputation {
-  background-image: url('assets/illus-pr.jpg') !important;
+  background-image: url('assets/illus-pr.jpg?v=2') !important;
 }
 
 .ed-art-brand {
-  background-image: url('assets/illus-brand.jpg') !important;
+  background-image: url('assets/illus-brand.jpg?v=2') !important;
 }
 
 .ed-art-thought {
-  background-image: url('assets/illus-thought.jpg') !important;
+  background-image: url('assets/illus-thought.jpg?v=2') !important;
 }
 
 .ed-art-campaign {
-  background-image: url('assets/illus-campaign.jpg') !important;
+  background-image: url('assets/illus-campaign.jpg?v=2') !important;
 }
 
 .ed-art-creative {
-  background-image: url('assets/illus-creative.jpg') !important;
+  background-image: url('assets/illus-creative.jpg?v=2') !important;
 }
 
 .ed-svc-card:hover .ed-svc-art {
@@ -3781,25 +3781,25 @@ body.cat-mode-active .cat-follower.ready {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.56;
+  opacity: 0.68;
   transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .ed-dark-showcase:nth-child(1)::before {
-  background-image: url('assets/illus-creative.jpg');
+  background-image: url('assets/illus-creative.jpg?v=2');
 }
 
 .ed-dark-showcase:nth-child(2)::before {
-  background-image: url('assets/illus-brand.jpg');
+  background-image: url('assets/illus-brand.jpg?v=2');
 }
 
 .ed-dark-showcase:nth-child(3)::before {
-  background-image: url('assets/illus-media.jpg');
+  background-image: url('assets/illus-media.jpg?v=2');
 }
 
 .ed-dark-showcase:nth-child(4)::before {
-  background-image: url('assets/illus-thought.jpg');
+  background-image: url('assets/illus-thought.jpg?v=2');
 }
 
 .ed-dark-showcase::after {
@@ -3824,8 +3824,8 @@ body.cat-mode-active .cat-follower.ready {
 .ed-orm-lead {
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(13, 17, 23, 0.72) 0%, rgba(13, 17, 23, 0.9) 100%),
-    url('assets/illus-pr.jpg') center/cover no-repeat !important;
+    linear-gradient(180deg, rgba(13, 17, 23, 0.62) 0%, rgba(13, 17, 23, 0.88) 100%),
+    url('assets/illus-pr.jpg?v=2') center/cover no-repeat !important;
   box-shadow: 0 24px 50px -20px rgba(2, 132, 199, 0.32);
 }
 
