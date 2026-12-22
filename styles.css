@@ -3914,17 +3914,17 @@ body.cat-mode-active .cat-follower.ready {
 
 .ed-acc-vertical {
   position: absolute;
-  bottom: 28px;
+  bottom: 26px;
   left: 50%;
   z-index: 3;
-  transform: translateX(-50%) rotate(-90deg);
-  transform-origin: center center;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
   white-space: nowrap;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.88);
   opacity: 1;
   transition: opacity 0.28s ease;
   pointer-events: none;
@@ -4028,6 +4028,7 @@ body.cat-mode-active .cat-follower.ready {
   }
 
   .ed-acc-vertical {
+    writing-mode: horizontal-tb;
     transform: none;
     left: 24px;
     bottom: 22px;
