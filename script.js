@@ -128,9 +128,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Scroll Progress + Navbar Sticky State + Active Nav Highlight
+  // Scroll Progress + Navbar Sticky State + Active Nav & Section Rail Highlight
   const sections = document.querySelectorAll('main section[id]');
   const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+  const railItems = document.querySelectorAll('#sectionRail a[data-section]');
 
   const handleScroll = () => {
     const scrollTop = window.scrollY;
@@ -145,10 +146,10 @@ document.addEventListener('DOMContentLoaded', () => {
       navbar.classList.toggle('scrolled', scrollTop > 40);
     }
 
-    let currentId = '';
+    let currentId = 'hero';
     sections.forEach((sec) => {
-      const top = sec.offsetTop - 130;
-      if (scrollTop >= top) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.42) {
         currentId = sec.getAttribute('id');
       }
     });
@@ -156,6 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
     navItems.forEach((link) => {
       const href = link.getAttribute('href').slice(1);
       link.classList.toggle('active', href === currentId);
+    });
+
+    railItems.forEach((dot) => {
+      dot.classList.toggle('active', dot.dataset.section === currentId);
     });
   };
 
