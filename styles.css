@@ -4034,3 +4034,317 @@ body.cat-mode-active .cat-follower.ready {
     bottom: 22px;
   }
 }
+
+/* ============================================================
+   ₹2L LUXURY AGENCY BACKGROUND TEMPLATE & SECTION-BY-SECTION
+   KINETIC MOTION SYSTEM
+============================================================ */
+.luxury-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.aurora-blob-1 {
+  width: 540px;
+  height: 540px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(0, 174, 239, 0.52) 0%, transparent 72%);
+  animation: auroraDriftA 18s ease-in-out infinite alternate;
+}
+
+.aurora-blob-2 {
+  width: 620px;
+  height: 620px;
+  top: 38%;
+  right: -160px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.42) 0%, transparent 72%);
+  animation: auroraDriftB 22s ease-in-out infinite alternate;
+}
+
+.aurora-blob-3 {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  left: 24%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, transparent 72%);
+  animation: auroraDriftC 20s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftA {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(110px, 80px) scale(1.16); }
+}
+
+@keyframes auroraDriftB {
+  0% { transform: translate(0, 0) scale(1.06); }
+  100% { transform: translate(-120px, -90px) scale(0.94); }
+}
+
+@keyframes auroraDriftC {
+  0% { transform: translate(0, 0) scale(0.95); }
+  100% { transform: translate(90px, -70px) scale(1.15); }
+}
+
+/* Keep main sections above ambient background while letting subtle aura + dot-grid shine through */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.ed-section {
+  background: rgba(246, 245, 242, 0.78) !important;
+  background-image: radial-gradient(rgba(2, 132, 199, 0.11) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+  backdrop-filter: blur(2px);
+}
+
+.ed-section:nth-of-type(even) {
+  background: rgba(239, 247, 252, 0.76) !important;
+  background-image: radial-gradient(rgba(0, 174, 239, 0.14) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+}
+
+/* 1. HERO: Staggered Kinetic Line Entrance + Button Light Shimmer */
+.hero-display .hero-line {
+  animation: heroKineticSlide 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-display .line-1 { animation-delay: 0.06s; }
+.hero-display .line-2 { animation-delay: 0.15s; }
+.hero-display .line-3 { animation-delay: 0.24s; }
+.hero-display .line-4 { animation-delay: 0.33s; }
+.hero-display .line-5 { animation-delay: 0.44s; }
+
+@keyframes heroKineticSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) skewY(2deg);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) skewY(0deg);
+    filter: blur(0);
+  }
+}
+
+.btn-amber {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-amber::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  animation: btnShimmerSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btnShimmerSweep {
+  0%, 62% { left: -120%; }
+  100% { left: 160%; }
+}
+
+/* Marquee interactive pause & star glow */
+.ed-marquee-band:hover .ed-marquee-track {
+  animation-play-state: paused;
+}
+
+.ed-marquee-track i {
+  animation: starPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+  0% { opacity: 0.55; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.25); text-shadow: 0 0 12px #00AEEF; }
+}
+
+/* 2. WHO WE ARE: Rotating Starburst + Animated Eyebrow Bar + Floating Stat Cards */
+.ed-starburst svg {
+  animation: slowSpin 16s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ed-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.ed-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #FFFFFF, transparent);
+  animation: lineShimmer 3s ease-in-out infinite;
+}
+
+@keyframes lineShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.ed-about-block {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.ed-about-block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 38px -18px rgba(0, 174, 239, 0.25);
+}
+
+/* 3. WHAT WE DO: Gentle Floating Stagger & Glowing Icon Ring */
+.ed-svc-card .ed-svc-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ed-svc-card:hover .ed-svc-icon {
+  transform: rotate(-8deg) scale(1.12);
+  background: #00AEEF;
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px -6px rgba(0, 174, 239, 0.65);
+}
+
+/* 4. OUR DIFFERENCE: Luminous Animated Border Sheen + Arrow Slide */
+.ed-dark-showcase {
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-dark-showcase:hover {
+  border-color: rgba(0, 174, 239, 0.72);
+  box-shadow: 0 28px 60px -18px rgba(0, 174, 239, 0.36);
+}
+
+.ed-dark-showcase .ed-showcase-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease;
+}
+
+.ed-dark-showcase:hover .ed-showcase-arrow {
+  transform: translateX(4px) scale(1.1);
+  background: #00AEEF;
+  color: #FFFFFF;
+}
+
+/* 5. LEADERSHIP: Glowing Avatar Halo Pulse + 3D Lift */
+.ed-leader-card .ed-leader-avatar {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.3s ease;
+}
+
+.ed-leader-card:hover .ed-leader-avatar {
+  transform: scale(1.08);
+  background: #00AEEF;
+  box-shadow: 0 0 0 6px rgba(0, 174, 239, 0.18), 0 12px 24px -6px rgba(0, 174, 239, 0.5);
+}
+
+/* 6. ORM: Animated Vertical Luminous Spine + Step Hover Slide */
+.ed-orm-list {
+  position: relative;
+}
+
+.ed-orm-list .ed-step-row {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease;
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+
+.ed-orm-list .ed-step-row:hover {
+  transform: translateX(8px);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 32px -18px rgba(0, 174, 239, 0.32);
+}
+
+.ed-orm-list .ed-step-row.step-lit .ed-step-num {
+  background: #00AEEF;
+  color: #FFFFFF;
+  border-color: #00AEEF;
+  box-shadow: 0 8px 20px -6px rgba(0, 174, 239, 0.65);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 7. WHY FLUORESCENCE: Animated Top Light Beam Sweep on Hover */
+.ed-why-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ed-why-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0369A1, #00AEEF, #38BDF8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-why-card:hover::before {
+  transform: scaleX(1);
+}
+
+.ed-why-card:hover .ed-svc-icon {
+  transform: translateY(-3px) scale(1.1);
+  background: #00AEEF;
+  color: #FFFFFF;
+  box-shadow: 0 10px 20px -6px rgba(0, 174, 239, 0.55);
+}
+
+/* 8. CONTACT: Animated Sweeping Aurora Flare & Liquid Shimmer on Blue Strip */
+.ed-cta-flare {
+  animation: ctaFlareOrbit 7s ease-in-out infinite alternate;
+}
+
+@keyframes ctaFlareOrbit {
+  0% { transform: translate(-40px, -50%) scale(0.95); opacity: 0.72; }
+  100% { transform: translate(60px, -50%) scale(1.22); opacity: 1; }
+}
+
+.ed-contact-strip::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -60%;
+  width: 45%;
+  height: 180%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  transform: rotate(12deg);
+  animation: stripLiquidSheen 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes stripLiquidSheen {
+  0%, 55% { left: -60%; }
+  100% { left: 140%; }
+}

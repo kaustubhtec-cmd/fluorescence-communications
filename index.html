@@ -10,9 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
+
+  <!-- Living Luxury Ambient Background Layer (Interactive Constellation + Soft Aurora Blobs) -->
+  <div class="luxury-bg-layer" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+    <canvas id="bgAmbientCanvas" class="bg-ambient-canvas"></canvas>
+  </div>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -200,15 +208,15 @@
 
             <div class="ed-stats-row">
               <div class="ed-stat">
-                <strong><span class="auto-exp" data-exp-base="20" data-exp-year="2026">20</span>+ Yrs</strong>
+                <strong><span class="auto-exp count-up" data-exp-base="20" data-exp-year="2026" data-count-target="20">20</span>+ Yrs</strong>
                 <span>Senior Leadership</span>
               </div>
               <div class="ed-stat">
-                <strong>360°</strong>
+                <strong><span class="count-up" data-count-target="360">360</span>°</strong>
                 <span>Comms Ecosystem</span>
               </div>
               <div class="ed-stat">
-                <strong>100%</strong>
+                <strong><span class="count-up" data-count-target="100">100</span>%</strong>
                 <span>Business-First Focus</span>
               </div>
             </div>
@@ -834,6 +842,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
