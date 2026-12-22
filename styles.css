@@ -3376,3 +3376,106 @@ body.cat-mode-active .cat-follower.ready {
     padding-right: 24px;
   }
 }
+
+/* ============================================================
+   CREATIVE CALLIGRAPHY & EDITORIAL TYPOGRAPHY SYSTEM
+   Pairing expressive Dancing Script calligraphy with refined
+   Cormorant Garamond serif display & crisp Plus Jakarta Sans
+============================================================ */
+.hero-display .line-5.accent-amber {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  text-transform: none;
+  font-size: 1.38em;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.ed-title,
+.section-title,
+.ed-cta-text h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ed-title {
+  font-size: clamp(2.35rem, 3.8vw, 3.35rem);
+  line-height: 1.08;
+}
+
+.ed-accent {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 1.16em;
+  letter-spacing: 0.01em;
+  color: #00AEEF;
+  display: inline-block;
+}
+
+.ed-cta-text h2 {
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+}
+
+.ed-cta-text h2 .ed-accent {
+  font-size: 1.18em;
+}
+
+.ed-svc-card h3,
+.ed-dark-showcase h3,
+.ed-why-card h3,
+.ed-about-block h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.38rem;
+  letter-spacing: -0.01em;
+}
+
+.ed-leader-card h3,
+.ed-orm-lead h3,
+.ed-partner-card-light h3,
+.leader-modal-head h2 {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ed-leader-card h3 {
+  font-size: 1.65rem;
+  line-height: 1.18;
+}
+
+.ed-orm-lead h3 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.ed-partner-card-light h3 {
+  font-size: 1.95rem;
+  line-height: 1.12;
+}
+
+.leader-modal-head h2 {
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  line-height: 1.12;
+}
+
+.ed-strip-quote p {
+  font-family: 'Dancing Script', cursive;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+}
+
+.ed-quote-mark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 3.8rem;
+}
+
+.ed-stat strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 2.3rem;
+}
