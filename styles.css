@@ -3669,7 +3669,8 @@ body.cat-mode-active .cat-follower.ready {
   font-size: 2.3rem;
 }
 
-.ed-stat strong .auto-exp {
+.ed-stat strong .auto-exp,
+.ed-stat strong .count-up {
   font-size: inherit;
   font-weight: inherit;
   color: inherit;
