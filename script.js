@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAmbientConstellationCanvas();
   initStatCountUpsAndOrmSpine();
   initStickyStackingPages();
+  init3DSimulations();
 });
 
 function initCatAndRatCursor() {
@@ -1196,4 +1197,227 @@ function initStickyStackingPages() {
   // Recalculate once fonts & images settle
   setTimeout(updateStickyOffsets, 600);
   setTimeout(updateStickyOffsets, 1800);
+}
+
+function init3DSimulations() {
+  const setupInteractive3D = (canvasId, drawFn) => {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 300;
+    let h = 240;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      w = Math.max(160, rect.width || 300);
+      h = Math.max(160, rect.height || 240);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    let rotX = 0.35;
+    let rotY = 0;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let velX = 0;
+    let velY = 0.011;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      velY = dx * 0.008;
+      velX = dy * 0.008;
+      rotY += velY;
+      rotX += velX;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+    });
+
+    const project = (x, y, z, fov = 260) => {
+      // Rotate around X then Y
+      const cy = Math.cos(rotY), sy = Math.sin(rotY);
+      const cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      const scale = fov / (fov + z2 + 165);
+      return { x: w * 0.5 + x1 * scale, y: h * 0.47 + y2 * scale, z: z2, s: scale };
+    };
+
+    const start = performance.now();
+    const loop = (now) => {
+      requestAnimationFrame(loop);
+      const t = (now - start) * 0.001;
+      if (!dragging) {
+        rotY += velY;
+        rotX += velX;
+        velY += (0.009 - velY) * 0.03;
+        velX *= 0.94;
+      }
+      ctx.clearRect(0, 0, w, h);
+      drawFn(ctx, w, h, t, project);
+    };
+    requestAnimationFrame(loop);
+  };
+
+  // 1. WHAT WE DO: 3D Gyroscopic 360° Media Ecosystem Rings
+  setupInteractive3D('simMediaCanvas', (ctx, w, h, t, project) => {
+    const r = Math.min(w, h) * 0.32;
+    const rings = [
+      { tiltX: 0.3, tiltZ: 0.2, speed: 0.7, color: '#00AEEF' },
+      { tiltX: 1.35, tiltZ: -0.5, speed: -0.9, color: '#38BDF8' },
+      { tiltX: -0.85, tiltZ: 0.95, speed: 1.1, color: '#E0F2FE' },
+    ];
+
+    // Luminous core sphere
+    const core = project(0, 0, 0);
+    const grad = ctx.createRadialGradient(core.x, core.y, 2, core.x, core.y, 26);
+    grad.addColorStop(0, '#FFFFFF');
+    grad.addColorStop(0.35, '#00AEEF');
+    grad.addColorStop(1, 'rgba(0, 174, 239, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(core.x, core.y, 26, 0, Math.PI * 2);
+    ctx.fill();
+
+    rings.forEach((ring, ri) => {
+      const steps = 54;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        let x = Math.cos(a) * r;
+        let y = Math.sin(a) * r;
+        let z = 0;
+        const y1 = y * Math.cos(ring.tiltX + t * 0.35 * (ri + 1)) - z * Math.sin(ring.tiltX + t * 0.35 * (ri + 1));
+        const z1 = y * Math.sin(ring.tiltX + t * 0.35 * (ri + 1)) + z * Math.cos(ring.tiltX + t * 0.35 * (ri + 1));
+        const x2 = x * Math.cos(ring.tiltZ) - y1 * Math.sin(ring.tiltZ);
+        const y2 = x * Math.sin(ring.tiltZ) + y1 * Math.cos(ring.tiltZ);
+        const p = project(x2, y2, z1);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = ring.color;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Orbiting signal satellite dot
+      const sa = t * ring.speed * 1.4 + ri * 2.1;
+      let sx = Math.cos(sa) * r;
+      let sy = Math.sin(sa) * r;
+      const sy1 = sy * Math.cos(ring.tiltX + t * 0.35 * (ri + 1));
+      const sz1 = sy * Math.sin(ring.tiltX + t * 0.35 * (ri + 1));
+      const sx2 = sx * Math.cos(ring.tiltZ) - sy1 * Math.sin(ring.tiltZ);
+      const sy2 = sx * Math.sin(ring.tiltZ) + sy1 * Math.cos(ring.tiltZ);
+      const sp = project(sx2, sy2, sz1);
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, 4.2 * sp.s, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = '#00AEEF';
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+  });
+
+  // 2. OUR DIFFERENCE: 3D Connected Geodesic Sphere ("Connecting The Dots")
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const rawVerts = [
+    [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+    [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+    [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+  ];
+  const edges = [];
+  for (let i = 0; i < rawVerts.length; i++) {
+    for (let j = i + 1; j < rawVerts.length; j++) {
+      const d = Math.hypot(
+        rawVerts[i][0] - rawVerts[j][0],
+        rawVerts[i][1] - rawVerts[j][1],
+        rawVerts[i][2] - rawVerts[j][2]
+      );
+      if (d < 2.1) edges.push([i, j]);
+    }
+  }
+
+  setupInteractive3D('simDotsCanvas', (ctx, w, h, t, project) => {
+    const scale = Math.min(w, h) * 0.19;
+    const pts = rawVerts.map(([vx, vy, vz]) => project(vx * scale, vy * scale, vz * scale));
+
+    edges.forEach(([a, b]) => {
+      const p1 = pts[a];
+      const p2 = pts[b];
+      const depthAlpha = Math.max(0.14, Math.min(0.75, ((p1.s + p2.s) * 0.5 - 0.55) * 1.4));
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = `rgba(0, 174, 239, ${depthAlpha.toFixed(2)})`;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    });
+
+    pts.forEach((p, idx) => {
+      const pulse = 1 + Math.sin(t * 3 + idx) * 0.25;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.6 * p.s * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = idx % 3 === 0 ? '#FFFFFF' : '#38BDF8';
+      ctx.shadowColor = '#00AEEF';
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+  });
+
+  // 3. LEADERSHIP EMPTY 6TH SLOT: 3D Mathematical Torus-Knot Particle Core
+  setupInteractive3D('simLeadershipCanvas', (ctx, w, h, t, project) => {
+    const r = Math.min(w, h) * 0.22;
+    const total = 110;
+    const projected = [];
+    for (let i = 0; i < total; i++) {
+      const u = (i / total) * Math.PI * 2 + t * 0.35;
+      const p = 2, q = 3;
+      const rad = (2 + Math.cos(q * u)) * r * 0.48;
+      const x = rad * Math.cos(p * u);
+      const y = rad * Math.sin(p * u);
+      const z = Math.sin(q * u) * r * 0.72;
+      projected.push({ ...project(x, y, z), i });
+    }
+
+    ctx.beginPath();
+    projected.forEach((pt, idx) => {
+      if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(0, 174, 239, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    projected.sort((a, b) => a.z - b.z).forEach((pt) => {
+      const size = Math.max(1.2, 3.1 * pt.s);
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, size, 0, Math.PI * 2);
+      ctx.fillStyle = pt.i % 7 === 0 ? '#FFFFFF' : '#00AEEF';
+      ctx.globalAlpha = Math.max(0.25, Math.min(0.95, pt.s));
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  });
 }

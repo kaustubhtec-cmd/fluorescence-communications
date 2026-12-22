@@ -4686,3 +4686,179 @@ main > .ed-section:not(#who-we-are)::before {
     filter: none !important;
   }
 }
+
+/* ============================================================
+   ANIMATED SECTION IMAGES (LIVING CINEMAGRAPH KEN BURNS MOTION)
+============================================================ */
+.ed-svc-art {
+  animation: livingArtKenBurns 11s ease-in-out infinite alternate;
+}
+
+.ed-svc-card:nth-child(2) .ed-svc-art { animation-delay: -2.2s; animation-duration: 12.5s; }
+.ed-svc-card:nth-child(3) .ed-svc-art { animation-delay: -4.4s; animation-duration: 10.5s; }
+.ed-svc-card:nth-child(4) .ed-svc-art { animation-delay: -1.6s; animation-duration: 13s; }
+.ed-svc-card:nth-child(5) .ed-svc-art { animation-delay: -5.5s; animation-duration: 11.5s; }
+.ed-svc-card:nth-child(6) .ed-svc-art { animation-delay: -3.1s; animation-duration: 12s; }
+
+@keyframes livingArtKenBurns {
+  0% {
+    background-size: 112%;
+    background-position: 42% 46%;
+    filter: brightness(0.96) saturate(1.04);
+  }
+  50% {
+    background-size: 122%;
+    background-position: 58% 52%;
+    filter: brightness(1.06) saturate(1.16);
+  }
+  100% {
+    background-size: 115%;
+    background-position: 48% 56%;
+    filter: brightness(1.01) saturate(1.1);
+  }
+}
+
+/* Subtle moving light reflection sheen over animated card images */
+.ed-svc-art::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -80%;
+  width: 55%;
+  height: 160%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  transform: rotate(10deg);
+  animation: imgSheenDrift 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ed-svc-card:nth-child(even) .ed-svc-art::after {
+  animation-delay: -3.6s;
+}
+
+@keyframes imgSheenDrift {
+  0%, 55% { left: -80%; }
+  100% { left: 145%; }
+}
+
+.ed-dark-showcase::before {
+  animation: darkArtFloat 14s ease-in-out infinite alternate;
+}
+
+.ed-dark-showcase:nth-child(2)::before { animation-delay: -3.5s; }
+.ed-dark-showcase:nth-child(3)::before { animation-delay: -7s; }
+.ed-dark-showcase:nth-child(4)::before { animation-delay: -10.5s; }
+
+@keyframes darkArtFloat {
+  0% { transform: scale(1.04) translate(0px, 0px); opacity: 0.44; }
+  50% { transform: scale(1.13) translate(-8px, -5px); opacity: 0.56; }
+  100% { transform: scale(1.08) translate(6px, 4px); opacity: 0.48; }
+}
+
+.ed-acc-panel.active::before {
+  animation: galleryArtBreathe 12s ease-in-out infinite alternate;
+}
+
+@keyframes galleryArtBreathe {
+  0% { transform: scale(1.02) translateX(0px); }
+  100% { transform: scale(1.11) translateX(-10px); }
+}
+
+/* ============================================================
+   INTERACTIVE 3D SIMULATION BOXES IN EMPTY SPACES
+============================================================ */
+.sim-3d-box {
+  position: relative;
+  margin-top: 34px;
+  width: 100%;
+  max-width: 310px;
+  height: 250px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 45%, rgba(0, 174, 239, 0.14) 0%, rgba(11, 16, 26, 0.94) 72%);
+  border: 1px solid rgba(0, 174, 239, 0.28);
+  box-shadow: 0 24px 52px -22px rgba(2, 132, 199, 0.36);
+  overflow: hidden;
+}
+
+.sim-3d-dark {
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16) 0%, rgba(7, 11, 20, 0.96) 72%);
+}
+
+.sim-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sim-3d-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(224, 242, 254, 0.88);
+  background: rgba(8, 13, 24, 0.72);
+  border: 1px solid rgba(0, 174, 239, 0.32);
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+/* 6th Grid Slot in Leadership: Interactive 3D Synergy Card */
+.ed-leader-sim-card {
+  position: relative;
+  min-height: 230px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(0, 174, 239, 0.22) 0%, #0A0F1A 74%);
+  border: 1px solid rgba(0, 174, 239, 0.32);
+  box-shadow: 0 22px 48px -20px rgba(2, 132, 199, 0.36);
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-leader-sim-card .sim-3d-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.sim-card-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 11, 20, 0.88) 100%);
+  pointer-events: none;
+}
+
+.sim-card-footer span {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.sim-card-footer small {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #38BDF8;
+}
+
+@media (max-width: 1040px) {
+  .sim-3d-box {
+    max-width: 100%;
+    height: 220px;
+  }
+}

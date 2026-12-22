@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
 
@@ -305,6 +305,11 @@
               <span>Explore Capabilities</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
+
+            <div class="sim-3d-box reveal" aria-label="Interactive 3D 360-degree communications simulation">
+              <canvas id="simMediaCanvas" class="sim-3d-canvas"></canvas>
+              <span class="sim-3d-badge">360&deg; 3D SIMULATION &middot; DRAG</span>
+            </div>
           </div>
 
           <div class="ed-services-cards">
@@ -402,6 +407,11 @@
             <div class="ed-nav-arrows" aria-hidden="true">
               <span class="ed-circle-arrow">←</span>
               <span class="ed-circle-arrow">→</span>
+            </div>
+
+            <div class="sim-3d-box sim-3d-dark reveal" aria-label="Interactive 3D connected nodes simulation">
+              <canvas id="simDotsCanvas" class="sim-3d-canvas"></canvas>
+              <span class="sim-3d-badge">CONNECTING THE DOTS &middot; 3D</span>
             </div>
           </div>
 
@@ -523,6 +533,14 @@
             <p class="ed-leader-bio">Policy, sustainability, pharma, medical devices, and media strategy.</p>
             <span class="ed-leader-zoom-hint">View Profile &#8599;</span>
           </article>
+
+          <div class="ed-leader-sim-card reveal" style="--delay: 0.24s;" aria-label="Interactive 3D leadership synergy simulation">
+            <canvas id="simLeadershipCanvas" class="sim-3d-canvas"></canvas>
+            <div class="sim-card-footer">
+              <span>Collective Senior Synergy</span>
+              <small>Interactive 3D Core &middot; Drag</small>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -909,6 +927,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
