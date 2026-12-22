@@ -1,6 +1,92 @@
 // Fluorescence Communications — Interactive UI & 3D Rotating Architectural Sphere
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Tesla-Style Office Man Walking Across Fluorescence Logo (Auto + Scroll-Driven)
+  const officeLoader = document.getElementById('officeLoader');
+  if (officeLoader) {
+    const manRunner = document.getElementById('olManRunner');
+    const logoReveal = document.getElementById('olLogoReveal');
+    const trackFill = document.getElementById('olTrackFill');
+    const pctEl = document.getElementById('olPct');
+
+    let progress = 0; // 0 to 100
+    let targetProgress = 0;
+    let exited = false;
+    const autoSpeed = 0.036; // Smooth auto-walk across ~2.6s, accelerated anytime user scrolls
+    let lastTime = performance.now();
+
+    const finishLoader = () => {
+      if (exited) return;
+      exited = true;
+      officeLoader.classList.add('flash-ready');
+      setTimeout(() => {
+        officeLoader.classList.add('exit');
+      }, 260);
+      setTimeout(() => {
+        officeLoader.classList.add('done');
+        document.body.style.overflow = '';
+      }, 1150);
+    };
+
+    const renderWalk = (pct) => {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (manRunner) manRunner.style.left = `${clamped.toFixed(2)}%`;
+      if (logoReveal) logoReveal.style.clipPath = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
+      if (trackFill) trackFill.style.width = `${clamped.toFixed(2)}%`;
+      if (pctEl) pctEl.textContent = `${String(Math.round(clamped)).padStart(2, '0')}%`;
+    };
+
+    // Scroll accelerates the office man walking across the Fluorescence logo
+    const onWheel = (e) => {
+      if (exited) return;
+      e.preventDefault();
+      targetProgress = Math.min(100, targetProgress + Math.abs(e.deltaY) * 0.14);
+    };
+
+    let touchStartY = 0;
+    const onTouchStart = (e) => {
+      if (e.touches[0]) touchStartY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e) => {
+      if (exited || !e.touches[0]) return;
+      const dy = Math.abs(touchStartY - e.touches[0].clientY);
+      touchStartY = e.touches[0].clientY;
+      targetProgress = Math.min(100, targetProgress + dy * 0.45);
+    };
+
+    officeLoader.addEventListener('wheel', onWheel, { passive: false });
+    officeLoader.addEventListener('touchstart', onTouchStart, { passive: true });
+    officeLoader.addEventListener('touchmove', onTouchMove, { passive: true });
+    officeLoader.addEventListener('click', () => {
+      targetProgress = 100;
+      progress = 100;
+      renderWalk(100);
+      finishLoader();
+    });
+
+    const tick = (now) => {
+      if (exited) return;
+      const dt = Math.min(50, now - lastTime);
+      lastTime = now;
+
+      targetProgress = Math.min(100, targetProgress + dt * autoSpeed);
+      progress += (targetProgress - progress) * 0.16;
+      if (100 - progress < 0.45 && targetProgress >= 100) {
+        progress = 100;
+      }
+
+      renderWalk(progress);
+
+      if (progress >= 100) {
+        finishLoader();
+      } else {
+        requestAnimationFrame(tick);
+      }
+    };
+
+    requestAnimationFrame(tick);
+  }
+
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');

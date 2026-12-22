@@ -3741,19 +3741,19 @@ body.cat-mode-active .cat-follower.ready {
 }
 
 .ed-art-strategy {
-  background-image: url('assets/art-strategy.jpg') !important;
+  background-image: url('assets/topic-media-planning.jpg') !important;
 }
 
 .ed-art-reputation {
-  background-image: url('assets/art-reputation.jpg') !important;
+  background-image: url('assets/topic-digital-pr.jpg') !important;
 }
 
 .ed-art-brand {
-  background-image: url('assets/art-brand.jpg') !important;
+  background-image: url('assets/topic-corporate-comms.jpg') !important;
 }
 
 .ed-art-thought {
-  background-image: url('assets/art-thought.jpg') !important;
+  background-image: url('assets/topic-thought-leadership.jpg') !important;
 }
 
 .ed-art-campaign {
@@ -3761,14 +3761,14 @@ body.cat-mode-active .cat-follower.ready {
 }
 
 .ed-art-creative {
-  background-image: url('assets/art-creative.jpg') !important;
+  background-image: url('assets/topic-creative.jpg') !important;
 }
 
 .ed-svc-card:hover .ed-svc-art {
   transform: scale(1.06);
 }
 
-/* Bespoke Unique Dark Glass/Light Refraction Backdrop on Each Our Difference Card */
+/* Bespoke Topic-Related Editorial Backdrop on Each Our Difference Card */
 .ed-dark-showcase {
   background-size: cover;
   background-position: center;
@@ -3781,25 +3781,25 @@ body.cat-mode-active .cat-follower.ready {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.42;
+  opacity: 0.48;
   transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .ed-dark-showcase:nth-child(1)::before {
-  background-image: url('assets/art-thought.jpg');
+  background-image: url('assets/topic-creative.jpg');
 }
 
 .ed-dark-showcase:nth-child(2)::before {
-  background-image: url('assets/art-media.jpg');
+  background-image: url('assets/topic-corporate-comms.jpg');
 }
 
 .ed-dark-showcase:nth-child(3)::before {
-  background-image: url('assets/art-campaign.jpg');
+  background-image: url('assets/topic-media-planning.jpg');
 }
 
 .ed-dark-showcase:nth-child(4)::before {
-  background-image: url('assets/art-creative.jpg');
+  background-image: url('assets/topic-thought-leadership.jpg');
 }
 
 .ed-dark-showcase::after {
@@ -3820,12 +3820,12 @@ body.cat-mode-active .cat-follower.ready {
   z-index: 2;
 }
 
-/* Subtle Ambient Crystal Glow on ORM Lead Card */
+/* Topic-Specific Digital PR Shield Backdrop on ORM Lead Card */
 .ed-orm-lead {
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(13, 17, 23, 0.84) 0%, rgba(13, 17, 23, 0.94) 100%),
-    url('assets/art-reputation.jpg') center/cover no-repeat !important;
+    linear-gradient(180deg, rgba(13, 17, 23, 0.78) 0%, rgba(13, 17, 23, 0.92) 100%),
+    url('assets/topic-digital-pr.jpg') center/cover no-repeat !important;
   box-shadow: 0 24px 50px -20px rgba(2, 132, 199, 0.32);
 }
 
@@ -4379,4 +4379,220 @@ p,
 .ed-step-row h4 {
   font-family: 'Raleway', sans-serif;
   font-weight: 700;
+}
+
+/* ============================================================
+   TESLA-STYLE OFFICE MAN WALKING ON FLUORESCENCE LOGO LOADER
+============================================================ */
+.office-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10500;
+  background: #0B101A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease 0.4s;
+  will-change: transform;
+}
+
+.office-loader.exit {
+  transform: translateY(-102%);
+  pointer-events: none;
+}
+
+.office-loader.done {
+  display: none;
+}
+
+/* Bold Fluorescence Blue Vertical Pillar that shrinks like the Tesla red stripe */
+.ol-blue-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42vw;
+  background: linear-gradient(180deg, #00AEEF 0%, #0284C7 60%, #0369A1 100%);
+  box-shadow: 0 0 60px rgba(0, 174, 239, 0.5);
+  transform-origin: left center;
+  animation: olPillarShrink 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  z-index: 1;
+}
+
+@keyframes olPillarShrink {
+  0% { width: 42vw; left: 0; opacity: 0.95; }
+  100% { width: 6px; left: 8vw; opacity: 0.85; }
+}
+
+.ol-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 174, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 174, 239, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 0%, transparent 74%);
+  z-index: 1;
+}
+
+.ol-stage {
+  position: relative;
+  z-index: 3;
+  width: min(640px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.ol-walkway-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 76px;
+}
+
+.ol-man-runner {
+  position: absolute;
+  top: 0;
+  left: 0%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 174, 239, 0.45));
+  will-change: left;
+}
+
+.ol-man-svg {
+  display: block;
+  animation: olManBob 0.34s ease-in-out infinite alternate;
+}
+
+.ol-leg-front {
+  transform-origin: 34px 47px;
+  animation: olStrideA 0.34s ease-in-out infinite alternate;
+}
+
+.ol-leg-back {
+  transform-origin: 30px 47px;
+  animation: olStrideB 0.34s ease-in-out infinite alternate;
+}
+
+.ol-arm-front {
+  transform-origin: 35px 27px;
+  animation: olArmA 0.34s ease-in-out infinite alternate;
+}
+
+.ol-arm-back {
+  transform-origin: 31px 27px;
+  animation: olArmB 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes olManBob {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-4px); }
+}
+
+@keyframes olStrideA {
+  0% { transform: rotate(-22deg); }
+  100% { transform: rotate(24deg); }
+}
+
+@keyframes olStrideB {
+  0% { transform: rotate(24deg); }
+  100% { transform: rotate(-22deg); }
+}
+
+@keyframes olArmA {
+  0% { transform: rotate(16deg); }
+  100% { transform: rotate(-16deg); }
+}
+
+@keyframes olArmB {
+  0% { transform: rotate(-16deg); }
+  100% { transform: rotate(16deg); }
+}
+
+.ol-logo-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 18px;
+}
+
+.ol-logo-ghost {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.14;
+  filter: grayscale(0.4);
+}
+
+.ol-logo-reveal {
+  position: absolute;
+  inset: 6px 0 18px 0;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.ol-logo-lit {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 22px rgba(0, 174, 239, 0.72));
+}
+
+.office-loader.flash-ready .ol-logo-lit {
+  filter: drop-shadow(0 0 36px rgba(0, 174, 239, 1)) brightness(1.18);
+  transition: filter 0.3s ease;
+}
+
+.ol-track-line {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ol-track-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0369A1 0%, #00AEEF 70%, #FFFFFF 100%);
+  box-shadow: 0 0 16px rgba(0, 174, 239, 0.9);
+}
+
+.ol-caption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ol-status {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.ol-pct {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #00AEEF;
+  text-shadow: 0 0 16px rgba(0, 174, 239, 0.6);
+}
+
+.ol-skip {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.55);
 }
