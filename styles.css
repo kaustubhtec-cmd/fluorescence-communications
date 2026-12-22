@@ -4954,3 +4954,66 @@ main > .ed-section:not(#who-we-are)::before {
   50%, 82% { stroke-dashoffset: 0; }
   100% { stroke-dashoffset: -320; }
 }
+
+/* ============================================================
+   PARTNER SECTION (#why-fluorescence) & PARTNER CONTACT STRIP
+   Vibrant Multi-Color Illustrated Background Art
+============================================================ */
+#why-fluorescence.ed-section {
+  background-image:
+    linear-gradient(180deg, rgba(246, 245, 242, 0.86) 0%, rgba(238, 246, 252, 0.84) 100%),
+    url('assets/illus-brand.jpg?v=2') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+#why-fluorescence .ed-why-card {
+  background-size: cover !important;
+  background-position: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+#why-fluorescence .ed-why-card:nth-child(1) {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%),
+    url('assets/illus-brand.jpg?v=2');
+}
+
+#why-fluorescence .ed-why-card:nth-child(2) {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%),
+    url('assets/illus-campaign.jpg?v=2');
+}
+
+#why-fluorescence .ed-why-card:nth-child(3) {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%),
+    url('assets/illus-media.jpg?v=2');
+}
+
+#why-fluorescence .ed-why-card:nth-child(4) {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%),
+    url('assets/illus-creative.jpg?v=2');
+}
+
+#why-fluorescence .ed-why-card h3,
+#why-fluorescence .ed-why-card p {
+  position: relative;
+  z-index: 2;
+}
+
+#why-fluorescence .ed-why-card p {
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Partner Details Strip (Hemant Sharma · Partner) with Illustrated Background Depth */
+.ed-contact-strip {
+  background-image:
+    linear-gradient(135deg, rgba(0, 174, 239, 0.8) 0%, rgba(2, 132, 199, 0.84) 55%, rgba(3, 105, 161, 0.88) 100%),
+    url('assets/illus-brand.jpg?v=2') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
