@@ -10,20 +10,43 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
-  <!-- Cinematic Logo Appearing & Curtain Slide-Up Intro (Reference Video Style) -->
+  <!-- Crazy Multi-Stage Split-Curtain Luxury Preloader -->
   <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="intro-shutter intro-shutter-top"></div>
+    <div class="intro-shutter intro-shutter-bottom"></div>
+    <div class="intro-grid-bg"></div>
     <div class="intro-glow"></div>
-    <div class="intro-stage">
-      <div class="intro-ring">
-        <div class="intro-core-dot"></div>
+    <div class="intro-laser-seam" id="introSeam"></div>
+
+    <div class="intro-center">
+      <div class="intro-orbital-wrap">
+        <div class="intro-orbit intro-orbit-outer"></div>
+        <div class="intro-orbit intro-orbit-inner"></div>
+        <div class="intro-shockwave" id="introShockwave"></div>
+        <div class="intro-logo-badge">
+          <img src="assets/logo-circle.png" alt="Fluorescence Communications" class="intro-logo-img" />
+        </div>
       </div>
-      <div class="intro-logo-mask">
-        <img src="assets/logo-circle.png" alt="Fluorescence Communications" class="intro-logo-img intro-logo-circle" />
+
+      <div class="intro-kinetic-words">
+        <span class="intro-eyebrow">FLUORESCENCE COMMUNICATIONS</span>
+        <div class="intro-word-display" id="introWord">CLARITY</div>
       </div>
+    </div>
+
+    <div class="intro-hud">
+      <div class="intro-hud-top">
+        <span class="intro-hud-label">CALIBRATING RELEVANCE</span>
+        <span class="intro-percent" id="introPercent">00%</span>
+      </div>
+      <div class="intro-bar-track">
+        <div class="intro-bar-fill" id="introBarFill"></div>
+      </div>
+      <span class="intro-skip-hint">Click anywhere to enter</span>
     </div>
   </div>
 
@@ -161,6 +184,24 @@
         </div>
       </div>
     </section>
+
+    <!-- Thin Editorial Capabilities Marquee Ribbon -->
+    <div class="ed-marquee-band" aria-hidden="true">
+      <div class="ed-marquee-track">
+        <span>Strategic Media Planning</span><i>&#10022;</i>
+        <span>Digital PR &amp; Reputation</span><i>&#10022;</i>
+        <span>Brand &amp; Corporate Comms</span><i>&#10022;</i>
+        <span>Thought Leadership</span><i>&#10022;</i>
+        <span>Campaign Execution</span><i>&#10022;</i>
+        <span>Creative Solutions</span><i>&#10022;</i>
+        <span>Strategic Media Planning</span><i>&#10022;</i>
+        <span>Digital PR &amp; Reputation</span><i>&#10022;</i>
+        <span>Brand &amp; Corporate Comms</span><i>&#10022;</i>
+        <span>Thought Leadership</span><i>&#10022;</i>
+        <span>Campaign Execution</span><i>&#10022;</i>
+        <span>Creative Solutions</span><i>&#10022;</i>
+      </div>
+    </div>
 
     <!-- =========================================================
          BAND 2: WHO WE ARE
@@ -779,6 +820,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

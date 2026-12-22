@@ -1,20 +1,69 @@
 // Fluorescence Communications — Interactive UI & 3D Rotating Architectural Sphere
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Cinematic Logo Appearing & Curtain Slide-Up Intro
+  // Crazy Multi-Stage Split-Curtain Luxury Preloader
   const introCurtain = document.getElementById('introCurtain');
   if (introCurtain) {
+    const percentEl = document.getElementById('introPercent');
+    const barFillEl = document.getElementById('introBarFill');
+    const wordEl = document.getElementById('introWord');
+    const words = ['CLARITY', 'CREDIBILITY', 'STRATEGY', 'Relevance.'];
+    let lastWordIdx = 0;
+    let dismissed = false;
+
     const dismissIntro = () => {
-      if (introCurtain.classList.contains('slide-out')) return;
-      introCurtain.classList.add('slide-out');
+      if (dismissed) return;
+      dismissed = true;
+      introCurtain.classList.add('phase-lock');
+      setTimeout(() => {
+        introCurtain.classList.add('split-open');
+      }, 280);
       setTimeout(() => {
         introCurtain.classList.add('done');
-      }, 900);
+      }, 1250);
     };
 
-    // Hold briefly for ring -> logo reveal, then slide curtain smoothly upward
-    setTimeout(dismissIntro, 1750);
-    introCurtain.addEventListener('click', dismissIntro);
+    const duration = 2050;
+    const startTime = performance.now();
+
+    const tickLoader = (now) => {
+      if (dismissed) return;
+      const t = Math.min(1, (now - startTime) / duration);
+      // Smooth dramatic ease-in-out curve
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const pct = Math.round(eased * 100);
+
+      if (percentEl) percentEl.textContent = `${String(pct).padStart(2, '0')}%`;
+      if (barFillEl) barFillEl.style.width = `${pct}%`;
+
+      const wordIdx = Math.min(words.length - 1, Math.floor(eased * words.length));
+      if (wordEl && wordIdx !== lastWordIdx) {
+        lastWordIdx = wordIdx;
+        wordEl.classList.add('word-swap');
+        setTimeout(() => {
+          wordEl.textContent = words[wordIdx];
+          wordEl.classList.toggle('is-script', wordIdx === words.length - 1);
+          wordEl.classList.remove('word-swap');
+        }, 90);
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(tickLoader);
+      } else {
+        if (wordEl) {
+          wordEl.textContent = words[words.length - 1];
+          wordEl.classList.add('is-script');
+        }
+        dismissIntro();
+      }
+    };
+
+    requestAnimationFrame(tickLoader);
+    introCurtain.addEventListener('click', () => {
+      if (percentEl) percentEl.textContent = '100%';
+      if (barFillEl) barFillEl.style.width = '100%';
+      dismissIntro();
+    });
   }
 
   const navbar = document.getElementById('navbar');

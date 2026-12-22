@@ -2688,116 +2688,305 @@ a {
 
 
 /* ============================================================
-   CINEMATIC LOGO APPEARING INTRO & SLIDING REVEAL ANIMATIONS
-   Exact motion choreography from reference video in Fluorescence Blue
+   CRAZY MULTI-STAGE SPLIT-CURTAIN LUXURY PRELOADER
+   Dual orbital rings, kinetic cycling words, 00-100% laser bar,
+   shockwave pulse, and top/bottom obsidian velvet split reveal
 ============================================================ */
 .intro-curtain {
   position: fixed;
   inset: 0;
-  z-index: 2000;
-  background: #0D1117;
+  z-index: 10000;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.4s ease 0.55s;
-  will-change: transform;
-}
-
-.intro-curtain.slide-out {
-  transform: translateY(-100%);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .intro-curtain.done {
   display: none;
 }
 
+.intro-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #05080F;
+  z-index: 1;
+  transition: transform 0.92s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.intro-shutter-top {
+  top: 0;
+  background: linear-gradient(180deg, #04060B 0%, #09101D 100%);
+}
+
+.intro-shutter-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #04060B 0%, #09101D 100%);
+}
+
+.intro-curtain.split-open {
+  pointer-events: none;
+}
+
+.intro-curtain.split-open .intro-shutter-top {
+  transform: translateY(-102%);
+}
+
+.intro-curtain.split-open .intro-shutter-bottom {
+  transform: translateY(102%);
+}
+
+.intro-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(rgba(0, 174, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 174, 239, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+  transition: opacity 0.45s ease;
+}
+
 .intro-glow {
   position: absolute;
-  width: 520px;
-  height: 520px;
+  z-index: 2;
+  width: 620px;
+  height: 620px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 174, 239, 0.26) 0%, rgba(2, 132, 199, 0.08) 45%, transparent 72%);
-  filter: blur(24px);
-  animation: introGlowPulse 1.8s ease-out forwards;
+  background: radial-gradient(circle, rgba(0, 174, 239, 0.28) 0%, rgba(2, 132, 199, 0.1) 42%, transparent 70%);
+  filter: blur(28px);
+  animation: introGlowPulse 2.2s ease-out infinite alternate;
+  transition: opacity 0.4s ease;
 }
 
 @keyframes introGlowPulse {
-  0% { transform: scale(0.5); opacity: 0; }
-  45% { transform: scale(1.05); opacity: 1; }
-  100% { transform: scale(1.25); opacity: 0.7; }
+  0% { transform: scale(0.85); opacity: 0.55; }
+  100% { transform: scale(1.16); opacity: 1; }
 }
 
-.intro-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.intro-ring {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 3px solid #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 28px rgba(0, 174, 239, 0.55);
-  animation: introRingMorph 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.intro-core-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #00AEEF;
-  animation: introDotPulse 0.9s ease-in-out forwards;
-}
-
-@keyframes introRingMorph {
-  0% { transform: scale(0.35); opacity: 0; }
-  35% { transform: scale(1.08); opacity: 1; }
-  65% { transform: scale(0.92); opacity: 1; border-color: #00AEEF; }
-  100% { transform: scale(0.75) translateX(-10px); opacity: 0; width: 0; margin: 0; border-width: 0; }
-}
-
-@keyframes introDotPulse {
-  0% { transform: scale(0.3); }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(0); opacity: 0; }
-}
-
-.intro-logo-mask {
-  overflow: hidden;
-  max-width: 0;
+.intro-laser-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  z-index: 5;
+  background: linear-gradient(90deg, transparent 0%, #00AEEF 25%, #FFFFFF 50%, #00AEEF 75%, transparent 100%);
+  box-shadow: 0 0 24px 4px rgba(0, 174, 239, 0.85);
+  transform: scaleX(0);
   opacity: 0;
-  animation: introLogoSlideReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.intro-curtain.phase-lock .intro-laser-seam {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.intro-curtain.split-open .intro-laser-seam,
+.intro-curtain.split-open .intro-grid-bg,
+.intro-curtain.split-open .intro-glow,
+.intro-curtain.split-open .intro-center,
+.intro-curtain.split-open .intro-hud {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.intro-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-orbital-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.intro-orbit-outer {
+  inset: 0;
+  border: 1.5px solid rgba(0, 174, 239, 0.28);
+  border-top-color: #00AEEF;
+  border-right-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 26px rgba(0, 174, 239, 0.25);
+  animation: introSpinCW 2.4s linear infinite;
+}
+
+.intro-orbit-inner {
+  inset: 16px;
+  border: 1px dashed rgba(56, 189, 248, 0.45);
+  border-bottom-color: #00AEEF;
+  animation: introSpinCCW 3.2s linear infinite;
+}
+
+@keyframes introSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.intro-shockwave {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  border: 2px solid #00AEEF;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.intro-curtain.phase-lock .intro-shockwave {
+  animation: introShockwaveBoom 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes introShockwaveBoom {
+  0% { opacity: 0.95; transform: scale(0.9); box-shadow: 0 0 36px #00AEEF; }
+  100% { opacity: 0; transform: scale(2.6); box-shadow: 0 0 0 transparent; }
+}
+
+.intro-logo-badge {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 42px rgba(0, 174, 239, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  animation: introLogoMaterialize 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .intro-logo-img {
-  height: 148px;
-  width: 148px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  filter: drop-shadow(0 0 28px rgba(0, 174, 239, 0.55));
+  display: block;
 }
 
-@keyframes introLogoSlideReveal {
-  0% {
-    max-width: 0;
-    opacity: 0;
-    transform: translateX(-24px);
-    filter: blur(8px);
-  }
-  100% {
-    max-width: 340px;
-    opacity: 1;
-    transform: translateX(0);
-    filter: blur(0);
-  }
+@keyframes introLogoMaterialize {
+  0% { opacity: 0; transform: scale(0.65); filter: blur(10px) brightness(1.6); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+
+.intro-kinetic-words {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.intro-eyebrow {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: rgba(203, 213, 225, 0.78);
+}
+
+.intro-word-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #FFFFFF;
+  min-height: 1.25em;
+  transition: opacity 0.12s ease, transform 0.16s ease, color 0.2s ease;
+}
+
+.intro-word-display.word-swap {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.intro-word-display.is-script {
+  font-family: 'Dancing Script', cursive;
+  letter-spacing: 0.02em;
+  color: #00AEEF;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  text-shadow: 0 0 28px rgba(0, 174, 239, 0.65);
+}
+
+.intro-hud {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 48px));
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 0.35s ease;
+}
+
+.intro-hud-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.intro-hud-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.intro-percent {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #00AEEF;
+  text-shadow: 0 0 18px rgba(0, 174, 239, 0.6);
+}
+
+.intro-bar-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.intro-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0369A1 0%, #00AEEF 65%, #FFFFFF 100%);
+  box-shadow: 0 0 16px rgba(0, 174, 239, 0.9);
+}
+
+.intro-skip-hint {
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.55);
+  margin-top: 2px;
 }
 
 /* Floating Centered Pill Navbar on Scroll (Matching Reference Video) */
@@ -3478,4 +3667,144 @@ body.cat-mode-active .cat-follower.ready {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 700;
   font-size: 2.3rem;
+}
+
+/* ============================================================
+   EDITORIAL MARQUEE RIBBON & BESPOKE ABSTRACT STUDIO ARTWORK
+   Clean, luxury, non-overloading visual elevation
+============================================================ */
+.ed-marquee-band {
+  background: #0A0E17;
+  border-top: 1px solid rgba(0, 174, 239, 0.22);
+  border-bottom: 1px solid rgba(0, 174, 239, 0.22);
+  padding: 15px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ed-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: edMarqueeScroll 32s linear infinite;
+}
+
+.ed-marquee-track span {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(241, 245, 249, 0.9);
+  white-space: nowrap;
+}
+
+.ed-marquee-track i {
+  font-style: normal;
+  color: #00AEEF;
+  font-size: 0.75rem;
+}
+
+@keyframes edMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Bespoke Luxury Abstract Glass/Light Art in Service Cards */
+.ed-svc-art {
+  background-size: cover !important;
+  background-position: center !important;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-svc-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(11, 15, 23, 0.12) 100%);
+  pointer-events: none;
+}
+
+.ed-art-wave {
+  background-image: url('assets/art-strategy.jpg') !important;
+}
+
+.ed-art-mesh {
+  background-image: url('assets/art-media.jpg') !important;
+}
+
+.ed-art-orb {
+  background-image: url('assets/art-reputation.jpg') !important;
+}
+
+.ed-svc-card:hover .ed-svc-art {
+  transform: scale(1.04);
+}
+
+/* Bespoke Dark Prism & Crystal Refraction Backdrop in Our Difference Cards */
+.ed-dark-showcase {
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 22px 44px -20px rgba(15, 23, 42, 0.55);
+}
+
+.ed-dark-showcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.34;
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ed-dark-showcase:nth-child(odd)::before {
+  background-image: url('assets/art-media.jpg');
+}
+
+.ed-dark-showcase:nth-child(even)::before {
+  background-image: url('assets/art-reputation.jpg');
+}
+
+.ed-dark-showcase::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 13, 21, 0.35) 0%, rgba(9, 13, 21, 0.88) 100%);
+  pointer-events: none;
+}
+
+.ed-dark-showcase:hover::before {
+  opacity: 0.54;
+  transform: scale(1.06);
+}
+
+.ed-dark-showcase > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle Ambient Crystal Glow on ORM Lead Card */
+.ed-orm-lead {
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(13, 17, 23, 0.84) 0%, rgba(13, 17, 23, 0.94) 100%),
+    url('assets/art-reputation.jpg') center/cover no-repeat !important;
+  box-shadow: 0 24px 50px -20px rgba(2, 132, 199, 0.32);
+}
+
+/* Elevated Micro-Interaction Polish on Cards */
+.ed-svc-card,
+.ed-leader-card,
+.ed-why-card {
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.14);
+}
+
+.ed-svc-card:hover,
+.ed-leader-card:hover,
+.ed-why-card:hover {
+  box-shadow: 0 22px 44px -18px rgba(0, 174, 239, 0.28);
 }
