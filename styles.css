@@ -4775,3 +4775,181 @@ main > .ed-section:not(#who-we-are)::before {
   z-index: 4500;
   pointer-events: none;
 }
+
+/* ============================================================
+   LIVE ANIMATED MOTION-GRAPHIC SCENES INSIDE SERVICE CARDS
+============================================================ */
+.svc-motion-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 13, 24, 0.34) 0%, rgba(8, 13, 24, 0.56) 100%);
+}
+
+.ed-svc-art .ed-card-arrow {
+  z-index: 3;
+}
+
+/* 1. Radar Broadcast + Equalizer Bars */
+.anim-radar {
+  transform-origin: 88px 62px;
+  animation: radarRipple 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.anim-radar.r2 { animation-delay: 0.65s; }
+.anim-radar.r3 { animation-delay: 1.3s; }
+
+@keyframes radarRipple {
+  0% { transform: scale(0.5); opacity: 0.95; }
+  100% { transform: scale(1.28); opacity: 0.08; }
+}
+
+.anim-bar {
+  transform-origin: center 94px;
+  animation: eqBounce 1.4s ease-in-out infinite alternate;
+}
+.anim-bar.b2 { animation-delay: -0.3s; }
+.anim-bar.b3 { animation-delay: -0.6s; }
+.anim-bar.b4 { animation-delay: -0.9s; }
+.anim-bar.b5 { animation-delay: -1.15s; }
+
+@keyframes eqBounce {
+  0% { transform: scaleY(0.45); opacity: 0.72; }
+  100% { transform: scaleY(1.06); opacity: 1; }
+}
+
+/* 2. Shield Pulse + Scan Beam + Twinkling Stars */
+.anim-shield-pulse {
+  transform-origin: 140px 60px;
+  animation: shieldBreath 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes shieldBreath {
+  0% { transform: scale(0.96); filter: drop-shadow(0 0 4px rgba(0, 174, 239, 0.4)); }
+  100% { transform: scale(1.04); filter: drop-shadow(0 0 14px rgba(0, 174, 239, 0.85)); }
+}
+
+.anim-scan-beam {
+  animation: scanSweep 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px #00AEEF);
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(0px); opacity: 0.25; }
+  50% { opacity: 1; }
+  100% { transform: translateY(64px); opacity: 0.25; }
+}
+
+.anim-draw-check {
+  stroke-dasharray: 60;
+  animation: drawCheckLoop 3s ease-in-out infinite;
+}
+
+@keyframes drawCheckLoop {
+  0%, 15% { stroke-dashoffset: 60; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.anim-twinkle {
+  animation: twinkleDot 1.8s ease-in-out infinite alternate;
+}
+.anim-twinkle.t2 { animation-delay: 0.55s; }
+.anim-twinkle.t3 { animation-delay: 1.1s; }
+
+@keyframes twinkleDot {
+  0% { opacity: 0.25; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1.25); }
+}
+
+/* 3. Stakeholder Network Data Flow */
+.anim-dash-flow {
+  animation: dashMove 2.2s linear infinite;
+}
+.anim-dash-flow-rev {
+  animation: dashMoveRev 2.8s linear infinite;
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -48; }
+}
+@keyframes dashMoveRev {
+  to { stroke-dashoffset: 48; }
+}
+
+.anim-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2s ease-in-out infinite alternate;
+}
+.anim-node.n2 { animation-delay: 0.6s; }
+.anim-node.n3 { animation-delay: 1.2s; }
+
+@keyframes nodePulse {
+  0% { transform: scale(0.85); opacity: 0.78; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* 4. Keynote Spotlight Sway + Voice Wave Rings */
+.anim-spotlight-sway {
+  transform-origin: 140px 0px;
+  animation: spotSway 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes spotSway {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+.anim-wave {
+  transform-origin: 140px 82px;
+  animation: voiceWaveRise 2.2s ease-out infinite;
+}
+.anim-wave.w2 { animation-delay: 0.7s; }
+
+@keyframes voiceWaveRise {
+  0% { transform: translateY(8px) scale(0.82); opacity: 0.95; }
+  100% { transform: translateY(-10px) scale(1.16); opacity: 0.1; }
+}
+
+/* 5. Self-Drawing Growth Launch Curve */
+.anim-growth-curve {
+  stroke-dasharray: 260;
+  animation: growthDraw 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  filter: drop-shadow(0 0 8px rgba(0, 174, 239, 0.8));
+}
+
+@keyframes growthDraw {
+  0% { stroke-dashoffset: 260; }
+  55%, 88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -260; }
+}
+
+.anim-beacon-float {
+  animation: beaconFloat 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes beaconFloat {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(3px, -3px); }
+}
+
+/* 6. Self-Drawing Calligraphy Ribbon */
+.anim-calligraphy-draw {
+  stroke-dasharray: 320;
+  animation: calligDraw 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(0, 174, 239, 0.85));
+}
+
+.anim-calligraphy-draw-2 {
+  stroke-dasharray: 320;
+  animation: calligDraw 3.6s ease-in-out 0.35s infinite;
+}
+
+@keyframes calligDraw {
+  0% { stroke-dashoffset: 320; }
+  50%, 82% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -320; }
+}
