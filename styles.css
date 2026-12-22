@@ -3741,34 +3741,34 @@ body.cat-mode-active .cat-follower.ready {
 }
 
 .ed-art-strategy {
-  background-image: url('assets/topic-media-planning.jpg') !important;
+  background-image: url('assets/illus-media.jpg') !important;
 }
 
 .ed-art-reputation {
-  background-image: url('assets/topic-digital-pr.jpg') !important;
+  background-image: url('assets/illus-pr.jpg') !important;
 }
 
 .ed-art-brand {
-  background-image: url('assets/topic-corporate-comms.jpg') !important;
+  background-image: url('assets/illus-brand.jpg') !important;
 }
 
 .ed-art-thought {
-  background-image: url('assets/topic-thought-leadership.jpg') !important;
+  background-image: url('assets/illus-thought.jpg') !important;
 }
 
 .ed-art-campaign {
-  background-image: url('assets/art-campaign.jpg') !important;
+  background-image: url('assets/illus-campaign.jpg') !important;
 }
 
 .ed-art-creative {
-  background-image: url('assets/topic-creative.jpg') !important;
+  background-image: url('assets/illus-creative.jpg') !important;
 }
 
 .ed-svc-card:hover .ed-svc-art {
   transform: scale(1.06);
 }
 
-/* Bespoke Topic-Related Editorial Backdrop on Each Our Difference Card */
+/* Bespoke Topic-Related Illustrated Backdrop on Each Our Difference Card */
 .ed-dark-showcase {
   background-size: cover;
   background-position: center;
@@ -3781,25 +3781,25 @@ body.cat-mode-active .cat-follower.ready {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.48;
+  opacity: 0.56;
   transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .ed-dark-showcase:nth-child(1)::before {
-  background-image: url('assets/topic-creative.jpg');
+  background-image: url('assets/illus-creative.jpg');
 }
 
 .ed-dark-showcase:nth-child(2)::before {
-  background-image: url('assets/topic-corporate-comms.jpg');
+  background-image: url('assets/illus-brand.jpg');
 }
 
 .ed-dark-showcase:nth-child(3)::before {
-  background-image: url('assets/topic-media-planning.jpg');
+  background-image: url('assets/illus-media.jpg');
 }
 
 .ed-dark-showcase:nth-child(4)::before {
-  background-image: url('assets/topic-thought-leadership.jpg');
+  background-image: url('assets/illus-thought.jpg');
 }
 
 .ed-dark-showcase::after {
@@ -3820,12 +3820,12 @@ body.cat-mode-active .cat-follower.ready {
   z-index: 2;
 }
 
-/* Topic-Specific Digital PR Shield Backdrop on ORM Lead Card */
+/* Topic-Specific Illustrated Digital PR Shield Backdrop on ORM Lead Card */
 .ed-orm-lead {
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(13, 17, 23, 0.78) 0%, rgba(13, 17, 23, 0.92) 100%),
-    url('assets/topic-digital-pr.jpg') center/cover no-repeat !important;
+    linear-gradient(180deg, rgba(13, 17, 23, 0.72) 0%, rgba(13, 17, 23, 0.9) 100%),
+    url('assets/illus-pr.jpg') center/cover no-repeat !important;
   box-shadow: 0 24px 50px -20px rgba(2, 132, 199, 0.32);
 }
 
@@ -4786,7 +4786,8 @@ main > .ed-section:not(#who-we-are)::before {
   height: 100%;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 13, 24, 0.34) 0%, rgba(8, 13, 24, 0.56) 100%);
+  opacity: 0.78;
+  background: linear-gradient(180deg, rgba(8, 13, 24, 0.08) 0%, rgba(8, 13, 24, 0.24) 100%);
 }
 
 .ed-svc-art .ed-card-arrow {
