@@ -11,11 +11,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const trackFill = document.getElementById('olTrackFill');
     const pctEl = document.getElementById('olPct');
 
-    let progress = 0; // 0 to 100
+    // Wait briefly for the Tesla-style blue panel collapse before the Office Man starts striding across
+    let progress = 0;
     let targetProgress = 0;
     let exited = false;
-    const autoSpeed = 0.036; // Smooth auto-walk across ~2.6s, accelerated anytime user scrolls
-    let lastTime = performance.now();
+    const autoSpeed = 0.044;
+    const walkStartDelay = 620;
+    const mountTime = performance.now();
+    let lastTime = mountTime;
 
     const finishLoader = () => {
       if (exited) return;
@@ -71,7 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const dt = Math.min(50, now - lastTime);
       lastTime = now;
 
-      targetProgress = Math.min(100, targetProgress + dt * autoSpeed);
+      if (now - mountTime >= walkStartDelay) {
+        targetProgress = Math.min(100, targetProgress + dt * autoSpeed);
+      }
       progress += (targetProgress - progress) * 0.16;
       if (100 - progress < 0.45 && targetProgress >= 100) {
         progress = 100;
@@ -128,10 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Scroll Progress + Navbar Sticky State + Active Nav & Section Rail Highlight
+  // Scroll Progress + Navbar Sticky State + Active Nav Highlight
   const sections = document.querySelectorAll('main section[id]');
   const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
-  const railItems = document.querySelectorAll('#sectionRail a[data-section]');
 
   const handleScroll = () => {
     const scrollTop = window.scrollY;
@@ -157,10 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
     navItems.forEach((link) => {
       const href = link.getAttribute('href').slice(1);
       link.classList.toggle('active', href === currentId);
-    });
-
-    railItems.forEach((dot) => {
-      dot.classList.toggle('active', dot.dataset.section === currentId);
     });
   };
 
