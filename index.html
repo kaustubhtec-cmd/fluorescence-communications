@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
 
@@ -295,81 +295,134 @@
             </div>
           </div>
 
-          <div class="ed-film-player reveal" style="--delay: 0.08s;" id="filmPlayerCard">
-            <div class="ed-film-screen" id="filmScreen" role="button" tabindex="0" aria-label="Click to play or stop Brand Advertisement">
-              <div class="ad-ambient-bg" aria-hidden="true"></div>
+          <div class="ed-film-player ed-film-reel-style reveal" style="--delay: 0.08s;" id="filmPlayerCard">
+            <div class="ed-film-screen reel-cream-screen" id="filmScreen" role="button" tabindex="0" aria-label="Click to play or stop Brand Advertisement">
+              <!-- Cream Notebook Grid + Spinning Corner Starbursts (Exact Viral Reel Style) -->
+              <div class="reel-grid-canvas" aria-hidden="true"></div>
+              <svg class="reel-burst reel-burst-tr" width="118" height="118" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <g stroke="#00AEEF" stroke-width="7" stroke-linecap="round" opacity="0.28">
+                  <line x1="60" y1="8" x2="60" y2="34"/><line x1="60" y1="86" x2="60" y2="112"/>
+                  <line x1="8" y1="60" x2="34" y2="60"/><line x1="86" y1="60" x2="112" y2="60"/>
+                  <line x1="23" y1="23" x2="41" y2="41"/><line x1="79" y1="79" x2="97" y2="97"/>
+                  <line x1="97" y1="23" x2="79" y2="41"/><line x1="41" y1="79" x2="23" y2="97"/>
+                </g>
+              </svg>
+              <svg class="reel-burst reel-burst-bl" width="104" height="104" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <g stroke="#0284C7" stroke-width="7" stroke-linecap="round" opacity="0.22">
+                  <line x1="60" y1="8" x2="60" y2="34"/><line x1="60" y1="86" x2="60" y2="112"/>
+                  <line x1="8" y1="60" x2="34" y2="60"/><line x1="86" y1="60" x2="112" y2="60"/>
+                  <line x1="23" y1="23" x2="41" y2="41"/><line x1="79" y1="79" x2="97" y2="97"/>
+                  <line x1="97" y1="23" x2="79" y2="41"/><line x1="41" y1="79" x2="23" y2="97"/>
+                </g>
+              </svg>
 
-              <!-- Slide 1: About Fluorescence Communications -->
-              <div class="ad-slide active" data-ad-slide="0">
-                <span class="ad-slide-kicker">01 &middot; ABOUT FLUORESCENCE COMMUNICATIONS</span>
-                <img src="assets/logo-transparent.png" alt="Fluorescence Communications" class="ad-slide-logo" />
-                <h3 class="ad-slide-tagline">We Don't Just Create Communication. <em>We Create Relevance.</em></h3>
-                <div class="ad-slide-pills">
-                  <span>Print &amp; Television</span>
-                  <span>Digital &amp; OOH</span>
-                  <span>Corporate Comms</span>
-                  <span>20+ Yrs Leadership</span>
+              <!-- Slide 1: About Fluorescence Communications (Tilted Card + Selection Box + Cloud Callout) -->
+              <div class="ad-slide reel-slide active" data-ad-slide="0">
+                <div class="reel-headline">
+                  <span>About</span>
+                  <span class="reel-select-box">Fluorescence<i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="reel-stage-row">
+                  <div class="reel-mockup-card">
+                    <span class="reel-live-badge"><i class="film-live-dot"></i> LIVE BRAND</span>
+                    <img src="assets/logo-transparent.png" alt="Fluorescence Communications" class="reel-card-logo" />
+                    <div class="reel-check-list">
+                      <div><span>&#10003;</span> Print, TV &amp; Digital Media</div>
+                      <div><span>&#10003;</span> Brand &amp; Corporate Comms</div>
+                      <div><span>&#10003;</span> 20+ Yrs Senior Leadership</div>
+                    </div>
+                  </div>
+                  <div class="reel-callout-side">
+                    <div class="reel-cloud-box">
+                      <strong>Why Us?</strong>
+                      <p>&bull; Media Intelligence<br/>&bull; Business-First Focus<br/>&bull; We Create Relevance</p>
+                    </div>
+                    <div class="reel-stamp">DELHI &middot; MEERUT</div>
+                  </div>
                 </div>
               </div>
 
-              <!-- Slide 2: Our Trusted Clients -->
-              <div class="ad-slide" data-ad-slide="1">
-                <span class="ad-slide-kicker">02 &middot; TRUSTED ACROSS STRATEGIC SECTORS</span>
-                <h3 class="ad-slide-heading">Our Valued <em>Clients.</em></h3>
-                <div class="ad-clients-wall">
-                  <div class="ad-client-chip"><img src="assets/clients/aakash.png" alt="Aakash" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/blk-max.jpeg" alt="BLK-MAX" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/omaxe.png" alt="OMAXE" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/rics-amity.png" alt="RICS Amity" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/op-jindal.png" alt="O.P. Jindal" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/rec.jpeg" alt="REC" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/thalassemics-india.jpeg" alt="Thalassemics India" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/iec-university.jpeg" alt="IEC University" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/phfi.png" alt="PHFI" /></div>
-                  <div class="ad-client-chip"><img src="assets/clients/iiph.png" alt="IIPH" /></div>
+              <!-- Slide 2: Our Trusted Clients (Interactive App Grid Style) -->
+              <div class="ad-slide reel-slide" data-ad-slide="1">
+                <div class="reel-headline">
+                  <span>Trusted By</span>
+                  <span class="reel-select-box">Our Clients<i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="reel-stage-row">
+                  <div class="reel-mockup-card reel-mockup-wide">
+                    <span class="reel-live-badge"><i class="film-live-dot"></i> 10+ LEADERS</span>
+                    <div class="ad-clients-wall reel-clients-wall">
+                      <div class="ad-client-chip"><img src="assets/clients/aakash.png" alt="Aakash" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/blk-max.jpeg" alt="BLK-MAX" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/omaxe.png" alt="OMAXE" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/rics-amity.png" alt="RICS Amity" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/op-jindal.png" alt="O.P. Jindal" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/rec.jpeg" alt="REC" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/thalassemics-india.jpeg" alt="Thalassemics India" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/iec-university.jpeg" alt="IEC University" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/phfi.png" alt="PHFI" /></div>
+                      <div class="ad-client-chip"><img src="assets/clients/iiph.png" alt="IIPH" /></div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <!-- Slide 3: Senior Experience at the Table -->
-              <div class="ad-slide" data-ad-slide="2">
-                <span class="ad-slide-kicker">03 &middot; LEADERSHIP</span>
-                <h3 class="ad-slide-heading">Senior Experience <em>at the Table.</em></h3>
-                <div class="ad-leaders-wall">
-                  <div class="ad-leader-mini"><b>HS</b><div><strong>Hemant Sharma</strong><small>Partner &middot; Media</small></div></div>
-                  <div class="ad-leader-mini"><b>HJ</b><div><strong>Harish Joshi</strong><small>Creative Strategy</small></div></div>
-                  <div class="ad-leader-mini"><b>DS</b><div><strong>Devender Singh</strong><small>Visual Comms</small></div></div>
-                  <div class="ad-leader-mini"><b>RK</b><div><strong>Rizwan Khan</strong><small>Brand Comms</small></div></div>
-                  <div class="ad-leader-mini"><b>RC</b><div><strong>Dr. Rajiv Chhibber</strong><small>Advisor &middot; Policy</small></div></div>
+              <!-- Slide 3: Senior Experience at the Table (Numbered Pill Stack Style from Reference Video) -->
+              <div class="ad-slide reel-slide" data-ad-slide="2">
+                <div class="reel-headline">
+                  <span>Senior Experience</span>
+                  <span class="reel-select-box">at the Table<i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="reel-step-stack">
+                  <div class="reel-stack-item"><b>HS</b><span><strong>Hemant Sharma</strong> &mdash; Partner &middot; Media &amp; Business Dev</span></div>
+                  <div class="reel-stack-item"><b>HJ</b><span><strong>Harish Joshi</strong> &mdash; Creative Strategy (20+ Yrs)</span></div>
+                  <div class="reel-stack-item"><b>DS</b><span><strong>Devender Singh</strong> &mdash; Visual Communication (19+ Yrs)</span></div>
+                  <div class="reel-stack-item"><b>RK</b><span><strong>Rizwan Khan</strong> &mdash; Creative &amp; Brand Comms (25+ Yrs)</span></div>
+                  <div class="reel-stack-item"><b>RC</b><span><strong>Dr. Rajiv Chhibber</strong> &mdash; Advisor &middot; Corporate Affairs</span></div>
                 </div>
               </div>
 
-              <!-- Slide 4: Nainakshi Sharma – ORM Lead -->
-              <div class="ad-slide" data-ad-slide="3">
-                <span class="ad-slide-kicker">04 &middot; ONLINE REPUTATION MANAGEMENT</span>
-                <div class="ad-orm-spotlight">
-                  <div class="ad-orm-avatar">NS</div>
-                  <div class="ad-orm-info">
-                    <h3>Nainakshi Sharma <em>ORM Lead</em></h3>
-                    <p>16+ Yrs &middot; Handled Indigo Airlines, Delhivery &amp; leading brands across verticals</p>
-                    <div class="ad-slide-pills">
-                      <span>Reputation Audit</span>
-                      <span>Real-Time Monitoring</span>
-                      <span>Crisis Playbook</span>
+              <!-- Slide 4: Nainakshi Sharma – ORM Lead (Mockup Card + Live Progress + Cloud) -->
+              <div class="ad-slide reel-slide" data-ad-slide="3">
+                <div class="reel-headline">
+                  <span>ORM Lead</span>
+                  <span class="reel-select-box">Nainakshi Sharma<i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="reel-stage-row">
+                  <div class="reel-mockup-card">
+                    <span class="reel-live-badge"><i class="film-live-dot"></i> 16+ YRS ORM</span>
+                    <div class="reel-orm-head">
+                      <span class="reel-orm-badge">NS</span>
+                      <div>
+                        <strong>Nainakshi Sharma</strong>
+                        <small>Indigo Airlines &middot; Delhivery</small>
+                      </div>
+                    </div>
+                    <div class="reel-check-list">
+                      <div><span>&#10003;</span> Reputation Audit Report</div>
+                      <div><span>&#10003;</span> Real-Time Monitoring</div>
+                      <div><span>&#10003;</span> Crisis Playbook Ready</div>
+                    </div>
+                  </div>
+                  <div class="reel-callout-side">
+                    <div class="reel-cloud-box">
+                      <strong>Next Big Asset</strong>
+                      <p>&bull; Brand Sentiment<br/>&bull; SEO Asset Plan<br/>&bull; 24/7 Protection</p>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="ed-film-top-hud">
-                <span class="film-live-pill"><i class="film-live-dot"></i> BRAND AD</span>
-                <span class="film-voice-pill" id="filmVoiceBadge">
+                <span class="film-live-pill reel-hud-pill"><i class="film-live-dot"></i> BRAND AD</span>
+                <span class="film-voice-pill reel-hud-pill" id="filmVoiceBadge">
                   <span class="film-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span id="filmVoiceLabel">Studio Voice Ready</span>
+                  <span id="filmVoiceLabel">Click Screen to Play</span>
                 </span>
               </div>
 
-              <div class="ed-film-subtitle" id="filmSubtitle">
-                "Click Play to watch the Fluorescence Communications brand advertisement with studio voice."
+              <div class="ed-film-subtitle reel-subtitle" id="filmSubtitle">
+                "Click to watch the Fluorescence Communications commercial with realistic studio voice."
               </div>
 
               <!-- Illustrated Brand Commercial Thumbnail Overlay (Click to Start / Click Screen Again to Stop) -->
