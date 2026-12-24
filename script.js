@@ -1832,27 +1832,27 @@ function initBrandAdReel() {
     // Kicker
     ctx.font = `700 ${Math.max(10, w * 0.017)}px "Chakra Petch", sans-serif`;
     ctx.fillStyle = '#38BDF8';
-    ctx.fillText(sc.kicker, w * 0.5, h * 0.34 - (1 - ease) * 14);
+    ctx.fillText(sc.kicker, w * 0.5, h * 0.28 - (1 - ease) * 14);
 
     if (currentScene === 3 && brandImg.complete && brandImg.naturalWidth > 0) {
-      const lw = Math.min(w * 0.52, 310);
+      const lw = Math.min(w * 0.46, 270);
       const lh = lw * (brandImg.naturalHeight / brandImg.naturalWidth);
       ctx.shadowColor = 'rgba(0, 174, 239, 0.65)';
       ctx.shadowBlur = 22;
-      ctx.drawImage(brandImg, (w - lw) * 0.5, h * 0.39 - (1 - ease) * 10, lw, lh);
+      ctx.drawImage(brandImg, (w - lw) * 0.5, h * 0.34 - (1 - ease) * 10, lw, lh);
       ctx.shadowBlur = 0;
     } else {
       ctx.font = `700 ${Math.max(17, w * 0.036)}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(sc.headline, w * 0.5, h * 0.48 - (1 - ease) * 12);
+      ctx.fillText(sc.headline, w * 0.5, h * 0.47 - (1 - ease) * 12);
     }
 
     // Glowing calligraphic signature line
-    ctx.font = `700 ${Math.max(22, w * 0.052)}px "Dancing Script", cursive`;
+    ctx.font = `700 ${Math.max(22, w * 0.05)}px "Dancing Script", cursive`;
     ctx.fillStyle = '#00AEEF';
     ctx.shadowColor = 'rgba(0, 174, 239, 0.7)';
     ctx.shadowBlur = 18;
-    ctx.fillText(sc.accent, w * 0.5, h * 0.65 + (1 - ease) * 10);
+    ctx.fillText(sc.accent, w * 0.5, h * 0.69 + (1 - ease) * 10);
     ctx.restore();
   };
 
