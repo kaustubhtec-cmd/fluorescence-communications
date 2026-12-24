@@ -836,12 +836,12 @@ function initLeaderProfileModal() {
 
   // Click-only Realistic Studio Female Voice Narrator for ALL 6 Leaders (never auto-plays on scroll/load)
   const leaderAudioMap = {
-    'hemant-sharma': 'assets/audio/hemant-sharma.mp3?v=3',
-    'harish-joshi': 'assets/audio/harish-joshi.mp3?v=3',
-    'devender-singh': 'assets/audio/devender-singh.mp3?v=3',
-    'rizwan-khan': 'assets/audio/rizwan-khan.mp3?v=3',
-    'rajiv-chhibber': 'assets/audio/rajiv-chhibber.mp3?v=3',
-    'nainakshi-sharma': 'assets/audio/nainakshi-sharma.mp3?v=3',
+    'hemant-sharma': 'assets/audio/hemant-sharma.mp3?v=4',
+    'harish-joshi': 'assets/audio/harish-joshi.mp3?v=4',
+    'devender-singh': 'assets/audio/devender-singh.mp3?v=4',
+    'rizwan-khan': 'assets/audio/rizwan-khan.mp3?v=4',
+    'rajiv-chhibber': 'assets/audio/rajiv-chhibber.mp3?v=4',
+    'nainakshi-sharma': 'assets/audio/nainakshi-sharma.mp3?v=4',
   };
   const leaderAudio = new Audio();
   leaderAudio.preload = 'none';
@@ -1617,19 +1617,19 @@ function initBrandAdReel() {
   // Exact 100% verbatim word-for-word transcripts matching each studio MP3 recording
   const slides = [
     {
-      audio: 'assets/audio/ad-slide-1-fluorescence.mp3?v=3',
-      transcript: 'Welcome to Fluorescence Communications. We do not just create communication — we create relevance. Combining sharp media intelligence with hands-on execution across Print, Television, Digital, and Corporate Communications, we turn your business goals into lasting stakeholder trust.',
+      audio: 'assets/audio/ad-slide-1-fluorescence.mp3?v=4',
+      transcript: 'Welcome to Fluorescence Communications. We do not just create communication, we create relevance. Combining sharp media intelligence with hands-on execution across Print, Television, Digital, and Corporate Communications, we turn your business goals into lasting stakeholder trust.',
     },
     {
-      audio: 'assets/audio/ad-slide-2-clients.mp3?v=3',
-      transcript: 'Trusted across India\'s most strategic sectors — from Education and Healthcare to Infrastructure and the Public Sector. Leading institutions like Aakash, BLK-MAX Hospital, OMAXE, RICS Amity, O.P. Jindal Global University, REC, and PHFI rely on Fluorescence Communications to build clarity and authority.',
+      audio: 'assets/audio/ad-slide-2-clients.mp3?v=4',
+      transcript: 'Trusted across India\'s most strategic sectors, from Education and Healthcare to Infrastructure and the Public Sector. Leading institutions like Aakash, BLK-MAX Hospital, OMAXE, RICS Amity, O.P. Jindal Global University, REC, and PHFI rely on Fluorescence Communications to build clarity and authority.',
     },
     {
-      audio: 'assets/audio/ad-slide-3-leadership.mp3?v=3',
-      transcript: 'At Fluorescence, you get senior experience directly at the table. Led by industry veterans Hemant Sharma, Harish Joshi, Devender Singh, Rizwan Khan, and Advisor Doctor Rajiv Chhibber — bringing over twenty years of real leadership from Hindustan Times, India Today, Business Standard, and top creative agencies.',
+      audio: 'assets/audio/ad-slide-3-leadership.mp3?v=4',
+      transcript: 'At Fluorescence, you get senior experience directly at the table. Led by industry veterans Hemant Sharma, Harish Joshi, Devender Singh, Rizwan Khan, and Advisor Doctor Rajiv Chhibber, bringing over twenty years of real leadership from Hindustan Times, India Today, Business Standard, and top creative agencies.',
     },
     {
-      audio: 'assets/audio/ad-slide-4-orm.mp3?v=3',
+      audio: 'assets/audio/ad-slide-4-orm.mp3?v=4',
       transcript: 'And for the digital age, Online Reputation Management is your next big asset. Spearheaded by Nainakshi Sharma, our ORM Lead with over sixteen years of experience handling brands like Indigo Airlines and Delhivery, we protect, monitor, and elevate your brand sentiment every single day.',
     },
   ].map((s) => {
