@@ -5006,20 +5006,20 @@ main > .ed-section:not(#who-we-are)::before {
 }
 
 /* ============================================================
-   HEMANT SHARMA — FEATURED PARTNER CARD (EXACT SAME 1-COL SIZE)
-   Distinct Obsidian + Rotating Holographic Border + Interactive Media
+   LEADERSHIP INTERACTIVE CARDS — LUXURY OFF-WHITE EDITION
+   Clean Off-White + Rotating Fluorescence Blue Border + Switcher
 ============================================================ */
 .ed-leader-card.ed-leader-featured {
   grid-column: span 1;
-  background: linear-gradient(145deg, #090E18 0%, #0D1829 58%, #072A45 100%);
-  border: 1px solid rgba(0, 174, 239, 0.48);
-  box-shadow: 0 22px 50px -20px rgba(2, 132, 199, 0.42);
+  background: linear-gradient(145deg, #FAF9F6 0%, #F5F4EF 60%, #EEF6FC 100%);
+  border: 1px solid rgba(0, 174, 239, 0.28);
+  box-shadow: 0 18px 42px -20px rgba(15, 23, 42, 0.16);
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 26px 24px;
   overflow: hidden;
-  color: #FFFFFF;
+  color: #14181F;
 }
 
 .ed-featured-glow {
@@ -5029,7 +5029,7 @@ main > .ed-section:not(#who-we-are)::before {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 174, 239, 0.34) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 174, 239, 0.16) 0%, transparent 70%);
   pointer-events: none;
   animation: ctaFlareOrbit 7s ease-in-out infinite alternate;
 }
@@ -5042,7 +5042,7 @@ main > .ed-section:not(#who-we-are)::before {
 
 .ed-featured-right {
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -5051,7 +5051,7 @@ main > .ed-section:not(#who-we-are)::before {
 .ed-avatar-featured {
   background: linear-gradient(135deg, #00AEEF 0%, #0284C7 100%) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.24), 0 8px 20px -6px rgba(0, 174, 239, 0.65);
+  box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.16), 0 8px 18px -6px rgba(0, 174, 239, 0.45);
 }
 
 .ed-featured-badges {
@@ -5063,8 +5063,8 @@ main > .ed-section:not(#who-we-are)::before {
 .ed-partner-crown {
   padding: 3px 9px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #00AEEF, #38BDF8);
-  color: #08101C;
+  background: linear-gradient(90deg, #00AEEF, #0284C7);
+  color: #FFFFFF;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
@@ -5073,19 +5073,19 @@ main > .ed-section:not(#who-we-are)::before {
 }
 
 .ed-exp-featured {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #E0F2FE !important;
-  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(0, 174, 239, 0.1) !important;
+  color: #0369A1 !important;
+  border: 1px solid rgba(0, 174, 239, 0.28);
 }
 
 .ed-leader-featured h3 {
-  color: #FFFFFF !important;
+  color: #14181F !important;
   font-size: 1.72rem !important;
   margin-bottom: 2px;
 }
 
 .ed-leader-featured .ed-leader-role {
-  color: #38BDF8 !important;
+  color: #0284C7 !important;
 }
 
 .ed-leader-featured .ed-leader-bio {
@@ -5097,7 +5097,7 @@ main > .ed-section:not(#who-we-are)::before {
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: rgba(148, 163, 184, 0.9);
+  color: #64748B;
 }
 
 .ed-featured-tags {
@@ -5127,44 +5127,47 @@ main > .ed-section:not(#who-we-are)::before {
 }
 
 .ed-feat-pill:hover {
-  background: #38BDF8;
+  background: #0284C7;
   transform: translateY(-2px);
 }
 
 .ed-feat-pill-ghost {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(15, 23, 42, 0.14);
 }
 
 .ed-feat-pill-ghost:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: #F0F9FF;
+  border-color: #00AEEF;
+  color: #0284C7;
 }
 
 .ed-zoom-hint-featured {
   margin-top: 0 !important;
-  color: #38BDF8 !important;
+  color: #0284C7 !important;
   margin-left: auto;
   font-size: 0.74rem;
 }
 
-/* Interactive Holographic Border + Signature + Live Media Switcher on Hemant Sharma Card */
+/* Interactive Rotating Fluorescence Blue Halo Border on Off-White Cards */
 .ed-leader-card.ed-leader-featured::before {
   content: '';
   position: absolute;
   inset: -2px;
   border-radius: inherit;
   padding: 2px;
-  background: conic-gradient(from 0deg, transparent 0deg, #00AEEF 65deg, #FFFFFF 115deg, #0284C7 165deg, transparent 240deg);
+  background: conic-gradient(from 0deg, transparent 0deg, #00AEEF 70deg, #38BDF8 120deg, #0284C7 170deg, transparent 240deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.72;
+  opacity: 0.55;
   animation: hemantHaloRotate 6s linear infinite;
   pointer-events: none;
 }
 
 @keyframes hemantHaloRotate {
-  to { filter: hue-rotate(18deg); transform: rotate(360deg); }
+  to { filter: hue-rotate(14deg); transform: rotate(360deg); }
 }
 
 .hemant-sig-flourish {
@@ -5175,7 +5178,7 @@ main > .ed-section:not(#who-we-are)::before {
 .hemant-sig-flourish path {
   stroke-dasharray: 180;
   animation: hemantSigDraw 4.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 8px rgba(0, 174, 239, 0.8));
+  filter: drop-shadow(0 0 6px rgba(0, 174, 239, 0.45));
 }
 
 @keyframes hemantSigDraw {
@@ -5207,19 +5210,19 @@ main > .ed-section:not(#who-we-are)::before {
   animation: eqBounce 0.9s ease-in-out infinite alternate;
 }
 
-.ed-live-eq span:nth-child(2) { animation-delay: -0.25s; background: #38BDF8; }
-.ed-live-eq span:nth-child(3) { animation-delay: -0.5s; background: #FFFFFF; }
+.ed-live-eq span:nth-child(2) { animation-delay: -0.25s; background: #0284C7; }
+.ed-live-eq span:nth-child(3) { animation-delay: -0.5s; background: #38BDF8; }
 .ed-live-eq span:nth-child(4) { animation-delay: -0.75s; }
 
 .hemant-media-pill {
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #E2E8F0;
+  color: #334155;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -5227,17 +5230,17 @@ main > .ed-section:not(#who-we-are)::before {
 .hemant-media-pill:hover,
 .hemant-media-pill.active {
   background: #00AEEF;
-  border-color: #38BDF8;
+  border-color: #00AEEF;
   color: #FFFFFF;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px -6px rgba(0, 174, 239, 0.8);
+  box-shadow: 0 6px 14px -6px rgba(0, 174, 239, 0.6);
 }
 
 .hemant-media-readout {
   padding: 11px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 174, 239, 0.22);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -5252,13 +5255,13 @@ main > .ed-section:not(#who-we-are)::before {
 .hemant-media-readout strong {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #38BDF8;
+  color: #0284C7;
 }
 
 .hemant-media-readout span {
   font-size: 0.78rem;
   line-height: 1.45;
-  color: rgba(226, 232, 240, 0.88);
+  color: #475569;
 }
 
 /* AI Voice Narrator Bar Inside Hemant Sharma Modal */
