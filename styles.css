@@ -6499,6 +6499,12 @@ body {
 }
 
 @media (max-width: 768px) {
+  .rat-cursor,
+  .cat-follower,
+  .pet-home-btn {
+    display: none !important;
+  }
+
   body {
     padding-bottom: 84px;
   }
