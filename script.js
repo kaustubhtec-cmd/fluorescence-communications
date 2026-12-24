@@ -835,7 +835,7 @@ function initLeaderProfileModal() {
   const expYears = (base) => `${base + yearsPassed}+ Yrs`;
 
   // Click-only Studio Female Voice Narrator for Hemant Sharma (Realistic MP3, never auto-plays on scroll/load)
-  const hemantAudio = new Audio('assets/audio/hemant-sharma.mp3');
+  const hemantAudio = new Audio('assets/audio/hemant-sharma.mp3?v=2');
   hemantAudio.preload = 'none';
   let isSpeakingHemant = false;
 
@@ -1542,6 +1542,7 @@ function initBrandAdReel() {
   const filmScreen = document.getElementById('filmScreen');
   const subtitleEl = document.getElementById('filmSubtitle');
   const voiceLabelEl = document.getElementById('filmVoiceLabel');
+  const progressTrack = document.getElementById('filmProgressTrack');
   const progressFill = document.getElementById('filmProgressFill');
   const muteBtn = document.getElementById('filmMuteBtn');
   const playOverlay = document.getElementById('adPlayOverlay');
@@ -1550,34 +1551,53 @@ function initBrandAdReel() {
   const chapBtns = Array.from(document.querySelectorAll('#filmChapters .film-chap'));
   const slideEls = Array.from(section.querySelectorAll('.ad-slide'));
 
+  // Exact 100% verbatim word-for-word transcripts matching each studio MP3 recording
   const slides = [
     {
       audio: 'assets/audio/ad-slide-1-fluorescence.mp3',
-      subtitle: 'Welcome to Fluorescence Communications — we don\'t just create communication, we create relevance.',
+      transcript: 'Welcome to Fluorescence Communications. We do not just create communication, we create relevance. Combining sharp media intelligence with hands-on execution across Print, Television, Digital, and Corporate Communications, we turn your business goals into lasting stakeholder trust.',
     },
     {
       audio: 'assets/audio/ad-slide-2-clients.mp3',
-      subtitle: 'Trusted by Aakash, BLK-MAX, OMAXE, RICS Amity, O.P. Jindal Global University, REC & PHFI.',
+      transcript: 'Trusted across India\'s most strategic sectors, from Education and Healthcare to Infrastructure and the Public Sector. Leading institutions like Aakash, BLK-MAX Hospital, OMAXE, RICS Amity, O.P. Jindal Global University, REC, and PHFI rely on Fluorescence Communications to build clarity and authority.',
     },
     {
       audio: 'assets/audio/ad-slide-3-leadership.mp3',
-      subtitle: 'Senior Experience at the Table — Hemant Sharma, Harish Joshi, Devender Singh, Rizwan Khan & Dr. Rajiv Chhibber.',
+      transcript: 'At Fluorescence, you get senior experience directly at the table. Led by industry veterans Hemant Sharma, Harish Joshi, Devender Singh, Rizwan Khan, and Advisor Doctor Rajiv Chhibber, bringing over twenty years of real leadership from Hindustan Times, India Today, Business Standard, and top creative agencies.',
     },
     {
       audio: 'assets/audio/ad-slide-4-orm.mp3',
-      subtitle: 'Nainakshi Sharma – ORM Lead (16+ Yrs): Handled Indigo Airlines, Delhivery & leading brands.',
+      transcript: 'And for the digital age, Online Reputation Management is your next big asset. Spearheaded by Nainakshi Sharma, our ORM Lead with over sixteen years of experience handling brands like Indigo Airlines and Delhivery, we protect, monitor, and elevate your brand sentiment every single day.',
     },
-  ];
+  ].map((s) => {
+    const words = s.transcript.split(/\s+/);
+    // Character-weighted cumulative timings for tight sync with natural speech rhythm
+    let totalWeight = 0;
+    const weights = words.map((w) => {
+      const pause = /[.,]$/.test(w) ? 3.5 : 0;
+      const wt = Math.max(2, w.length) + pause;
+      totalWeight += wt;
+      return wt;
+    });
+    let acc = 0;
+    const wordEnds = weights.map((wt) => {
+      acc += wt;
+      return acc / totalWeight;
+    });
+    return { ...s, words, wordEnds };
+  });
 
   const audioPlayer = new Audio();
-  audioPlayer.preload = 'none';
+  audioPlayer.preload = 'metadata';
 
   let inView = false;
   let playing = false;
   let completed = false;
   let muted = false;
   let currentSlide = 0;
+  let lastRenderedWordIdx = -1;
   let fallbackTimer = null;
+  let pendingSeekFrac = null;
 
   if (playerCard) playerCard.classList.add('is-muted');
 
@@ -1586,6 +1606,30 @@ function initBrandAdReel() {
       clearTimeout(fallbackTimer);
       fallbackTimer = null;
     }
+  };
+
+  // Render exact spoken words progressively like live typing, highlighting the active spoken word
+  const renderTypedKaraoke = (slideIdx, frac) => {
+    if (!subtitleEl) return;
+    const s = slides[slideIdx];
+    if (!s) return;
+    const clamped = Math.max(0, Math.min(0.999, frac));
+    let wIdx = s.wordEnds.findIndex((end) => clamped <= end);
+    if (wIdx < 0) wIdx = s.words.length - 1;
+    if (wIdx === lastRenderedWordIdx) return;
+    lastRenderedWordIdx = wIdx;
+
+    // Show rolling chunk of up to 13 words so typing stays crisp & centered in 1-2 lines
+    const windowSize = 13;
+    const startIdx = Math.floor(wIdx / windowSize) * windowSize;
+    const frag = document.createDocumentFragment();
+    for (let i = startIdx; i <= wIdx; i++) {
+      const span = document.createElement('span');
+      span.className = i === wIdx ? 'ad-word word-active' : 'ad-word';
+      span.textContent = s.words[i];
+      frag.appendChild(span);
+    }
+    subtitleEl.replaceChildren(frag);
   };
 
   const showOverlay = (title, sub) => {
@@ -1611,19 +1655,34 @@ function initBrandAdReel() {
     completed = true;
     stopAdAudio(true);
     if (progressFill) progressFill.style.width = '100%';
+    if (progressTrack) progressTrack.setAttribute('aria-valuenow', '100');
     showOverlay('Watch Again', 'Click anywhere to replay from start');
   };
 
-  const showSlide = (idx, startAudio = true) => {
+  const showSlide = (idx, startAudio = true, seekFrac = 0) => {
     clearFallback();
     currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+    lastRenderedWordIdx = -1;
     slideEls.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
     chapBtns.forEach((b, i) => b.classList.toggle('active', i === currentSlide));
-    if (subtitleEl) subtitleEl.textContent = slides[currentSlide].subtitle;
+    renderTypedKaraoke(currentSlide, seekFrac);
 
-    audioPlayer.pause();
-    audioPlayer.src = slides[currentSlide].audio;
-    audioPlayer.currentTime = 0;
+    const targetSrc = slides[currentSlide].audio;
+    const sameTrack = audioPlayer.getAttribute('data-track') === targetSrc;
+
+    if (!sameTrack) {
+      audioPlayer.pause();
+      audioPlayer.src = targetSrc;
+      audioPlayer.setAttribute('data-track', targetSrc);
+      pendingSeekFrac = seekFrac > 0 ? seekFrac : null;
+      audioPlayer.load();
+    } else if (audioPlayer.duration) {
+      audioPlayer.currentTime = seekFrac * audioPlayer.duration;
+    }
+
+    const totalPct = ((currentSlide + seekFrac) / slides.length) * 100;
+    if (progressFill) progressFill.style.width = `${Math.min(100, totalPct).toFixed(1)}%`;
+    if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(Math.round(totalPct)));
 
     if (!startAudio || !playing) return;
 
@@ -1632,7 +1691,7 @@ function initBrandAdReel() {
       if (playerCard) playerCard.classList.add('is-muted');
       fallbackTimer = setTimeout(() => {
         if (!playing || !inView) return;
-        if (currentSlide < slides.length - 1) showSlide(currentSlide + 1, true);
+        if (currentSlide < slides.length - 1) showSlide(currentSlide + 1, true, 0);
         else finishCommercial();
       }, 6500);
       return;
@@ -1642,31 +1701,69 @@ function initBrandAdReel() {
       if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Playing';
       if (playerCard) playerCard.classList.remove('is-muted');
     }).catch(() => {
-      if (voiceLabelEl) voiceLabelEl.textContent = 'Click Play to Listen';
+      if (voiceLabelEl) voiceLabelEl.textContent = 'Click Screen to Play';
       if (playerCard) playerCard.classList.add('is-muted');
     });
   };
 
-  const startFromSlide = (idx) => {
+  audioPlayer.addEventListener('loadedmetadata', () => {
+    if (pendingSeekFrac !== null && audioPlayer.duration) {
+      audioPlayer.currentTime = pendingSeekFrac * audioPlayer.duration;
+      pendingSeekFrac = null;
+    }
+  });
+
+  const startFromSlide = (idx, seekFrac = 0) => {
     completed = false;
     playing = true;
     inView = true;
     hideOverlay();
-    showSlide(idx, true);
+    showSlide(idx, true, seekFrac);
   };
 
-  audioPlayer.addEventListener('timeupdate', () => {
-    if (!progressFill || !audioPlayer.duration) return;
+  // Smooth 60fps word typing + timeline progress sync while playing
+  const syncLoop = () => {
+    requestAnimationFrame(syncLoop);
+    if (!playing || muted || !audioPlayer.duration || audioPlayer.paused) return;
     const frac = audioPlayer.currentTime / audioPlayer.duration;
     const totalPct = ((currentSlide + frac) / slides.length) * 100;
-    progressFill.style.width = `${Math.min(100, totalPct).toFixed(1)}%`;
-  });
+    if (progressFill) progressFill.style.width = `${Math.min(100, totalPct).toFixed(1)}%`;
+    if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(Math.round(totalPct)));
+    renderTypedKaraoke(currentSlide, frac);
+  };
+  requestAnimationFrame(syncLoop);
+
+  // YouTube-style click & drag timeline scrubbing (go back or forward anywhere across all 4 slides!)
+  if (progressTrack) {
+    let scrubbing = false;
+    const seekFromClientX = (clientX) => {
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(0.998, (clientX - rect.left) / rect.width));
+      const scaled = ratio * slides.length;
+      const targetSlide = Math.min(slides.length - 1, Math.floor(scaled));
+      const slideFrac = scaled - targetSlide;
+      startFromSlide(targetSlide, slideFrac);
+    };
+
+    progressTrack.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      scrubbing = true;
+      seekFromClientX(e.clientX);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!scrubbing) return;
+      seekFromClientX(e.clientX);
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+      scrubbing = false;
+    });
+  }
 
   // Advance slide-by-slide and stop cleanly after Slide 4 completes!
   audioPlayer.addEventListener('ended', () => {
     if (!playing || !inView) return;
     if (currentSlide < slides.length - 1) {
-      showSlide(currentSlide + 1, true);
+      showSlide(currentSlide + 1, true, 0);
     } else {
       finishCommercial();
     }

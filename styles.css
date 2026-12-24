@@ -5791,8 +5791,8 @@ main > .ed-section:not(#who-we-are)::before {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(145deg, rgba(6, 11, 21, 0.78) 0%, rgba(7, 36, 62, 0.68) 52%, rgba(6, 11, 21, 0.86) 100%),
-    url('assets/illus-media.jpg?v=2') center/cover no-repeat;
+    linear-gradient(145deg, rgba(6, 11, 21, 0.72) 0%, rgba(7, 36, 62, 0.62) 52%, rgba(6, 11, 21, 0.84) 100%),
+    url('assets/topic-corporate-comms.jpg') center/cover no-repeat;
   transform: scale(1.03);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -6141,8 +6141,69 @@ main > .ed-section:not(#who-we-are)::before {
 }
 
 .reel-subtitle {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
   color: #0F172A !important;
-  border-color: rgba(0, 174, 239, 0.35) !important;
+  border-color: rgba(0, 174, 239, 0.38) !important;
   box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.2);
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+}
+
+/* Live Word-by-Word Typing + Spoken Word Highlight */
+.ad-word {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 5px;
+  color: #1E293B;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.ad-word.word-active {
+  background: #00AEEF;
+  color: #FFFFFF;
+  font-weight: 700;
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px -2px rgba(0, 174, 239, 0.7);
+}
+
+/* YouTube-Style Interactive Scrubbable Timeline Bar */
+.film-scrub-track {
+  position: relative;
+  height: 8px !important;
+  cursor: pointer;
+  overflow: visible !important;
+  padding: 0;
+  transition: height 0.18s ease;
+}
+
+.film-scrub-track:hover {
+  height: 10px !important;
+}
+
+.film-scrub-track .film-progress-fill {
+  position: relative;
+  border-radius: 999px;
+}
+
+.film-scrub-thumb {
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.85);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #00AEEF;
+  box-shadow: 0 0 12px rgba(0, 174, 239, 0.95);
+  transition: transform 0.16s ease;
+  pointer-events: none;
+}
+
+.film-scrub-track:hover .film-scrub-thumb {
+  transform: translateY(-50%) scale(1.18);
 }
