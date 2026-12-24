@@ -834,41 +834,53 @@ function initLeaderProfileModal() {
   const yearsPassed = Math.max(0, new Date().getFullYear() - 2026);
   const expYears = (base) => `${base + yearsPassed}+ Yrs`;
 
-  // Click-only Studio Female Voice Narrator for Hemant Sharma (Realistic MP3, never auto-plays on scroll/load)
-  const hemantAudio = new Audio('assets/audio/hemant-sharma.mp3?v=2');
-  hemantAudio.preload = 'none';
-  let isSpeakingHemant = false;
+  // Click-only Realistic Studio Female Voice Narrator for ALL 6 Leaders (never auto-plays on scroll/load)
+  const leaderAudioMap = {
+    'hemant-sharma': 'assets/audio/hemant-sharma.mp3?v=2',
+    'harish-joshi': 'assets/audio/harish-joshi.mp3',
+    'devender-singh': 'assets/audio/devender-singh.mp3',
+    'rizwan-khan': 'assets/audio/rizwan-khan.mp3',
+    'rajiv-chhibber': 'assets/audio/rajiv-chhibber.mp3',
+    'nainakshi-sharma': 'assets/audio/nainakshi-sharma.mp3',
+  };
+  const leaderAudio = new Audio();
+  leaderAudio.preload = 'none';
+  let isSpeakingLeader = false;
+  let activeVoiceLeaderId = 'hemant-sharma';
 
-  const stopHemantVoice = () => {
-    hemantAudio.pause();
-    hemantAudio.currentTime = 0;
-    isSpeakingHemant = false;
+  const stopLeaderVoice = () => {
+    leaderAudio.pause();
+    leaderAudio.currentTime = 0;
+    isSpeakingLeader = false;
     if (voiceBar) voiceBar.classList.add('is-stopped');
     if (voiceText) voiceText.textContent = 'Voice paused — click Replay to listen';
     if (voiceToggle) voiceToggle.textContent = 'Replay Voice';
   };
 
-  hemantAudio.addEventListener('ended', () => {
-    isSpeakingHemant = false;
+  leaderAudio.addEventListener('ended', () => {
+    isSpeakingLeader = false;
     if (voiceBar) voiceBar.classList.add('is-stopped');
     if (voiceText) voiceText.textContent = 'Voice finished — click Replay to hear again';
     if (voiceToggle) voiceToggle.textContent = 'Replay Voice';
   });
 
-  const speakHemantVoice = () => {
-    // Pause brand ad audio if running so voices never overlap
+  const speakLeaderVoice = (leaderId, displayName) => {
+    const src = leaderAudioMap[leaderId];
+    if (!src) return;
+    activeVoiceLeaderId = leaderId;
     if (window.__stopBrandAdAudio) window.__stopBrandAdAudio();
-    hemantAudio.pause();
-    hemantAudio.currentTime = 0;
+    leaderAudio.pause();
+    leaderAudio.src = src;
+    leaderAudio.currentTime = 0;
     if (voiceBar) {
       voiceBar.hidden = false;
       voiceBar.classList.remove('is-stopped');
     }
-    if (voiceText) voiceText.textContent = 'Studio Voice explaining Hemant Sharma...';
+    if (voiceText) voiceText.textContent = `Studio Voice explaining ${displayName}...`;
     if (voiceToggle) voiceToggle.textContent = 'Stop Voice';
-    isSpeakingHemant = true;
-    hemantAudio.play().catch(() => {
-      isSpeakingHemant = false;
+    isSpeakingLeader = true;
+    leaderAudio.play().catch(() => {
+      isSpeakingLeader = false;
       if (voiceBar) voiceBar.classList.add('is-stopped');
       if (voiceToggle) voiceToggle.textContent = 'Play Voice';
     });
@@ -877,8 +889,9 @@ function initLeaderProfileModal() {
   if (voiceToggle) {
     voiceToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (isSpeakingHemant) stopHemantVoice();
-      else speakHemantVoice();
+      const person = leaders[activeIndex];
+      if (isSpeakingLeader) stopLeaderVoice();
+      else if (person) speakLeaderVoice(person.id, person.name);
     });
   }
 
@@ -977,14 +990,7 @@ function initLeaderProfileModal() {
     }
 
     counterEl.textContent = `${activeIndex + 1} / ${leaders.length}`;
-
-    // Show AI Voice bar only on Hemant Sharma; stop voice whenever switching away
-    if (person.id === 'hemant-sharma') {
-      if (voiceBar) voiceBar.hidden = false;
-    } else {
-      stopHemantVoice();
-      if (voiceBar) voiceBar.hidden = true;
-    }
+    if (voiceBar) voiceBar.hidden = false;
   };
 
   const openModal = (leaderId) => {
@@ -994,14 +1000,13 @@ function initLeaderProfileModal() {
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    // Trigger AI Voice ONLY when user explicitly clicks Hemant Sharma
-    if (leaderId === 'hemant-sharma') {
-      speakHemantVoice();
-    }
+    // Trigger click-only studio female voice for whichever leader card was clicked!
+    const person = leaders[activeIndex];
+    if (person) speakLeaderVoice(person.id, person.name);
   };
 
   const closeModal = () => {
-    stopHemantVoice();
+    stopLeaderVoice();
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -1022,8 +1027,16 @@ function initLeaderProfileModal() {
 
   if (backdrop) backdrop.addEventListener('click', closeModal);
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (prevBtn) prevBtn.addEventListener('click', () => renderLeader(activeIndex - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => renderLeader(activeIndex + 1));
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    renderLeader(activeIndex - 1);
+    const p = leaders[activeIndex];
+    if (p) speakLeaderVoice(p.id, p.name);
+  });
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    renderLeader(activeIndex + 1);
+    const p = leaders[activeIndex];
+    if (p) speakLeaderVoice(p.id, p.name);
+  });
 
   document.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('open')) return;
@@ -1527,11 +1540,61 @@ function initHemantMediaSwitcher() {
   let paused = false;
   tabsWrap.addEventListener('mouseenter', () => { paused = true; });
   tabsWrap.addEventListener('mouseleave', () => { paused = false; });
-  setInterval(() => {
-    if (paused || document.hidden) return;
-    activeIdx = (activeIdx + 1) % buttons.length;
-    selectMedia(buttons[activeIdx].dataset.media);
-  }, 4200);
+  // Also wire interactive switchers for Harish Joshi, Devender Singh, Rizwan Khan & Dr. Rajiv Chhibber
+  const leaderCardData = {
+    'harish-joshi': {
+      jp: { title: 'Editorial & Print Innovation', desc: 'Creative leadership driving high-impact campaigns across Jagran Prakashan.' },
+      ht: { title: 'National Creative Direction', desc: 'Shaping memorable brand campaigns and editorial storytelling at Hindustan Times.' },
+      cs: { title: 'Creative Strategy', desc: 'Translating complex business goals into high-retention multi-platform narratives.' },
+    },
+    'devender-singh': {
+      pub: { title: 'Publication-Grade Craft', desc: 'Visualisation expert across India\'s top print & editorial publication environments.' },
+      vis: { title: 'Visual Storytelling', desc: 'Turning abstract brand ideas into crisp, unforgettable visual systems.' },
+      id: { title: 'Brand Identity Systems', desc: 'Designing cohesive visual identities engineered for instant audience recall.' },
+    },
+    'rizwan-khan': {
+      ag: { title: '25+ Years Agency Leadership', desc: 'Crafting high-recall advertising & consumer campaigns across leading agencies.' },
+      cc: { title: 'Consumer Campaigns', desc: 'Building emotional, action-driving campaigns that connect deeply with audiences.' },
+      bc: { title: 'Integrated Brand Comms', desc: 'Unifying creative messaging across print, digital, outdoor, and broadcast channels.' },
+    },
+    'rajiv-chhibber': {
+      pol: { title: 'Corporate Affairs & Policy', desc: 'Guiding leadership through regulatory, policy, and institutional stakeholder strategy.' },
+      ph: { title: 'Pharma & Medical Devices', desc: 'Deep sector advisory across healthcare, pharmaceuticals, and MedTech communications.' },
+      sus: { title: 'Sustainability & Media Strategy', desc: 'Aligning ESG narratives and executive communications for long-term credibility.' },
+    },
+  };
+
+  document.querySelectorAll('.leader-tabs[data-tabs-for]').forEach((wrap) => {
+    const id = wrap.dataset.tabsFor;
+    const dict = leaderCardData[id];
+    const card = wrap.closest('.ed-leader-card');
+    const out = card ? card.querySelector('.leader-readout') : null;
+    if (!dict || !out) return;
+
+    const pills = Array.from(wrap.querySelectorAll('.hemant-media-pill'));
+    const pick = (key) => {
+      const item = dict[key];
+      if (!item) return;
+      pills.forEach((b) => b.classList.toggle('active', b.dataset.key === key));
+      out.classList.add('swapping');
+      setTimeout(() => {
+        const s = document.createElement('strong');
+        s.textContent = item.title;
+        const sp = document.createElement('span');
+        sp.textContent = item.desc;
+        out.replaceChildren(s, sp);
+        out.classList.remove('swapping');
+      }, 140);
+    };
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pick(btn.dataset.key);
+      });
+      btn.addEventListener('mouseenter', () => pick(btn.dataset.key));
+    });
+  });
 }
 
 function initBrandAdReel() {
