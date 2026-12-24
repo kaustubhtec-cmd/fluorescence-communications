@@ -845,6 +845,27 @@ function initLeaderProfileModal() {
     if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
   };
 
+  // Preload available speech voices so female voice is ready on first click
+  let cachedVoices = [];
+  if ('speechSynthesis' in window) {
+    const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices(); };
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  const pickFemaleEnglishVoice = () => {
+    const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+    const isFemaleName = /female|neerja|heera|zira|aria|jenny|sonia|samantha|victoria|karen|moira|tessa|veena|libby|natasha|clara|ava|emma|fiona|google uk english female/i;
+    const isMaleName = /\b(male|ravi|prabhat|david|mark|guy|george|ryan|daniel|alex|james|richard)\b/i;
+
+    return (
+      voices.find((v) => /en[-_]IN/i.test(v.lang) && isFemaleName.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang) && isFemaleName.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang) && !isMaleName.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang))
+    );
+  };
+
   const speakHemantVoice = () => {
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
@@ -855,16 +876,14 @@ function initLeaderProfileModal() {
       `he drives strategic media planning, client partnerships, and business-first brand growth across Delhi and Meerut.`;
     const utter = new SpeechSynthesisUtterance(script);
     utter.lang = 'en-IN';
-    utter.rate = 0.96;
-    utter.pitch = 1.0;
+    utter.rate = 0.98;
+    utter.pitch = 1.12;
 
-    // Pick a crisp, natural English voice if available
-    const voices = window.speechSynthesis.getVoices();
-    const preferred =
-      voices.find((v) => /en[-_]IN/i.test(v.lang) && /natural|google|neural|heera|ravi/i.test(v.name)) ||
-      voices.find((v) => /en[-_](IN|GB|US)/i.test(v.lang) && /natural|google|neural/i.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang));
-    if (preferred) utter.voice = preferred;
+    const preferred = pickFemaleEnglishVoice();
+    if (preferred) {
+      utter.voice = preferred;
+      utter.lang = preferred.lang;
+    }
 
     utter.onstart = () => {
       isSpeakingHemant = true;
