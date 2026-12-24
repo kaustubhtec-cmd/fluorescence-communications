@@ -1539,10 +1539,10 @@ function initBrandAdReel() {
   if (!section) return;
 
   const playerCard = document.getElementById('filmPlayerCard');
+  const filmScreen = document.getElementById('filmScreen');
   const subtitleEl = document.getElementById('filmSubtitle');
   const voiceLabelEl = document.getElementById('filmVoiceLabel');
   const progressFill = document.getElementById('filmProgressFill');
-  const playBtn = document.getElementById('filmPlayBtn');
   const muteBtn = document.getElementById('filmMuteBtn');
   const playOverlay = document.getElementById('adPlayOverlay');
   const overlayTitle = document.getElementById('adOverlayTitle');
@@ -1603,8 +1603,7 @@ function initBrandAdReel() {
     audioPlayer.pause();
     playing = false;
     if (playerCard) playerCard.classList.add('is-muted');
-    if (playBtn) playBtn.textContent = showReplayState ? 'Replay' : 'Play';
-    if (voiceLabelEl) voiceLabelEl.textContent = showReplayState ? 'Completed' : 'Click Play to Listen';
+    if (voiceLabelEl) voiceLabelEl.textContent = showReplayState ? 'Completed' : 'Click Screen to Play';
   };
   window.__stopBrandAdAudio = () => stopAdAudio(false);
 
@@ -1612,7 +1611,7 @@ function initBrandAdReel() {
     completed = true;
     stopAdAudio(true);
     if (progressFill) progressFill.style.width = '100%';
-    showOverlay('Advertisement Complete', 'Click anywhere to watch again from start');
+    showOverlay('Watch Again', 'Click anywhere to replay from start');
   };
 
   const showSlide = (idx, startAudio = true) => {
@@ -1653,7 +1652,6 @@ function initBrandAdReel() {
     playing = true;
     inView = true;
     hideOverlay();
-    if (playBtn) playBtn.textContent = 'Pause';
     showSlide(idx, true);
   };
 
@@ -1688,10 +1686,23 @@ function initBrandAdReel() {
     filmObserver.observe(section);
   }
 
-  // Click overlay to start (or restart from Slide 1 after completion!)
-  if (playOverlay) {
-    playOverlay.addEventListener('click', () => {
+  // Click video screen to toggle: starts on click, stops on second click, replays from start after completion!
+  const toggleScreenPlay = () => {
+    if (playing) {
+      stopAdAudio(false);
+      showOverlay('Watch Brand Commercial', 'Click to resume · Click again to stop');
+    } else {
       startFromSlide(completed ? 0 : currentSlide);
+    }
+  };
+
+  if (filmScreen) {
+    filmScreen.addEventListener('click', toggleScreenPlay);
+    filmScreen.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleScreenPlay();
+      }
     });
   }
 
@@ -1702,17 +1713,6 @@ function initBrandAdReel() {
       startFromSlide(Number(btn.dataset.scene) || 0);
     });
   });
-
-  if (playBtn) {
-    playBtn.addEventListener('click', () => {
-      if (playing) {
-        stopAdAudio(false);
-        showOverlay('Paused', 'Click to resume advertisement');
-      } else {
-        startFromSlide(completed ? 0 : currentSlide);
-      }
-    });
-  }
 
   if (muteBtn) {
     muteBtn.addEventListener('click', () => {

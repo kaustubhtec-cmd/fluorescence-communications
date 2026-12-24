@@ -5764,21 +5764,19 @@ main > .ed-section:not(#who-we-are)::before {
   justify-content: flex-start;
 }
 
-/* Click-to-Play / Replay Commercial Overlay */
+/* Illustrated Brand Commercial Thumbnail Overlay */
+.ed-film-screen {
+  cursor: pointer;
+}
+
 .ad-play-overlay {
   position: absolute;
   inset: 0;
   z-index: 6;
-  border: none;
-  background: rgba(6, 11, 21, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  cursor: pointer;
   color: #FFFFFF;
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
@@ -5789,9 +5787,42 @@ main > .ed-section:not(#who-we-are)::before {
   pointer-events: none;
 }
 
+.ad-thumb-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg, rgba(6, 11, 21, 0.78) 0%, rgba(7, 36, 62, 0.68) 52%, rgba(6, 11, 21, 0.86) 100%),
+    url('assets/illus-media.jpg?v=2') center/cover no-repeat;
+  transform: scale(1.03);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-film-screen:hover .ad-thumb-bg {
+  transform: scale(1.09);
+}
+
+.ad-thumb-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+}
+
+.ad-thumb-logo {
+  width: min(200px, 46%);
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(0, 174, 239, 0.72));
+  margin-bottom: 2px;
+}
+
 .ad-play-circle {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: linear-gradient(135deg, #00AEEF 0%, #0284C7 100%);
   color: #FFFFFF;
@@ -5799,25 +5830,26 @@ main > .ed-section:not(#who-we-are)::before {
   align-items: center;
   justify-content: center;
   padding-left: 4px;
-  box-shadow: 0 0 0 10px rgba(0, 174, 239, 0.22), 0 14px 32px -6px rgba(0, 174, 239, 0.75);
+  box-shadow: 0 0 0 10px rgba(0, 174, 239, 0.24), 0 14px 32px -6px rgba(0, 174, 239, 0.8);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
-.ad-play-overlay:hover .ad-play-circle {
+.ed-film-screen:hover .ad-play-circle {
   transform: scale(1.1);
-  box-shadow: 0 0 0 14px rgba(0, 174, 239, 0.32), 0 18px 38px -6px rgba(0, 174, 239, 0.9);
+  box-shadow: 0 0 0 14px rgba(0, 174, 239, 0.34), 0 18px 38px -6px rgba(0, 174, 239, 0.92);
 }
 
 .ad-play-overlay strong {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #FFFFFF;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 .ad-play-overlay small {
   font-family: 'Chakra Petch', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;

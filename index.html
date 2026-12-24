@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
 
@@ -296,7 +296,7 @@
           </div>
 
           <div class="ed-film-player reveal" style="--delay: 0.08s;" id="filmPlayerCard">
-            <div class="ed-film-screen">
+            <div class="ed-film-screen" id="filmScreen" role="button" tabindex="0" aria-label="Click to play or stop Brand Advertisement">
               <div class="ad-ambient-bg" aria-hidden="true"></div>
 
               <!-- Slide 1: About Fluorescence Communications -->
@@ -372,18 +372,21 @@
                 "Click Play to watch the Fluorescence Communications brand advertisement with studio voice."
               </div>
 
-              <!-- Click-to-Play / Click-to-Replay Commercial Overlay -->
-              <button type="button" class="ad-play-overlay" id="adPlayOverlay" aria-label="Play Brand Advertisement">
-                <span class="ad-play-circle">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                </span>
-                <strong id="adOverlayTitle">Watch Brand Advertisement</strong>
-                <small id="adOverlaySub">Click to play with realistic studio voice</small>
-              </button>
+              <!-- Illustrated Brand Commercial Thumbnail Overlay (Click to Start / Click Screen Again to Stop) -->
+              <div class="ad-play-overlay" id="adPlayOverlay">
+                <div class="ad-thumb-bg" aria-hidden="true"></div>
+                <div class="ad-thumb-content">
+                  <img src="assets/logo-transparent.png" alt="Fluorescence Communications" class="ad-thumb-logo" />
+                  <span class="ad-play-circle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <strong id="adOverlayTitle">Watch Brand Commercial</strong>
+                  <small id="adOverlaySub">Click to play &middot; Click again to stop</small>
+                </div>
+              </div>
             </div>
 
             <div class="ed-film-controls">
-              <button type="button" class="film-ctrl-btn film-ctrl-primary" id="filmPlayBtn">Play</button>
               <button type="button" class="film-ctrl-btn" id="filmMuteBtn">Mute Voice</button>
               <div class="film-progress-track" aria-hidden="true">
                 <div class="film-progress-fill" id="filmProgressFill"></div>
@@ -1116,6 +1119,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere (Pinned with SHA-384 SRI) -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>
