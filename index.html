@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
 
@@ -556,7 +556,7 @@
               <div class="ed-featured-actions">
                 <a href="tel:+919899060603" class="ed-feat-pill">Call 9899060603</a>
                 <a href="mailto:hemantfcom@gmail.com" class="ed-feat-pill ed-feat-pill-ghost">Email</a>
-                <span class="ed-leader-zoom-hint ed-zoom-hint-featured">Full Profile &#8599;</span>
+                <span class="ed-leader-zoom-hint ed-zoom-hint-featured">&#128266; AI Voice Profile &#8599;</span>
               </div>
             </div>
           </article>
@@ -926,6 +926,14 @@
       </div>
 
       <div class="leader-modal-body">
+        <div class="leader-voice-bar" id="leaderVoiceBar" hidden>
+          <div class="leader-voice-status">
+            <span class="leader-voice-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="leaderVoiceText">AI Voice explaining Hemant Sharma...</span>
+          </div>
+          <button type="button" class="leader-voice-btn" id="leaderVoiceToggle">Stop Voice</button>
+        </div>
+
         <div class="leader-modal-section">
           <span class="leader-modal-label">EXPERIENCE &amp; BACKGROUND</span>
           <p class="leader-modal-bio" id="leaderModalBio"></p>
@@ -990,6 +998,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere (Pinned with SHA-384 SRI) -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>

@@ -826,9 +826,84 @@ function initLeaderProfileModal() {
   const tagsEl = document.getElementById('leaderModalTags');
   const contactEl = document.getElementById('leaderModalContact');
   const counterEl = document.getElementById('leaderModalCounter');
+  const voiceBar = document.getElementById('leaderVoiceBar');
+  const voiceText = document.getElementById('leaderVoiceText');
+  const voiceToggle = document.getElementById('leaderVoiceToggle');
 
   const yearsPassed = Math.max(0, new Date().getFullYear() - 2026);
   const expYears = (base) => `${base + yearsPassed}+ Yrs`;
+
+  // Click-only AI Voice Narrator for Hemant Sharma (never auto-plays on scroll/load)
+  let isSpeakingHemant = false;
+  const stopHemantVoice = () => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeakingHemant = false;
+    if (voiceBar) voiceBar.classList.add('is-stopped');
+    if (voiceText) voiceText.textContent = 'AI Voice paused — click Replay to listen';
+    if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
+  };
+
+  const speakHemantVoice = () => {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const yrs = 20 + yearsPassed;
+    const script =
+      `Meet Hemant Sharma, Partner at Fluorescence Communications. ` +
+      `With over ${yrs} years of leadership across Hindustan Times, Business Standard, India Today, and Red FM, ` +
+      `he drives strategic media planning, client partnerships, and business-first brand growth across Delhi and Meerut.`;
+    const utter = new SpeechSynthesisUtterance(script);
+    utter.lang = 'en-IN';
+    utter.rate = 0.96;
+    utter.pitch = 1.0;
+
+    // Pick a crisp, natural English voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const preferred =
+      voices.find((v) => /en[-_]IN/i.test(v.lang) && /natural|google|neural|heera|ravi/i.test(v.name)) ||
+      voices.find((v) => /en[-_](IN|GB|US)/i.test(v.lang) && /natural|google|neural/i.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang));
+    if (preferred) utter.voice = preferred;
+
+    utter.onstart = () => {
+      isSpeakingHemant = true;
+      if (voiceBar) {
+        voiceBar.hidden = false;
+        voiceBar.classList.remove('is-stopped');
+      }
+      if (voiceText) voiceText.textContent = 'AI Voice explaining Hemant Sharma...';
+      if (voiceToggle) voiceToggle.textContent = 'Stop Voice';
+    };
+    utter.onend = () => {
+      isSpeakingHemant = false;
+      if (voiceBar) voiceBar.classList.add('is-stopped');
+      if (voiceText) voiceText.textContent = 'AI Voice finished — click Replay to hear again';
+      if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
+    };
+    utter.onerror = () => {
+      isSpeakingHemant = false;
+      if (voiceBar) voiceBar.classList.add('is-stopped');
+      if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
+    };
+
+    if (voiceBar) {
+      voiceBar.hidden = false;
+      voiceBar.classList.remove('is-stopped');
+    }
+    if (voiceText) voiceText.textContent = 'AI Voice explaining Hemant Sharma...';
+    if (voiceToggle) voiceToggle.textContent = 'Stop Voice';
+    isSpeakingHemant = true;
+    window.speechSynthesis.speak(utter);
+  };
+
+  if (voiceToggle) {
+    voiceToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isSpeakingHemant) stopHemantVoice();
+      else speakHemantVoice();
+    });
+  }
 
   const leaders = [
     {
@@ -925,6 +1000,14 @@ function initLeaderProfileModal() {
     }
 
     counterEl.textContent = `${activeIndex + 1} / ${leaders.length}`;
+
+    // Show AI Voice bar only on Hemant Sharma; stop voice whenever switching away
+    if (person.id === 'hemant-sharma') {
+      if (voiceBar) voiceBar.hidden = false;
+    } else {
+      stopHemantVoice();
+      if (voiceBar) voiceBar.hidden = true;
+    }
   };
 
   const openModal = (leaderId) => {
@@ -933,9 +1016,15 @@ function initLeaderProfileModal() {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    // Trigger AI Voice ONLY when user explicitly clicks Hemant Sharma
+    if (leaderId === 'hemant-sharma') {
+      speakHemantVoice();
+    }
   };
 
   const closeModal = () => {
+    stopHemantVoice();
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
