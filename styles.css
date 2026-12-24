@@ -6257,3 +6257,235 @@ main > .ed-section:not(#who-we-are)::before {
   0% { opacity: 0; transform: translateY(10px) scale(0.96); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* ============================================================
+   MOBILE & TABLET DESKTOP-PARITY UX/UI POLISH
+   Keeps the exact laptop/Mac luxury aesthetic crisp on phones
+============================================================ */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 980px) {
+  .navbar.scrolled {
+    width: calc(100% - 20px);
+    top: 10px;
+  }
+
+  .navbar.scrolled .nav-toggle span {
+    background: #FFFFFF;
+  }
+
+  .navbar.scrolled .nav-links {
+    background: rgba(13, 17, 23, 0.96);
+    border-bottom: 1px solid rgba(0, 174, 239, 0.28);
+    border-radius: 0 0 22px 22px;
+  }
+
+  .navbar.scrolled .nav-links a {
+    color: #F1F5F9;
+  }
+
+  .hero-split {
+    padding-top: 94px;
+    min-height: auto;
+  }
+
+  .hero-blue-panel {
+    height: 360px;
+    bottom: 0;
+    top: auto;
+  }
+
+  .hero-stage {
+    height: 360px;
+    overflow: hidden;
+  }
+
+  .ed-film-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .nav-logo {
+    height: 30px;
+  }
+
+  .nav-touch-link span:first-child {
+    display: none;
+  }
+
+  .hero-side-index {
+    display: none;
+  }
+
+  .hero-display {
+    font-size: clamp(2.15rem, 9.5vw, 3rem);
+    line-height: 1.04;
+  }
+
+  .hero-cta-row {
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+
+  .ed-section {
+    padding: 58px 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+  }
+
+  .ed-title {
+    font-size: clamp(1.95rem, 7.6vw, 2.45rem);
+  }
+
+  /* Keep Who We Are 3 stats in a sleek 3-column row just like laptop/Mac */
+  .ed-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .ed-stat strong {
+    font-size: 1.55rem;
+  }
+
+  .ed-stat span {
+    font-size: 0.7rem;
+  }
+
+  /* Give Brand Commercial generous vertical room on phones so all 4 slides shine cleanly */
+  .ed-film-player {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .ed-film-screen {
+    aspect-ratio: auto;
+    min-height: 390px;
+  }
+
+  .reel-slide {
+    padding: 20px 14px 72px !important;
+  }
+
+  .reel-stage-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reel-mockup-card {
+    width: 100%;
+    transform: none;
+    padding: 18px 12px 12px;
+  }
+
+  .reel-callout-side {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .reel-cloud-box {
+    flex: 1;
+    padding: 9px 11px;
+  }
+
+  .ad-clients-wall {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .reel-clients-wall .ad-client-chip {
+    height: 34px;
+  }
+
+  .reel-step-stack {
+    gap: 5px;
+  }
+
+  .reel-stack-item {
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
+
+  .ed-film-chapters {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .film-chap {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+
+  .ed-film-subtitle {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 10px;
+    font-size: 0.74rem;
+  }
+
+  /* Leadership Holographic Cards & Contact Strip Mobile Fit */
+  .ed-leader-card.ed-leader-featured {
+    padding: 22px 18px;
+  }
+
+  .ed-cta-banner {
+    padding: 28px 22px;
+    border-radius: 20px;
+  }
+
+  .ed-contact-strip {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .ed-strip-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ed-strip-link {
+    justify-content: center;
+  }
+
+  .ed-strip-quote p {
+    font-size: 1.32rem;
+  }
+
+  /* Modals Mobile Fit */
+  .leader-modal,
+  .track-modal {
+    padding: 12px;
+  }
+
+  .leader-modal-dialog,
+  .track-modal-dialog {
+    border-radius: 20px;
+    max-height: 92vh;
+  }
+
+  .leader-voice-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Office Loader Mobile Fit */
+  .ol-stage {
+    width: 90vw;
+    margin-left: 0;
+  }
+}
