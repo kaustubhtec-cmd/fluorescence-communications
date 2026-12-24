@@ -4649,6 +4649,7 @@ main > .ed-section:nth-of-type(even) {
 
 /* Explicit ascending stacking order so each incoming page overlaps the previous one */
 #who-we-are { z-index: 20; }
+#brand-film { z-index: 25; }
 #what-we-do { z-index: 30; }
 #our-difference { z-index: 40; }
 #leadership { z-index: 50; }
@@ -5329,4 +5330,225 @@ main > .ed-section:not(#who-we-are)::before {
 .leader-voice-btn:hover {
   background: #0284C7;
   transform: translateY(-1px);
+}
+
+/* ============================================================
+   COMPACT INTERACTIVE BRAND AD REEL SECTION (#brand-film)
+============================================================ */
+.ed-film-section {
+  padding-top: 86px !important;
+  padding-bottom: 86px !important;
+}
+
+.ed-film-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 38px;
+  align-items: center;
+}
+
+.ed-film-desc {
+  margin-top: 14px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #4B5563;
+}
+
+.ed-film-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.film-chap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(20, 24, 31, 0.08);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1F2937;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.film-chap span {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.72rem;
+  color: #00AEEF;
+}
+
+.film-chap:hover,
+.film-chap.active {
+  background: #0A101C;
+  border-color: #00AEEF;
+  color: #FFFFFF;
+  box-shadow: 0 12px 24px -12px rgba(0, 174, 239, 0.55);
+}
+
+.ed-film-player {
+  background: #090E18;
+  border-radius: 24px;
+  padding: 14px;
+  border: 1px solid rgba(0, 174, 239, 0.36);
+  box-shadow: 0 28px 64px -22px rgba(2, 132, 199, 0.42);
+}
+
+.ed-film-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #050810;
+}
+
+.ad-reel-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ed-film-top-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.film-live-pill,
+.film-voice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 13, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #E2E8F0;
+}
+
+.film-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00AEEF;
+  box-shadow: 0 0 10px #00AEEF;
+  animation: starPulse 1.2s ease-in-out infinite alternate;
+}
+
+.film-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.film-eq i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 99px;
+  background: #00AEEF;
+  transform-origin: bottom;
+  animation: eqBounce 0.7s ease-in-out infinite alternate;
+}
+
+.film-eq i:nth-child(2) { animation-delay: -0.25s; }
+.film-eq i:nth-child(3) { animation-delay: -0.5s; }
+
+.ed-film-player.is-muted .film-eq i {
+  animation: none;
+  transform: scaleY(0.3);
+  opacity: 0.45;
+}
+
+.ed-film-subtitle {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(6, 10, 18, 0.76);
+  border: 1px solid rgba(0, 174, 239, 0.28);
+  backdrop-filter: blur(8px);
+  color: #F8FAFC;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.ed-film-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px 2px;
+}
+
+.film-ctrl-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.film-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.film-ctrl-primary {
+  background: #00AEEF;
+  border-color: #00AEEF;
+}
+
+.film-ctrl-primary:hover {
+  background: #38BDF8;
+}
+
+.film-progress-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.film-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0369A1 0%, #00AEEF 70%, #FFFFFF 100%);
+  box-shadow: 0 0 12px rgba(0, 174, 239, 0.85);
+}
+
+@media (max-width: 960px) {
+  .ed-film-grid {
+    grid-template-columns: 1fr;
+  }
 }

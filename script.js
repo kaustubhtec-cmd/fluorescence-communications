@@ -223,6 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyStackingPages();
   initSuddenFlyingBirds();
   initHemantMediaSwitcher();
+  initBrandAdReel();
 });
 
 function initCatAndRatCursor() {
@@ -1574,4 +1575,286 @@ function initHemantMediaSwitcher() {
     activeIdx = (activeIdx + 1) % buttons.length;
     selectMedia(buttons[activeIdx].dataset.media);
   }, 4200);
+}
+
+function initBrandAdReel() {
+  const section = document.getElementById('brand-film');
+  const canvas = document.getElementById('adReelCanvas');
+  if (!section || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const playerCard = document.getElementById('filmPlayerCard');
+  const subtitleEl = document.getElementById('filmSubtitle');
+  const voiceLabelEl = document.getElementById('filmVoiceLabel');
+  const progressFill = document.getElementById('filmProgressFill');
+  const playBtn = document.getElementById('filmPlayBtn');
+  const muteBtn = document.getElementById('filmMuteBtn');
+  const chapBtns = Array.from(document.querySelectorAll('#filmChapters .film-chap'));
+
+  const scenes = [
+    {
+      kicker: 'FLUORESCENCE COMMUNICATIONS',
+      headline: "WE DON'T JUST CREATE COMMUNICATION.",
+      accent: 'We Create Relevance.',
+      subtitle: 'Welcome to Fluorescence Communications — a strategic media and communications firm driving clarity, credibility, and measurable business impact.',
+      speech: 'Welcome to Fluorescence Communications. We do not just create communication. We create relevance that drives clarity, credibility, and measurable business impact.',
+    },
+    {
+      kicker: '360° COMMUNICATIONS ECOSYSTEM',
+      headline: 'PRINT · TV · DIGITAL · OOH · ORM',
+      accent: 'Strategy & Execution.',
+      subtitle: 'From Strategic Media Planning and Digital PR to Brand Comms, Thought Leadership, and Online Reputation Management.',
+      speech: 'Our 360 degree ecosystem unites strategic media planning, digital PR, corporate communications, thought leadership, creative storytelling, and online reputation management.',
+    },
+    {
+      kicker: 'TRUSTED ACROSS STRATEGIC SECTORS',
+      headline: 'EDUCATION · HEALTHCARE · INFRASTRUCTURE',
+      accent: 'Senior Experience.',
+      subtitle: 'Led by senior industry veterans with over 20 years of leadership across India\'s top media houses and strategic sectors.',
+      speech: 'Trusted across education, healthcare, infrastructure, and the public sector, our senior leadership brings over twenty years of hands-on media intelligence to every brand.',
+    },
+    {
+      kicker: 'DELHI | MEERUT',
+      headline: 'FLUORESCENCE COMMUNICATIONS',
+      accent: 'Behind Brands That Matter.',
+      subtitle: 'Partner with Fluorescence Communications — built around your business objective first.',
+      speech: 'Partner with Fluorescence Communications in Delhi and Meerut. Behind every brand that matters is communication built on clarity, credibility, and lasting relevance.',
+    },
+  ];
+
+  // Preload brand logo for Scene 4 lockup
+  const brandImg = new Image();
+  brandImg.src = 'assets/logo-transparent.png';
+
+  let w = 640, h = 360;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    w = Math.max(320, rect.width || 640);
+    h = Math.max(180, rect.height || 360);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const pickFemaleVoice = () => {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const isFemale = /female|neerja|heera|zira|aria|jenny|sonia|samantha|victoria|karen|veena|libby|ava|emma/i;
+    const isMale = /\b(male|ravi|prabhat|david|mark|guy|george|ryan|daniel|alex|james)\b/i;
+    return (
+      voices.find((v) => /en[-_]IN/i.test(v.lang) && isFemale.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang) && isFemale.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang) && !isMale.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang))
+    );
+  };
+
+  let inView = false;
+  let playing = false;
+  let muted = false;
+  let currentScene = 0;
+  let sceneStartTime = performance.now();
+  const sceneDuration = 7200; // 7.2s per scene (~28.8s full ad reel)
+  let hasAutoSpoken = false;
+  let pendingVoiceOnGesture = false;
+
+  const stopAdVoice = () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  };
+
+  const speakScene = (idx) => {
+    if (muted || !inView || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(scenes[idx].speech);
+    utter.lang = 'en-IN';
+    utter.rate = 0.98;
+    utter.pitch = 1.12;
+    const v = pickFemaleVoice();
+    if (v) {
+      utter.voice = v;
+      utter.lang = v.lang;
+    }
+    utter.onstart = () => {
+      pendingVoiceOnGesture = false;
+      if (voiceLabelEl) voiceLabelEl.textContent = 'AI Voice Playing';
+      if (playerCard) playerCard.classList.remove('is-muted');
+    };
+    utter.onerror = () => {
+      // Browser blocked autoplay before user gesture — arm instant unlock on first click
+      pendingVoiceOnGesture = true;
+      if (voiceLabelEl) voiceLabelEl.textContent = 'Tap to Unmute Voice';
+      if (playerCard) playerCard.classList.add('is-muted');
+    };
+    window.speechSynthesis.speak(utter);
+  };
+
+  const setScene = (idx, triggerVoice = true) => {
+    currentScene = (idx + scenes.length) % scenes.length;
+    sceneStartTime = performance.now();
+    chapBtns.forEach((b, i) => b.classList.toggle('active', i === currentScene));
+    if (subtitleEl) subtitleEl.textContent = scenes[currentScene].subtitle;
+    if (triggerVoice) speakScene(currentScene);
+  };
+
+  // Unlock audio immediately on first pointer/click if visitor scrolled in without clicking first
+  window.addEventListener('pointerdown', () => {
+    if (pendingVoiceOnGesture && inView && !muted && playing) {
+      pendingVoiceOnGesture = false;
+      speakScene(currentScene);
+    }
+  }, { passive: true });
+
+  // Auto-start video + female AI voice when visitor arrives on #brand-film, and stop when leaving!
+  if ('IntersectionObserver' in window) {
+    const filmObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          inView = true;
+          playing = true;
+          if (!hasAutoSpoken) {
+            hasAutoSpoken = true;
+            setScene(0, true);
+          } else if (!muted) {
+            speakScene(currentScene);
+          }
+          if (playBtn) playBtn.textContent = 'Pause';
+        } else {
+          inView = false;
+          playing = false;
+          stopAdVoice();
+          if (voiceLabelEl) voiceLabelEl.textContent = 'AI Voice Ready';
+          if (playerCard) playerCard.classList.add('is-muted');
+        }
+      });
+    }, { threshold: 0.45 });
+    filmObserver.observe(section);
+  }
+
+  chapBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playing = true;
+      muted = false;
+      if (muteBtn) muteBtn.textContent = 'Mute Voice';
+      if (playBtn) playBtn.textContent = 'Pause';
+      setScene(Number(btn.dataset.scene) || 0, true);
+    });
+  });
+
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        playing = false;
+        stopAdVoice();
+        playBtn.textContent = 'Play';
+        if (playerCard) playerCard.classList.add('is-muted');
+      } else {
+        playing = true;
+        playBtn.textContent = 'Pause';
+        setScene(currentScene, true);
+      }
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      muted = !muted;
+      if (muted) {
+        stopAdVoice();
+        muteBtn.textContent = 'Unmute Voice';
+        if (voiceLabelEl) voiceLabelEl.textContent = 'Voice Muted';
+        if (playerCard) playerCard.classList.add('is-muted');
+      } else {
+        muteBtn.textContent = 'Mute Voice';
+        if (playing && inView) speakScene(currentScene);
+      }
+    });
+  }
+
+  // Animated 60fps Commercial Motion-Graphics Renderer
+  const stars = Array.from({ length: 34 }, () => ({
+    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, s: 0.4 + Math.random() * 0.9,
+  }));
+
+  const drawAdFrame = (now) => {
+    requestAnimationFrame(drawAdFrame);
+    const elapsed = now - sceneStartTime;
+    const t = now * 0.001;
+
+    if (playing && elapsed >= sceneDuration) {
+      setScene((currentScene + 1) % scenes.length, inView && !muted);
+    }
+
+    const totalProgress = ((currentScene + Math.min(1, elapsed / sceneDuration)) / scenes.length) * 100;
+    if (progressFill) progressFill.style.width = `${totalProgress.toFixed(1)}%`;
+
+    // Rich dark cinema gradient background
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.72);
+    bg.addColorStop(0, currentScene % 2 === 0 ? '#0B243E' : '#121B36');
+    bg.addColorStop(1, '#050811');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Floating luminous particles
+    stars.forEach((p, idx) => {
+      const px = ((p.x + t * 0.025 * p.s) % 1) * w;
+      const py = ((p.y + Math.sin(t + idx) * 0.02 + 1) % 1) * h;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = idx % 3 === 0 ? 'rgba(0, 174, 239, 0.55)' : 'rgba(255, 255, 255, 0.28)';
+      ctx.fill();
+    });
+
+    // Dynamic animated orbital light rings behind the headline
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.46);
+    for (let r = 0; r < 2; r++) {
+      ctx.rotate((r === 0 ? 1 : -1) * t * 0.25);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w * (0.26 + r * 0.08), h * (0.22 + r * 0.06), r * 0.5, 0, Math.PI * 2);
+      ctx.strokeStyle = r === 0 ? 'rgba(0, 174, 239, 0.28)' : 'rgba(56, 189, 248, 0.16)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    const sc = scenes[currentScene];
+    const enter = Math.min(1, elapsed / 650);
+    const ease = 1 - Math.pow(1 - enter, 3);
+
+    ctx.save();
+    ctx.globalAlpha = ease;
+    ctx.textAlign = 'center';
+
+    // Kicker
+    ctx.font = `700 ${Math.max(10, w * 0.017)}px "Chakra Petch", sans-serif`;
+    ctx.fillStyle = '#38BDF8';
+    ctx.fillText(sc.kicker, w * 0.5, h * 0.34 - (1 - ease) * 14);
+
+    if (currentScene === 3 && brandImg.complete && brandImg.naturalWidth > 0) {
+      const lw = Math.min(w * 0.52, 310);
+      const lh = lw * (brandImg.naturalHeight / brandImg.naturalWidth);
+      ctx.shadowColor = 'rgba(0, 174, 239, 0.65)';
+      ctx.shadowBlur = 22;
+      ctx.drawImage(brandImg, (w - lw) * 0.5, h * 0.39 - (1 - ease) * 10, lw, lh);
+      ctx.shadowBlur = 0;
+    } else {
+      ctx.font = `700 ${Math.max(17, w * 0.036)}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(sc.headline, w * 0.5, h * 0.48 - (1 - ease) * 12);
+    }
+
+    // Glowing calligraphic signature line
+    ctx.font = `700 ${Math.max(22, w * 0.052)}px "Dancing Script", cursive`;
+    ctx.fillStyle = '#00AEEF';
+    ctx.shadowColor = 'rgba(0, 174, 239, 0.7)';
+    ctx.shadowBlur = 18;
+    ctx.fillText(sc.accent, w * 0.5, h * 0.65 + (1 - ease) * 10);
+    ctx.restore();
+  };
+
+  requestAnimationFrame(drawAdFrame);
 }

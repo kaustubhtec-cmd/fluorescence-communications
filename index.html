@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
 
@@ -269,6 +269,54 @@
               <div class="ed-stat">
                 <strong><span class="count-up" data-count-target="100">100</span>%</strong>
                 <span>Business-First Focus</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAND 2.5: INTERACTIVE BRAND AD REEL + AUTO FEMALE VOICEOVER
+    ========================================================== -->
+    <section id="brand-film" class="ed-section ed-film-section">
+      <div class="container">
+        <div class="ed-film-grid">
+          <div class="ed-film-copy reveal">
+            <div class="ed-eyebrow"><span class="ed-line"></span> BRAND FILM &middot; AUDIO STORY</div>
+            <h2 class="ed-title">Watch Our Story <span class="ed-accent">Come Alive.</span></h2>
+            <p class="ed-film-desc">An interactive brand reel explaining how Fluorescence Communications turns strategic media intelligence, creative storytelling, and reputation stewardship into measurable business relevance.</p>
+
+            <div class="ed-film-chapters" id="filmChapters">
+              <button type="button" class="film-chap active" data-scene="0"><span>01</span> The Vision</button>
+              <button type="button" class="film-chap" data-scene="1"><span>02</span> 360&deg; Ecosystem</button>
+              <button type="button" class="film-chap" data-scene="2"><span>03</span> Trusted Sectors</button>
+              <button type="button" class="film-chap" data-scene="3"><span>04</span> Relevance</button>
+            </div>
+          </div>
+
+          <div class="ed-film-player reveal" style="--delay: 0.08s;" id="filmPlayerCard">
+            <div class="ed-film-screen">
+              <canvas id="adReelCanvas" class="ad-reel-canvas"></canvas>
+
+              <div class="ed-film-top-hud">
+                <span class="film-live-pill"><i class="film-live-dot"></i> BRAND AD REEL</span>
+                <span class="film-voice-pill" id="filmVoiceBadge">
+                  <span class="film-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span id="filmVoiceLabel">AI Voice Ready</span>
+                </span>
+              </div>
+
+              <div class="ed-film-subtitle" id="filmSubtitle">
+                "We don't just create communication — we create relevance."
+              </div>
+            </div>
+
+            <div class="ed-film-controls">
+              <button type="button" class="film-ctrl-btn film-ctrl-primary" id="filmPlayBtn">Play / Replay</button>
+              <button type="button" class="film-ctrl-btn" id="filmMuteBtn">Mute Voice</button>
+              <div class="film-progress-track" aria-hidden="true">
+                <div class="film-progress-fill" id="filmProgressFill"></div>
               </div>
             </div>
           </div>
@@ -998,6 +1046,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere (Pinned with SHA-384 SRI) -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js?v=19"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>
