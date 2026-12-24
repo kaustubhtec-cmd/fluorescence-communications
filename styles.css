@@ -5177,3 +5177,117 @@ main > .ed-section:not(#who-we-are)::before {
     padding: 24px 20px;
   }
 }
+
+/* Interactive Holographic Border + Signature + Live Media Switcher on Hemant Sharma Card */
+.ed-leader-card.ed-leader-featured::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from 0deg, transparent 0deg, #00AEEF 65deg, #FFFFFF 115deg, #0284C7 165deg, transparent 240deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: hemantHaloRotate 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes hemantHaloRotate {
+  to { filter: hue-rotate(18deg); transform: rotate(360deg); }
+}
+
+.hemant-sig-flourish {
+  display: block;
+  margin: -2px 0 8px;
+}
+
+.hemant-sig-flourish path {
+  stroke-dasharray: 180;
+  animation: hemantSigDraw 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(0, 174, 239, 0.8));
+}
+
+@keyframes hemantSigDraw {
+  0% { stroke-dashoffset: 180; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -180; }
+}
+
+.ed-featured-wave-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ed-live-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.ed-live-eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: #00AEEF;
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.ed-live-eq span:nth-child(2) { animation-delay: -0.25s; background: #38BDF8; }
+.ed-live-eq span:nth-child(3) { animation-delay: -0.5s; background: #FFFFFF; }
+.ed-live-eq span:nth-child(4) { animation-delay: -0.75s; }
+
+.hemant-media-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hemant-media-pill:hover,
+.hemant-media-pill.active {
+  background: #00AEEF;
+  border-color: #38BDF8;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(0, 174, 239, 0.8);
+}
+
+.hemant-media-readout {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hemant-media-readout.swapping {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.hemant-media-readout strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #38BDF8;
+}
+
+.hemant-media-readout span {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(226, 232, 240, 0.88);
+}

@@ -222,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatCountUpsAndOrmSpine();
   initStickyStackingPages();
   initSuddenFlyingBirds();
+  initHemantMediaSwitcher();
 });
 
 function initCatAndRatCursor() {
@@ -942,7 +943,7 @@ function initLeaderProfileModal() {
 
   document.querySelectorAll('[data-leader-id]').forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a') || e.target.closest('button')) return;
       openModal(card.dataset.leaderId);
     });
     card.addEventListener('keydown', (e) => {
@@ -1400,4 +1401,69 @@ function initSuddenFlyingBirds() {
   };
 
   requestAnimationFrame(animate);
+}
+
+function initHemantMediaSwitcher() {
+  const tabsWrap = document.getElementById('hemantMediaTabs');
+  const readout = document.getElementById('hemantMediaReadout');
+  if (!tabsWrap || !readout) return;
+
+  const info = {
+    ht: {
+      title: 'Print & National Editorial Reach',
+      desc: 'Strategic brand positioning across India\'s flagship daily print & editorial ecosystem.',
+    },
+    bs: {
+      title: 'Corporate & Financial Press',
+      desc: 'High-credibility C-suite, policy, and business leadership narratives for institutional audiences.',
+    },
+    it: {
+      title: 'Broadcast & News Leadership',
+      desc: 'Integrated television, digital news, and high-visibility national media storytelling.',
+    },
+    rfm: {
+      title: 'Audio & Mass Audience Connect',
+      desc: 'High-frequency radio and regional consumer engagement built for instant recall.',
+    },
+  };
+
+  const buttons = Array.from(tabsWrap.querySelectorAll('.hemant-media-pill'));
+  let activeIdx = 0;
+
+  const selectMedia = (key) => {
+    const data = info[key];
+    if (!data) return;
+    buttons.forEach((b, i) => {
+      const isMatch = b.dataset.media === key;
+      b.classList.toggle('active', isMatch);
+      if (isMatch) activeIdx = i;
+    });
+    readout.classList.add('swapping');
+    setTimeout(() => {
+      const strong = document.createElement('strong');
+      strong.textContent = data.title;
+      const span = document.createElement('span');
+      span.textContent = data.desc;
+      readout.replaceChildren(strong, span);
+      readout.classList.remove('swapping');
+    }, 150);
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectMedia(btn.dataset.media);
+    });
+    btn.addEventListener('mouseenter', () => selectMedia(btn.dataset.media));
+  });
+
+  // Gentle auto-cycle every 4.2s when not hovered
+  let paused = false;
+  tabsWrap.addEventListener('mouseenter', () => { paused = true; });
+  tabsWrap.addEventListener('mouseleave', () => { paused = false; });
+  setInterval(() => {
+    if (paused || document.hidden) return;
+    activeIdx = (activeIdx + 1) % buttons.length;
+    selectMedia(buttons[activeIdx].dataset.media);
+  }, 4200);
 }

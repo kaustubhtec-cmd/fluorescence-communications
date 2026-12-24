@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
 
@@ -517,6 +517,7 @@
 
         <div class="ed-leaders-grid">
           <article class="ed-leader-card ed-leader-featured reveal" data-leader-id="hemant-sharma" role="button" tabindex="0" aria-label="View profile of Hemant Sharma">
+            <div class="ed-featured-ring-border" aria-hidden="true"></div>
             <div class="ed-featured-glow" aria-hidden="true"></div>
             <div class="ed-featured-left">
               <div class="ed-leader-top">
@@ -527,17 +528,30 @@
                 </div>
               </div>
               <h3>Hemant Sharma</h3>
+              <!-- Animated Calligraphic Signature Flourish -->
+              <svg class="hemant-sig-flourish" width="164" height="14" viewBox="0 0 164 14" fill="none" aria-hidden="true">
+                <path d="M2 10 C38 2, 76 13, 118 5 C136 2, 152 4, 162 8" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
               <p class="ed-leader-role">Media &amp; Business Development | <span class="auto-exp" data-exp-base="20" data-exp-year="2026">20</span>+ Yrs</p>
               <p class="ed-leader-bio">Leading strategic partnerships, integrated media intelligence, and business-first brand growth across Delhi &amp; Meerut.</p>
             </div>
 
             <div class="ed-featured-right">
-              <span class="ed-featured-sub">MEDIA LEADERSHIP LEGACY</span>
-              <div class="ed-featured-tags">
-                <span>Hindustan Times</span>
-                <span>Business Standard</span>
-                <span>India Today</span>
-                <span>Red FM</span>
+              <div class="ed-featured-wave-head">
+                <span class="ed-featured-sub">INTERACTIVE MEDIA LEGACY</span>
+                <div class="ed-live-eq" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="ed-featured-tags" id="hemantMediaTabs">
+                <button type="button" class="hemant-media-pill active" data-media="ht">Hindustan Times</button>
+                <button type="button" class="hemant-media-pill" data-media="bs">Business Standard</button>
+                <button type="button" class="hemant-media-pill" data-media="it">India Today</button>
+                <button type="button" class="hemant-media-pill" data-media="rfm">Red FM</button>
+              </div>
+              <div class="hemant-media-readout" id="hemantMediaReadout">
+                <strong>Print &amp; National Editorial Reach</strong>
+                <span>Strategic brand positioning across India's flagship daily print &amp; editorial ecosystem.</span>
               </div>
               <div class="ed-featured-actions">
                 <a href="tel:+919899060603" class="ed-feat-pill">Call 9899060603</a>
@@ -976,6 +990,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere (Pinned with SHA-384 SRI) -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>
