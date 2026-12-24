@@ -133,9 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Scroll Progress + Navbar Sticky State + Active Nav Highlight
+  // Scroll Progress + Navbar Sticky State + Active Nav & Mobile Dock Highlight
   const sections = document.querySelectorAll('main section[id]');
   const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+  const mobDockItems = document.querySelectorAll('#mobileAppDock a[data-mob-sec]');
 
   const handleScroll = () => {
     const scrollTop = window.scrollY;
@@ -161,6 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
     navItems.forEach((link) => {
       const href = link.getAttribute('href').slice(1);
       link.classList.toggle('active', href === currentId);
+    });
+
+    mobDockItems.forEach((item) => {
+      item.classList.toggle('active', item.dataset.mobSec === currentId);
     });
   };
 
