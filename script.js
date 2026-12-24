@@ -1544,6 +1544,9 @@ function initBrandAdReel() {
   const progressFill = document.getElementById('filmProgressFill');
   const playBtn = document.getElementById('filmPlayBtn');
   const muteBtn = document.getElementById('filmMuteBtn');
+  const playOverlay = document.getElementById('adPlayOverlay');
+  const overlayTitle = document.getElementById('adOverlayTitle');
+  const overlaySub = document.getElementById('adOverlaySub');
   const chapBtns = Array.from(document.querySelectorAll('#filmChapters .film-chap'));
   const slideEls = Array.from(section.querySelectorAll('.ad-slide'));
 
@@ -1567,14 +1570,16 @@ function initBrandAdReel() {
   ];
 
   const audioPlayer = new Audio();
-  audioPlayer.preload = 'auto';
+  audioPlayer.preload = 'none';
 
   let inView = false;
   let playing = false;
+  let completed = false;
   let muted = false;
   let currentSlide = 0;
-  let pendingUnlock = false;
   let fallbackTimer = null;
+
+  if (playerCard) playerCard.classList.add('is-muted');
 
   const clearFallback = () => {
     if (fallbackTimer) {
@@ -1583,16 +1588,36 @@ function initBrandAdReel() {
     }
   };
 
-  const stopAdAudio = () => {
+  const showOverlay = (title, sub) => {
+    if (overlayTitle) overlayTitle.textContent = title;
+    if (overlaySub) overlaySub.textContent = sub;
+    if (playOverlay) playOverlay.classList.remove('hidden');
+  };
+
+  const hideOverlay = () => {
+    if (playOverlay) playOverlay.classList.add('hidden');
+  };
+
+  const stopAdAudio = (showReplayState = false) => {
     clearFallback();
     audioPlayer.pause();
+    playing = false;
     if (playerCard) playerCard.classList.add('is-muted');
+    if (playBtn) playBtn.textContent = showReplayState ? 'Replay' : 'Play';
+    if (voiceLabelEl) voiceLabelEl.textContent = showReplayState ? 'Completed' : 'Click Play to Listen';
   };
-  window.__stopBrandAdAudio = stopAdAudio;
+  window.__stopBrandAdAudio = () => stopAdAudio(false);
+
+  const finishCommercial = () => {
+    completed = true;
+    stopAdAudio(true);
+    if (progressFill) progressFill.style.width = '100%';
+    showOverlay('Advertisement Complete', 'Click anywhere to watch again from start');
+  };
 
   const showSlide = (idx, startAudio = true) => {
     clearFallback();
-    currentSlide = (idx + slides.length) % slides.length;
+    currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
     slideEls.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
     chapBtns.forEach((b, i) => b.classList.toggle('active', i === currentSlide));
     if (subtitleEl) subtitleEl.textContent = slides[currentSlide].subtitle;
@@ -1607,24 +1632,29 @@ function initBrandAdReel() {
       if (voiceLabelEl) voiceLabelEl.textContent = 'Voice Muted';
       if (playerCard) playerCard.classList.add('is-muted');
       fallbackTimer = setTimeout(() => {
-        if (playing && inView) showSlide(currentSlide + 1, true);
+        if (!playing || !inView) return;
+        if (currentSlide < slides.length - 1) showSlide(currentSlide + 1, true);
+        else finishCommercial();
       }, 6500);
       return;
     }
 
     audioPlayer.play().then(() => {
-      pendingUnlock = false;
       if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Playing';
       if (playerCard) playerCard.classList.remove('is-muted');
     }).catch(() => {
-      // Browser requires 1 click/tap before autoplay audio; arm instant unlock + keep visual slideshow advancing
-      pendingUnlock = true;
-      if (voiceLabelEl) voiceLabelEl.textContent = 'Tap to Enable Voice';
+      if (voiceLabelEl) voiceLabelEl.textContent = 'Click Play to Listen';
       if (playerCard) playerCard.classList.add('is-muted');
-      fallbackTimer = setTimeout(() => {
-        if (playing && inView && pendingUnlock) showSlide(currentSlide + 1, true);
-      }, 6800);
     });
+  };
+
+  const startFromSlide = (idx) => {
+    completed = false;
+    playing = true;
+    inView = true;
+    hideOverlay();
+    if (playBtn) playBtn.textContent = 'Pause';
+    showSlide(idx, true);
   };
 
   audioPlayer.addEventListener('timeupdate', () => {
@@ -1634,64 +1664,52 @@ function initBrandAdReel() {
     progressFill.style.width = `${Math.min(100, totalPct).toFixed(1)}%`;
   });
 
+  // Advance slide-by-slide and stop cleanly after Slide 4 completes!
   audioPlayer.addEventListener('ended', () => {
-    if (playing && inView) {
+    if (!playing || !inView) return;
+    if (currentSlide < slides.length - 1) {
       showSlide(currentSlide + 1, true);
+    } else {
+      finishCommercial();
     }
   });
 
-  // Unlock studio voice immediately on first click/tap anywhere if browser paused initial autoplay
-  window.addEventListener('pointerdown', () => {
-    if (pendingUnlock && inView && playing && !muted) {
-      pendingUnlock = false;
-      clearFallback();
-      audioPlayer.play().then(() => {
-        if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Playing';
-        if (playerCard) playerCard.classList.remove('is-muted');
-      }).catch(() => {});
-    }
-  }, { passive: true });
-
-  // Automatically start slideshow + realistic studio voice when visitor scrolls to #brand-film, stop when leaving
+  // Strict page-only audio: NEVER auto-plays on scroll, and immediately stops audio if user leaves #brand-film
   if ('IntersectionObserver' in window) {
     const filmObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          inView = true;
-          playing = true;
-          if (playBtn) playBtn.textContent = 'Pause';
-          showSlide(currentSlide, true);
-        } else {
-          inView = false;
-          playing = false;
-          stopAdAudio();
-          if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Ready';
+        inView = entry.isIntersecting;
+        if (!inView && playing) {
+          stopAdAudio(false);
+          showOverlay('Watch Brand Advertisement', 'Click to play with realistic studio voice');
         }
       });
-    }, { threshold: 0.45 });
+    }, { threshold: 0.25 });
     filmObserver.observe(section);
+  }
+
+  // Click overlay to start (or restart from Slide 1 after completion!)
+  if (playOverlay) {
+    playOverlay.addEventListener('click', () => {
+      startFromSlide(completed ? 0 : currentSlide);
+    });
   }
 
   chapBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      playing = true;
       muted = false;
-      if (playBtn) playBtn.textContent = 'Pause';
       if (muteBtn) muteBtn.textContent = 'Mute Voice';
-      showSlide(Number(btn.dataset.scene) || 0, true);
+      startFromSlide(Number(btn.dataset.scene) || 0);
     });
   });
 
   if (playBtn) {
     playBtn.addEventListener('click', () => {
       if (playing) {
-        playing = false;
-        stopAdAudio();
-        playBtn.textContent = 'Play';
+        stopAdAudio(false);
+        showOverlay('Paused', 'Click to resume advertisement');
       } else {
-        playing = true;
-        playBtn.textContent = 'Pause';
-        showSlide(currentSlide, true);
+        startFromSlide(completed ? 0 : currentSlide);
       }
     });
   }
@@ -1700,9 +1718,11 @@ function initBrandAdReel() {
     muteBtn.addEventListener('click', () => {
       muted = !muted;
       if (muted) {
-        stopAdAudio();
+        clearFallback();
+        audioPlayer.pause();
         muteBtn.textContent = 'Unmute Voice';
         if (voiceLabelEl) voiceLabelEl.textContent = 'Voice Muted';
+        if (playerCard) playerCard.classList.add('is-muted');
       } else {
         muteBtn.textContent = 'Mute Voice';
         if (playing && inView) showSlide(currentSlide, true);
