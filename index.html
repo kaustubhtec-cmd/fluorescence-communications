@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
 
@@ -277,43 +277,104 @@
     </section>
 
     <!-- =========================================================
-         BAND 2.5: INTERACTIVE BRAND AD REEL + AUTO FEMALE VOICEOVER
+         BAND 2.5: INTERACTIVE 4-SLIDE BRAND ADVERTISEMENT + STUDIO VOICE
     ========================================================== -->
     <section id="brand-film" class="ed-section ed-film-section">
       <div class="container">
         <div class="ed-film-grid">
           <div class="ed-film-copy reveal">
-            <div class="ed-eyebrow"><span class="ed-line"></span> BRAND FILM &middot; AUDIO STORY</div>
+            <div class="ed-eyebrow"><span class="ed-line"></span> BRAND ADVERTISEMENT &middot; STUDIO VOICE</div>
             <h2 class="ed-title">Watch Our Story <span class="ed-accent">Come Alive.</span></h2>
-            <p class="ed-film-desc">An interactive brand reel explaining how Fluorescence Communications turns strategic media intelligence, creative storytelling, and reputation stewardship into measurable business relevance.</p>
+            <p class="ed-film-desc">An interactive commercial presentation showcasing Fluorescence Communications, our trusted clients, our senior leadership table, and Nainakshi Sharma's Online Reputation Management practice — narrated with a realistic studio voice.</p>
 
             <div class="ed-film-chapters" id="filmChapters">
-              <button type="button" class="film-chap active" data-scene="0"><span>01</span> The Vision</button>
-              <button type="button" class="film-chap" data-scene="1"><span>02</span> 360&deg; Ecosystem</button>
-              <button type="button" class="film-chap" data-scene="2"><span>03</span> Trusted Sectors</button>
-              <button type="button" class="film-chap" data-scene="3"><span>04</span> Relevance</button>
+              <button type="button" class="film-chap active" data-scene="0"><span>01</span> About Fluorescence</button>
+              <button type="button" class="film-chap" data-scene="1"><span>02</span> Our Clients</button>
+              <button type="button" class="film-chap" data-scene="2"><span>03</span> Senior Leadership</button>
+              <button type="button" class="film-chap" data-scene="3"><span>04</span> Nainakshi &middot; ORM</button>
             </div>
           </div>
 
           <div class="ed-film-player reveal" style="--delay: 0.08s;" id="filmPlayerCard">
             <div class="ed-film-screen">
-              <canvas id="adReelCanvas" class="ad-reel-canvas"></canvas>
+              <div class="ad-ambient-bg" aria-hidden="true"></div>
+
+              <!-- Slide 1: About Fluorescence Communications -->
+              <div class="ad-slide active" data-ad-slide="0">
+                <span class="ad-slide-kicker">01 &middot; ABOUT FLUORESCENCE COMMUNICATIONS</span>
+                <img src="assets/logo-transparent.png" alt="Fluorescence Communications" class="ad-slide-logo" />
+                <h3 class="ad-slide-tagline">We Don't Just Create Communication. <em>We Create Relevance.</em></h3>
+                <div class="ad-slide-pills">
+                  <span>Print &amp; Television</span>
+                  <span>Digital &amp; OOH</span>
+                  <span>Corporate Comms</span>
+                  <span>20+ Yrs Leadership</span>
+                </div>
+              </div>
+
+              <!-- Slide 2: Our Trusted Clients -->
+              <div class="ad-slide" data-ad-slide="1">
+                <span class="ad-slide-kicker">02 &middot; TRUSTED ACROSS STRATEGIC SECTORS</span>
+                <h3 class="ad-slide-heading">Our Valued <em>Clients.</em></h3>
+                <div class="ad-clients-wall">
+                  <div class="ad-client-chip"><img src="assets/clients/aakash.png" alt="Aakash" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/blk-max.jpeg" alt="BLK-MAX" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/omaxe.png" alt="OMAXE" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/rics-amity.png" alt="RICS Amity" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/op-jindal.png" alt="O.P. Jindal" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/rec.jpeg" alt="REC" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/thalassemics-india.jpeg" alt="Thalassemics India" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/iec-university.jpeg" alt="IEC University" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/phfi.png" alt="PHFI" /></div>
+                  <div class="ad-client-chip"><img src="assets/clients/iiph.png" alt="IIPH" /></div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Senior Experience at the Table -->
+              <div class="ad-slide" data-ad-slide="2">
+                <span class="ad-slide-kicker">03 &middot; LEADERSHIP</span>
+                <h3 class="ad-slide-heading">Senior Experience <em>at the Table.</em></h3>
+                <div class="ad-leaders-wall">
+                  <div class="ad-leader-mini"><b>HS</b><div><strong>Hemant Sharma</strong><small>Partner &middot; Media</small></div></div>
+                  <div class="ad-leader-mini"><b>HJ</b><div><strong>Harish Joshi</strong><small>Creative Strategy</small></div></div>
+                  <div class="ad-leader-mini"><b>DS</b><div><strong>Devender Singh</strong><small>Visual Comms</small></div></div>
+                  <div class="ad-leader-mini"><b>RK</b><div><strong>Rizwan Khan</strong><small>Brand Comms</small></div></div>
+                  <div class="ad-leader-mini"><b>RC</b><div><strong>Dr. Rajiv Chhibber</strong><small>Advisor &middot; Policy</small></div></div>
+                </div>
+              </div>
+
+              <!-- Slide 4: Nainakshi Sharma – ORM Lead -->
+              <div class="ad-slide" data-ad-slide="3">
+                <span class="ad-slide-kicker">04 &middot; ONLINE REPUTATION MANAGEMENT</span>
+                <div class="ad-orm-spotlight">
+                  <div class="ad-orm-avatar">NS</div>
+                  <div class="ad-orm-info">
+                    <h3>Nainakshi Sharma <em>ORM Lead</em></h3>
+                    <p>16+ Yrs &middot; Handled Indigo Airlines, Delhivery &amp; leading brands across verticals</p>
+                    <div class="ad-slide-pills">
+                      <span>Reputation Audit</span>
+                      <span>Real-Time Monitoring</span>
+                      <span>Crisis Playbook</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               <div class="ed-film-top-hud">
-                <span class="film-live-pill"><i class="film-live-dot"></i> BRAND AD REEL</span>
+                <span class="film-live-pill"><i class="film-live-dot"></i> BRAND AD</span>
                 <span class="film-voice-pill" id="filmVoiceBadge">
                   <span class="film-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span id="filmVoiceLabel">AI Voice Ready</span>
+                  <span id="filmVoiceLabel">Studio Voice Ready</span>
                 </span>
               </div>
 
               <div class="ed-film-subtitle" id="filmSubtitle">
-                "We don't just create communication — we create relevance."
+                "Welcome to Fluorescence Communications — we don't just create communication, we create relevance."
               </div>
             </div>
 
             <div class="ed-film-controls">
-              <button type="button" class="film-ctrl-btn film-ctrl-primary" id="filmPlayBtn">Play / Replay</button>
+              <button type="button" class="film-ctrl-btn film-ctrl-primary" id="filmPlayBtn">Pause</button>
               <button type="button" class="film-ctrl-btn" id="filmMuteBtn">Mute Voice</button>
               <div class="film-progress-track" aria-hidden="true">
                 <div class="film-progress-fill" id="filmProgressFill"></div>
@@ -1046,6 +1107,6 @@
 
   <!-- Three.js for Real-Time 3D Rotating Architectural Sphere (Pinned with SHA-384 SRI) -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

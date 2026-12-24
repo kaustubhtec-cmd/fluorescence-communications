@@ -5552,3 +5552,214 @@ main > .ed-section:not(#who-we-are)::before {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   4-SLIDE VISUAL COMMERCIAL ADVERTISEMENT SLIDES (#brand-film)
+============================================================ */
+.ad-ambient-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(0, 174, 239, 0.28) 0%, transparent 52%),
+    radial-gradient(circle at 80% 78%, rgba(2, 132, 199, 0.24) 0%, transparent 54%),
+    linear-gradient(145deg, #070C17 0%, #0B192E 58%, #060B15 100%);
+  animation: auroraDriftA 14s ease-in-out infinite alternate;
+}
+
+.ad-slide {
+  position: absolute;
+  inset: 0;
+  padding: 48px 28px 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  opacity: 0;
+  transform: scale(0.95) translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ad-slide.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.ad-slide-kicker {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #38BDF8;
+}
+
+.ad-slide-logo {
+  width: min(260px, 56%);
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(0, 174, 239, 0.65));
+}
+
+.ad-slide-tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.ad-slide-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.ad-slide-tagline em,
+.ad-slide-heading em,
+.ad-orm-info h3 em {
+  font-family: 'Dancing Script', cursive;
+  font-style: normal;
+  color: #00AEEF;
+  font-size: 1.18em;
+}
+
+.ad-slide-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ad-slide-pills span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #E0F2FE;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* Slide 2: Real Client Logo Wall */
+.ad-clients-wall {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.ad-client-chip {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 6px 8px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -8px rgba(0, 174, 239, 0.45);
+}
+
+.ad-client-chip img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Slide 3: Senior Leadership Mini Cards */
+.ad-leaders-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 540px;
+}
+
+.ad-leader-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  text-align: left;
+}
+
+.ad-leader-mini b {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #00AEEF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+
+.ad-leader-mini strong {
+  display: block;
+  font-size: 0.74rem;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.ad-leader-mini small {
+  font-size: 0.62rem;
+  color: #7DD3FC;
+}
+
+/* Slide 4: Nainakshi Sharma ORM Lead Spotlight */
+.ad-orm-spotlight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 174, 239, 0.42);
+  max-width: 520px;
+}
+
+.ad-orm-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #00AEEF 0%, #0284C7 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 5px rgba(0, 174, 239, 0.25);
+}
+
+.ad-orm-info h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.ad-orm-info p {
+  font-size: 0.76rem;
+  color: rgba(226, 232, 240, 0.9);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.ad-orm-info .ad-slide-pills {
+  justify-content: flex-start;
+}

@@ -834,87 +834,44 @@ function initLeaderProfileModal() {
   const yearsPassed = Math.max(0, new Date().getFullYear() - 2026);
   const expYears = (base) => `${base + yearsPassed}+ Yrs`;
 
-  // Click-only AI Voice Narrator for Hemant Sharma (never auto-plays on scroll/load)
+  // Click-only Studio Female Voice Narrator for Hemant Sharma (Realistic MP3, never auto-plays on scroll/load)
+  const hemantAudio = new Audio('assets/audio/hemant-sharma.mp3');
+  hemantAudio.preload = 'none';
   let isSpeakingHemant = false;
+
   const stopHemantVoice = () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    hemantAudio.pause();
+    hemantAudio.currentTime = 0;
     isSpeakingHemant = false;
     if (voiceBar) voiceBar.classList.add('is-stopped');
-    if (voiceText) voiceText.textContent = 'AI Voice paused — click Replay to listen';
-    if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
+    if (voiceText) voiceText.textContent = 'Voice paused — click Replay to listen';
+    if (voiceToggle) voiceToggle.textContent = 'Replay Voice';
   };
 
-  // Preload available speech voices so female voice is ready on first click
-  let cachedVoices = [];
-  if ('speechSynthesis' in window) {
-    const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices(); };
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
-
-  const pickFemaleEnglishVoice = () => {
-    const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
-    const isFemaleName = /female|neerja|heera|zira|aria|jenny|sonia|samantha|victoria|karen|moira|tessa|veena|libby|natasha|clara|ava|emma|fiona|google uk english female/i;
-    const isMaleName = /\b(male|ravi|prabhat|david|mark|guy|george|ryan|daniel|alex|james|richard)\b/i;
-
-    return (
-      voices.find((v) => /en[-_]IN/i.test(v.lang) && isFemaleName.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang) && isFemaleName.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang) && !isMaleName.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang))
-    );
-  };
+  hemantAudio.addEventListener('ended', () => {
+    isSpeakingHemant = false;
+    if (voiceBar) voiceBar.classList.add('is-stopped');
+    if (voiceText) voiceText.textContent = 'Voice finished — click Replay to hear again';
+    if (voiceToggle) voiceToggle.textContent = 'Replay Voice';
+  });
 
   const speakHemantVoice = () => {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const yrs = 20 + yearsPassed;
-    const script =
-      `Meet Hemant Sharma, Partner at Fluorescence Communications. ` +
-      `With over ${yrs} years of leadership across Hindustan Times, Business Standard, India Today, and Red FM, ` +
-      `he drives strategic media planning, client partnerships, and business-first brand growth across Delhi and Meerut.`;
-    const utter = new SpeechSynthesisUtterance(script);
-    utter.lang = 'en-IN';
-    utter.rate = 0.98;
-    utter.pitch = 1.12;
-
-    const preferred = pickFemaleEnglishVoice();
-    if (preferred) {
-      utter.voice = preferred;
-      utter.lang = preferred.lang;
-    }
-
-    utter.onstart = () => {
-      isSpeakingHemant = true;
-      if (voiceBar) {
-        voiceBar.hidden = false;
-        voiceBar.classList.remove('is-stopped');
-      }
-      if (voiceText) voiceText.textContent = 'AI Voice explaining Hemant Sharma...';
-      if (voiceToggle) voiceToggle.textContent = 'Stop Voice';
-    };
-    utter.onend = () => {
-      isSpeakingHemant = false;
-      if (voiceBar) voiceBar.classList.add('is-stopped');
-      if (voiceText) voiceText.textContent = 'AI Voice finished — click Replay to hear again';
-      if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
-    };
-    utter.onerror = () => {
-      isSpeakingHemant = false;
-      if (voiceBar) voiceBar.classList.add('is-stopped');
-      if (voiceToggle) voiceToggle.textContent = 'Replay AI Voice';
-    };
-
+    // Pause brand ad audio if running so voices never overlap
+    if (window.__stopBrandAdAudio) window.__stopBrandAdAudio();
+    hemantAudio.pause();
+    hemantAudio.currentTime = 0;
     if (voiceBar) {
       voiceBar.hidden = false;
       voiceBar.classList.remove('is-stopped');
     }
-    if (voiceText) voiceText.textContent = 'AI Voice explaining Hemant Sharma...';
+    if (voiceText) voiceText.textContent = 'Studio Voice explaining Hemant Sharma...';
     if (voiceToggle) voiceToggle.textContent = 'Stop Voice';
     isSpeakingHemant = true;
-    window.speechSynthesis.speak(utter);
+    hemantAudio.play().catch(() => {
+      isSpeakingHemant = false;
+      if (voiceBar) voiceBar.classList.add('is-stopped');
+      if (voiceToggle) voiceToggle.textContent = 'Play Voice';
+    });
   };
 
   if (voiceToggle) {
@@ -1579,10 +1536,7 @@ function initHemantMediaSwitcher() {
 
 function initBrandAdReel() {
   const section = document.getElementById('brand-film');
-  const canvas = document.getElementById('adReelCanvas');
-  if (!section || !canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!section) return;
 
   const playerCard = document.getElementById('filmPlayerCard');
   const subtitleEl = document.getElementById('filmSubtitle');
@@ -1591,143 +1545,127 @@ function initBrandAdReel() {
   const playBtn = document.getElementById('filmPlayBtn');
   const muteBtn = document.getElementById('filmMuteBtn');
   const chapBtns = Array.from(document.querySelectorAll('#filmChapters .film-chap'));
+  const slideEls = Array.from(section.querySelectorAll('.ad-slide'));
 
-  const scenes = [
+  const slides = [
     {
-      kicker: 'FLUORESCENCE COMMUNICATIONS',
-      headline: "WE DON'T JUST CREATE COMMUNICATION.",
-      accent: 'We Create Relevance.',
-      subtitle: 'Welcome to Fluorescence Communications — a strategic media and communications firm driving clarity, credibility, and measurable business impact.',
-      speech: 'Welcome to Fluorescence Communications. We do not just create communication. We create relevance that drives clarity, credibility, and measurable business impact.',
+      audio: 'assets/audio/ad-slide-1-fluorescence.mp3',
+      subtitle: 'Welcome to Fluorescence Communications — we don\'t just create communication, we create relevance.',
     },
     {
-      kicker: '360° COMMUNICATIONS ECOSYSTEM',
-      headline: 'PRINT · TV · DIGITAL · OOH · ORM',
-      accent: 'Strategy & Execution.',
-      subtitle: 'From Strategic Media Planning and Digital PR to Brand Comms, Thought Leadership, and Online Reputation Management.',
-      speech: 'Our 360 degree ecosystem unites strategic media planning, digital PR, corporate communications, thought leadership, creative storytelling, and online reputation management.',
+      audio: 'assets/audio/ad-slide-2-clients.mp3',
+      subtitle: 'Trusted by Aakash, BLK-MAX, OMAXE, RICS Amity, O.P. Jindal Global University, REC & PHFI.',
     },
     {
-      kicker: 'TRUSTED ACROSS STRATEGIC SECTORS',
-      headline: 'EDUCATION · HEALTHCARE · INFRASTRUCTURE',
-      accent: 'Senior Experience.',
-      subtitle: 'Led by senior industry veterans with over 20 years of leadership across India\'s top media houses and strategic sectors.',
-      speech: 'Trusted across education, healthcare, infrastructure, and the public sector, our senior leadership brings over twenty years of hands-on media intelligence to every brand.',
+      audio: 'assets/audio/ad-slide-3-leadership.mp3',
+      subtitle: 'Senior Experience at the Table — Hemant Sharma, Harish Joshi, Devender Singh, Rizwan Khan & Dr. Rajiv Chhibber.',
     },
     {
-      kicker: 'DELHI | MEERUT',
-      headline: 'FLUORESCENCE COMMUNICATIONS',
-      accent: 'Behind Brands That Matter.',
-      subtitle: 'Partner with Fluorescence Communications — built around your business objective first.',
-      speech: 'Partner with Fluorescence Communications in Delhi and Meerut. Behind every brand that matters is communication built on clarity, credibility, and lasting relevance.',
+      audio: 'assets/audio/ad-slide-4-orm.mp3',
+      subtitle: 'Nainakshi Sharma – ORM Lead (16+ Yrs): Handled Indigo Airlines, Delhivery & leading brands.',
     },
   ];
 
-  // Preload brand logo for Scene 4 lockup
-  const brandImg = new Image();
-  brandImg.src = 'assets/logo-transparent.png';
-
-  let w = 640, h = 360;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const resize = () => {
-    const rect = canvas.getBoundingClientRect();
-    w = Math.max(320, rect.width || 640);
-    h = Math.max(180, rect.height || 360);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener('resize', resize);
-
-  const pickFemaleVoice = () => {
-    if (!('speechSynthesis' in window)) return null;
-    const voices = window.speechSynthesis.getVoices();
-    const isFemale = /female|neerja|heera|zira|aria|jenny|sonia|samantha|victoria|karen|veena|libby|ava|emma/i;
-    const isMale = /\b(male|ravi|prabhat|david|mark|guy|george|ryan|daniel|alex|james)\b/i;
-    return (
-      voices.find((v) => /en[-_]IN/i.test(v.lang) && isFemale.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang) && isFemale.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang) && !isMale.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang))
-    );
-  };
+  const audioPlayer = new Audio();
+  audioPlayer.preload = 'auto';
 
   let inView = false;
   let playing = false;
   let muted = false;
-  let currentScene = 0;
-  let sceneStartTime = performance.now();
-  const sceneDuration = 7200; // 7.2s per scene (~28.8s full ad reel)
-  let hasAutoSpoken = false;
-  let pendingVoiceOnGesture = false;
+  let currentSlide = 0;
+  let pendingUnlock = false;
+  let fallbackTimer = null;
 
-  const stopAdVoice = () => {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  };
-
-  const speakScene = (idx) => {
-    if (muted || !inView || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(scenes[idx].speech);
-    utter.lang = 'en-IN';
-    utter.rate = 0.98;
-    utter.pitch = 1.12;
-    const v = pickFemaleVoice();
-    if (v) {
-      utter.voice = v;
-      utter.lang = v.lang;
+  const clearFallback = () => {
+    if (fallbackTimer) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
     }
-    utter.onstart = () => {
-      pendingVoiceOnGesture = false;
-      if (voiceLabelEl) voiceLabelEl.textContent = 'AI Voice Playing';
-      if (playerCard) playerCard.classList.remove('is-muted');
-    };
-    utter.onerror = () => {
-      // Browser blocked autoplay before user gesture — arm instant unlock on first click
-      pendingVoiceOnGesture = true;
-      if (voiceLabelEl) voiceLabelEl.textContent = 'Tap to Unmute Voice';
+  };
+
+  const stopAdAudio = () => {
+    clearFallback();
+    audioPlayer.pause();
+    if (playerCard) playerCard.classList.add('is-muted');
+  };
+  window.__stopBrandAdAudio = stopAdAudio;
+
+  const showSlide = (idx, startAudio = true) => {
+    clearFallback();
+    currentSlide = (idx + slides.length) % slides.length;
+    slideEls.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
+    chapBtns.forEach((b, i) => b.classList.toggle('active', i === currentSlide));
+    if (subtitleEl) subtitleEl.textContent = slides[currentSlide].subtitle;
+
+    audioPlayer.pause();
+    audioPlayer.src = slides[currentSlide].audio;
+    audioPlayer.currentTime = 0;
+
+    if (!startAudio || !playing) return;
+
+    if (muted) {
+      if (voiceLabelEl) voiceLabelEl.textContent = 'Voice Muted';
       if (playerCard) playerCard.classList.add('is-muted');
-    };
-    window.speechSynthesis.speak(utter);
+      fallbackTimer = setTimeout(() => {
+        if (playing && inView) showSlide(currentSlide + 1, true);
+      }, 6500);
+      return;
+    }
+
+    audioPlayer.play().then(() => {
+      pendingUnlock = false;
+      if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Playing';
+      if (playerCard) playerCard.classList.remove('is-muted');
+    }).catch(() => {
+      // Browser requires 1 click/tap before autoplay audio; arm instant unlock + keep visual slideshow advancing
+      pendingUnlock = true;
+      if (voiceLabelEl) voiceLabelEl.textContent = 'Tap to Enable Voice';
+      if (playerCard) playerCard.classList.add('is-muted');
+      fallbackTimer = setTimeout(() => {
+        if (playing && inView && pendingUnlock) showSlide(currentSlide + 1, true);
+      }, 6800);
+    });
   };
 
-  const setScene = (idx, triggerVoice = true) => {
-    currentScene = (idx + scenes.length) % scenes.length;
-    sceneStartTime = performance.now();
-    chapBtns.forEach((b, i) => b.classList.toggle('active', i === currentScene));
-    if (subtitleEl) subtitleEl.textContent = scenes[currentScene].subtitle;
-    if (triggerVoice) speakScene(currentScene);
-  };
+  audioPlayer.addEventListener('timeupdate', () => {
+    if (!progressFill || !audioPlayer.duration) return;
+    const frac = audioPlayer.currentTime / audioPlayer.duration;
+    const totalPct = ((currentSlide + frac) / slides.length) * 100;
+    progressFill.style.width = `${Math.min(100, totalPct).toFixed(1)}%`;
+  });
 
-  // Unlock audio immediately on first pointer/click if visitor scrolled in without clicking first
+  audioPlayer.addEventListener('ended', () => {
+    if (playing && inView) {
+      showSlide(currentSlide + 1, true);
+    }
+  });
+
+  // Unlock studio voice immediately on first click/tap anywhere if browser paused initial autoplay
   window.addEventListener('pointerdown', () => {
-    if (pendingVoiceOnGesture && inView && !muted && playing) {
-      pendingVoiceOnGesture = false;
-      speakScene(currentScene);
+    if (pendingUnlock && inView && playing && !muted) {
+      pendingUnlock = false;
+      clearFallback();
+      audioPlayer.play().then(() => {
+        if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Playing';
+        if (playerCard) playerCard.classList.remove('is-muted');
+      }).catch(() => {});
     }
   }, { passive: true });
 
-  // Auto-start video + female AI voice when visitor arrives on #brand-film, and stop when leaving!
+  // Automatically start slideshow + realistic studio voice when visitor scrolls to #brand-film, stop when leaving
   if ('IntersectionObserver' in window) {
     const filmObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           inView = true;
           playing = true;
-          if (!hasAutoSpoken) {
-            hasAutoSpoken = true;
-            setScene(0, true);
-          } else if (!muted) {
-            speakScene(currentScene);
-          }
           if (playBtn) playBtn.textContent = 'Pause';
+          showSlide(currentSlide, true);
         } else {
           inView = false;
           playing = false;
-          stopAdVoice();
-          if (voiceLabelEl) voiceLabelEl.textContent = 'AI Voice Ready';
-          if (playerCard) playerCard.classList.add('is-muted');
+          stopAdAudio();
+          if (voiceLabelEl) voiceLabelEl.textContent = 'Studio Voice Ready';
         }
       });
     }, { threshold: 0.45 });
@@ -1738,9 +1676,9 @@ function initBrandAdReel() {
     btn.addEventListener('click', () => {
       playing = true;
       muted = false;
-      if (muteBtn) muteBtn.textContent = 'Mute Voice';
       if (playBtn) playBtn.textContent = 'Pause';
-      setScene(Number(btn.dataset.scene) || 0, true);
+      if (muteBtn) muteBtn.textContent = 'Mute Voice';
+      showSlide(Number(btn.dataset.scene) || 0, true);
     });
   });
 
@@ -1748,13 +1686,12 @@ function initBrandAdReel() {
     playBtn.addEventListener('click', () => {
       if (playing) {
         playing = false;
-        stopAdVoice();
+        stopAdAudio();
         playBtn.textContent = 'Play';
-        if (playerCard) playerCard.classList.add('is-muted');
       } else {
         playing = true;
         playBtn.textContent = 'Pause';
-        setScene(currentScene, true);
+        showSlide(currentSlide, true);
       }
     });
   }
@@ -1763,98 +1700,13 @@ function initBrandAdReel() {
     muteBtn.addEventListener('click', () => {
       muted = !muted;
       if (muted) {
-        stopAdVoice();
+        stopAdAudio();
         muteBtn.textContent = 'Unmute Voice';
         if (voiceLabelEl) voiceLabelEl.textContent = 'Voice Muted';
-        if (playerCard) playerCard.classList.add('is-muted');
       } else {
         muteBtn.textContent = 'Mute Voice';
-        if (playing && inView) speakScene(currentScene);
+        if (playing && inView) showSlide(currentSlide, true);
       }
     });
   }
-
-  // Animated 60fps Commercial Motion-Graphics Renderer
-  const stars = Array.from({ length: 34 }, () => ({
-    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, s: 0.4 + Math.random() * 0.9,
-  }));
-
-  const drawAdFrame = (now) => {
-    requestAnimationFrame(drawAdFrame);
-    const elapsed = now - sceneStartTime;
-    const t = now * 0.001;
-
-    if (playing && elapsed >= sceneDuration) {
-      setScene((currentScene + 1) % scenes.length, inView && !muted);
-    }
-
-    const totalProgress = ((currentScene + Math.min(1, elapsed / sceneDuration)) / scenes.length) * 100;
-    if (progressFill) progressFill.style.width = `${totalProgress.toFixed(1)}%`;
-
-    // Rich dark cinema gradient background
-    const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.72);
-    bg.addColorStop(0, currentScene % 2 === 0 ? '#0B243E' : '#121B36');
-    bg.addColorStop(1, '#050811');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Floating luminous particles
-    stars.forEach((p, idx) => {
-      const px = ((p.x + t * 0.025 * p.s) % 1) * w;
-      const py = ((p.y + Math.sin(t + idx) * 0.02 + 1) % 1) * h;
-      ctx.beginPath();
-      ctx.arc(px, py, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = idx % 3 === 0 ? 'rgba(0, 174, 239, 0.55)' : 'rgba(255, 255, 255, 0.28)';
-      ctx.fill();
-    });
-
-    // Dynamic animated orbital light rings behind the headline
-    ctx.save();
-    ctx.translate(w * 0.5, h * 0.46);
-    for (let r = 0; r < 2; r++) {
-      ctx.rotate((r === 0 ? 1 : -1) * t * 0.25);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, w * (0.26 + r * 0.08), h * (0.22 + r * 0.06), r * 0.5, 0, Math.PI * 2);
-      ctx.strokeStyle = r === 0 ? 'rgba(0, 174, 239, 0.28)' : 'rgba(56, 189, 248, 0.16)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    const sc = scenes[currentScene];
-    const enter = Math.min(1, elapsed / 650);
-    const ease = 1 - Math.pow(1 - enter, 3);
-
-    ctx.save();
-    ctx.globalAlpha = ease;
-    ctx.textAlign = 'center';
-
-    // Kicker
-    ctx.font = `700 ${Math.max(10, w * 0.017)}px "Chakra Petch", sans-serif`;
-    ctx.fillStyle = '#38BDF8';
-    ctx.fillText(sc.kicker, w * 0.5, h * 0.28 - (1 - ease) * 14);
-
-    if (currentScene === 3 && brandImg.complete && brandImg.naturalWidth > 0) {
-      const lw = Math.min(w * 0.46, 270);
-      const lh = lw * (brandImg.naturalHeight / brandImg.naturalWidth);
-      ctx.shadowColor = 'rgba(0, 174, 239, 0.65)';
-      ctx.shadowBlur = 22;
-      ctx.drawImage(brandImg, (w - lw) * 0.5, h * 0.34 - (1 - ease) * 10, lw, lh);
-      ctx.shadowBlur = 0;
-    } else {
-      ctx.font = `700 ${Math.max(17, w * 0.036)}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(sc.headline, w * 0.5, h * 0.47 - (1 - ease) * 12);
-    }
-
-    // Glowing calligraphic signature line
-    ctx.font = `700 ${Math.max(22, w * 0.05)}px "Dancing Script", cursive`;
-    ctx.fillStyle = '#00AEEF';
-    ctx.shadowColor = 'rgba(0, 174, 239, 0.7)';
-    ctx.shadowBlur = 18;
-    ctx.fillText(sc.accent, w * 0.5, h * 0.69 + (1 - ease) * 10);
-    ctx.restore();
-  };
-
-  requestAnimationFrame(drawAdFrame);
 }
