@@ -941,7 +941,10 @@ function initLeaderProfileModal() {
   };
 
   document.querySelectorAll('[data-leader-id]').forEach((card) => {
-    card.addEventListener('click', () => openModal(card.dataset.leaderId));
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      openModal(card.dataset.leaderId);
+    });
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();

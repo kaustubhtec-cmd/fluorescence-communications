@@ -5003,3 +5003,177 @@ main > .ed-section:not(#who-we-are)::before {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
 }
+
+/* ============================================================
+   HEMANT SHARMA — FEATURED PARTNER SPOTLIGHT CARD (2-COL SPAN)
+   Distinct Obsidian + Luminous Fluorescence Blue Executive Card
+============================================================ */
+.ed-leader-card.ed-leader-featured {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #090E18 0%, #0D1829 58%, #072A45 100%);
+  border: 1px solid rgba(0, 174, 239, 0.45);
+  box-shadow: 0 24px 56px -20px rgba(2, 132, 199, 0.42);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  padding: 32px 34px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.ed-featured-glow {
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 174, 239, 0.34) 0%, transparent 70%);
+  pointer-events: none;
+  animation: ctaFlareOrbit 7s ease-in-out infinite alternate;
+}
+
+.ed-featured-left,
+.ed-featured-right {
+  position: relative;
+  z-index: 2;
+}
+
+.ed-featured-right {
+  padding-left: 26px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ed-avatar-featured {
+  background: linear-gradient(135deg, #00AEEF 0%, #0284C7 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 0 5px rgba(0, 174, 239, 0.22), 0 10px 24px -6px rgba(0, 174, 239, 0.65);
+}
+
+.ed-featured-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-partner-crown {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00AEEF, #38BDF8);
+  color: #08101C;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ed-exp-featured {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #E0F2FE !important;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+
+.ed-leader-featured h3 {
+  color: #FFFFFF !important;
+  font-size: 2.05rem !important;
+  margin-bottom: 4px;
+}
+
+.ed-leader-featured .ed-leader-role {
+  color: #38BDF8 !important;
+}
+
+.ed-leader-featured .ed-leader-bio {
+  color: rgba(226, 232, 240, 0.86) !important;
+}
+
+.ed-featured-sub {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.ed-featured-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ed-featured-tags span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #F1F5F9;
+}
+
+.ed-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ed-feat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #00AEEF;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ed-feat-pill:hover {
+  background: #38BDF8;
+  transform: translateY(-2px);
+}
+
+.ed-feat-pill-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ed-feat-pill-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ed-zoom-hint-featured {
+  margin-top: 0 !important;
+  color: #38BDF8 !important;
+  margin-left: auto;
+}
+
+@media (max-width: 1040px) {
+  .ed-leader-card.ed-leader-featured {
+    grid-column: span 2;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ed-featured-right {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (max-width: 640px) {
+  .ed-leader-card.ed-leader-featured {
+    grid-column: span 1;
+    padding: 24px 20px;
+  }
+}
